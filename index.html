@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Mesa de aprobación</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;background:#f4f2ee;color:#111;-webkit-tap-highlight-color:transparent}
+#app{max-width:480px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:14px 16px calc(16px + env(safe-area-inset-bottom));gap:12px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top h1{font-size:18px;font-weight:800;margin:0}
+.pill{font-size:13px;font-weight:600;color:#fff;background:#111;padding:5px 11px;border-radius:20px;white-space:nowrap}
+.bar{height:4px;background:#ddd8d0;border-radius:2px}.bar>div{height:4px;background:#111;border-radius:2px;transition:width .25s}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:#4a4a4a;gap:8px}.meta b{color:#111}
+.card{flex-grow:1;display:flex;flex-direction:column;gap:10px;min-height:0}
+.vis{align-self:center;width:100%;max-width:300px;border-radius:16px;overflow:hidden;background:#222;position:relative}
+.vis.story{aspect-ratio:9/16}.vis.post{aspect-ratio:4/5}
+.vis img,.vis video{width:100%;height:100%;object-fit:cover;display:block}
+.vis .ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;color:#fff;gap:8px;background:#3a3a3a}
+.vis .ph .t{font-size:22px;font-weight:800;line-height:1.15}
+.sticker{position:absolute;left:50%;bottom:24%;transform:translateX(-50%);background:#fff;color:#111;font-size:13px;font-weight:700;padding:8px 14px;border-radius:9px;box-shadow:0 2px 8px rgba(0,0,0,.25);white-space:nowrap;max-width:90%;overflow:hidden;text-overflow:ellipsis}
+.cap{font-size:14px;line-height:1.45;color:#222;background:#fff;border-radius:12px;padding:12px 14px;white-space:pre-wrap;max-height:180px;overflow:auto}
+.lbl{font-size:12px;color:#5b5b5b;text-align:center}
+.box{background:#fff;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.box.dark{background:#111;color:#fff}.box small{font-size:12px;color:#6b6b6b}.box.dark small{color:#c9c9c9}
+.box .q{font-size:14px;font-weight:700}.box p{margin:0;font-size:15px;line-height:1.45;white-space:pre-wrap}
+.aviso{background:#fff3e0;color:#7a2e08;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4}
+.btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+button{font:inherit;cursor:pointer;height:56px;border-radius:14px;font-size:15px;font-weight:700;border:none}
+.b-f{background:#fff;color:#444;border:1px solid #cfc9bf;font-weight:600}.b-c{background:#f2d7c3;color:#7a2e08}.b-a{background:#111;color:#fff}
+.b-sec{background:#fff;color:#222;border:1px solid #cfc9bf;font-weight:600;height:48px}
+.atras{background:none;border:none;height:auto;font-size:14px;font-weight:600;color:#5b5b5b;padding:4px 0;align-self:flex-start}
+textarea{width:100%;min-height:90px;border-radius:12px;border:1px solid #cfc9bf;padding:12px;font:inherit;font-size:15px;resize:vertical}
+.cambio{display:flex;flex-direction:column;gap:8px}
+.fin{flex-grow:1;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.fin h2{font-size:28px;font-weight:800;line-height:1.1;margin:0}
+.res{display:flex;flex-direction:column;gap:8px;font-size:16px}
+.res .it{background:#fff;border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.res .it span:last-child{font-weight:700;white-space:nowrap}
+.shot{width:100%;max-height:360px;overflow:auto;border-radius:14px;background:#fff;border:1px solid #e3ded6}
+.shot img{width:100%;display:block}
+.dest{font-size:12px;color:#5b5b5b}
+.chip{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:10px;background:#e8e2d8;color:#3a3a3a;margin-left:6px;vertical-align:1px}
+.chip.nuevo{background:#f2d7c3;color:#7a2e08}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.92);overflow:auto;z-index:9;padding:12px}.zoom img{width:100%;display:block}
+.muted{font-size:14px;color:#4a4a4a;line-height:1.5}
+</style>
+</head>
+<body>
+<div id="app"><div class="muted">Cargando…</div></div>
+<script>
+(function(){
+var tg = window.Telegram && window.Telegram.WebApp;
+// 02/12/2026: abierta desde el botón del teclado (el que permite sendData) Telegram NO manda initData; se reconoce por la plataforma
+var enTelegram = !!(tg && ((tg.platform && tg.platform !== 'unknown') || tg.initData));
+if (tg) { try { tg.ready(); tg.expand(); } catch(e){} }
+var app = document.getElementById('app');
+var P = new URLSearchParams(location.search);
+var L = (P.get('l') || '').replace(/[^A-Za-z0-9_-]/g, '');
+// 02/12/2026: lotes CIFRADOS (AES-GCM). La clave llega en la URL (?k=, base64url); sin k, lote viejo en claro como antes
+var K = (P.get('k') || '').replace(/[^A-Za-z0-9_-]/g, '');
+var BLOBS = {};   // nombre original (01_captura.jpg) -> Blob URL ya descifrado
+var lote = null, i = 0, dec = {}, editando = false;
+function ruta(nombre){ return K ? (BLOBS[nombre] || '') : 'lotes/' + L + '/' + nombre; }
+var NOMBRE = {a:'✅ Aprobada', c:'✏️ Con cambios', f:'🗑 Fuera'};
+
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function vib(t){ try { tg && tg.HapticFeedback && tg.HapticFeedback.impactOccurred(t || 'light'); } catch(e){} }
+function guardarLocal(){ try { localStorage.setItem('mesa_' + L, JSON.stringify({i:i, dec:dec})); } catch(e){} }
+
+function media(it, cls){
+  var src = it.media ? ruta(it.media) : '';
+  var h = '<div class="vis ' + cls + '">';
+  if (src && /\.(mp4|mov|webm)$/i.test(it.media)) h += '<video src="' + esc(src) + '" playsinline controls preload="metadata" ' + (it.portada ? 'poster="' + esc(ruta(it.portada)) + '"' : '') + '></video>';
+  else if (src) h += '<img src="' + esc(src) + '" alt="' + esc(it.titulo || 'Vista previa') + '">';
+  else h += '<div class="ph"><div class="t">' + esc(it.titulo || '') + '</div><div>' + esc(it.texto || '') + '</div></div>';
+  if (it.enlace) h += '<div class="sticker">🔗 ' + esc(it.enlace_texto || it.enlace) + '</div>';
+  return h + '</div>';
+}
+
+function tarjeta(it){
+  var h = '<div class="meta"><b>' + esc(it.cliente) + '</b><span>' + esc(it.cuando || '') + '</span></div>';
+  var CANAL = {whatsapp:'WhatsApp', idealista:'Idealista', correo:'Correo', llamada:'Llamada perdida', dm:'Mensaje directo', resena:'Reseña de Google', web:'Formulario de la web', seguimiento:'Seguimiento', visita:'Confirmar visita'};
+  if (CANAL[it.tipo]) {
+    h += '<div class="box"><small>' + esc(it.canal || CANAL[it.tipo]) + (it.hora ? ' · ' + esc(it.hora) : '') + '</small>';
+    h += '<div class="q">' + esc(it.quien || '') + (it.ficha ? '<span class="chip">' + esc(it.ficha) + '</span>' : (it.tipo === 'llamada' || it.tipo === 'whatsapp' ? '<span class="chip nuevo">sin fichar</span>' : '')) + '</div>';
+    if (it.contexto) h += '<p style="font-size:13px;color:#4a4a4a">' + esc(it.contexto) + '</p>';
+    h += '</div>';
+    if (it.captura) h += '<div class="shot"><img src="' + esc(ruta(it.captura)) + '" alt="Captura"></div>';
+    else if (it.texto) h += '<div class="box"><small>Lo que ha escrito</small><p>' + esc(it.texto) + '</p></div>';
+    if (it.respuesta) h += '<div class="box dark"><small>' + (it.tipo === 'llamada' ? 'WhatsApp que propongo' : 'Respuesta que propongo') + (it.asunto ? ' · Asunto: ' + esc(it.asunto) : '') + '</small><p>' + esc(it.respuesta) + '</p></div>';
+    if (it.destino) h += '<div class="dest">Sale ' + esc(it.destino) + '</div>';
+    if (it.nota) h += '<div class="aviso">⚠️ ' + esc(it.nota) + '</div>';
+    return h;
+  }
+  if (it.tipo === 'comentario' || it.tipo === 'mencion') {
+    h += '<div class="box"><small>' + (it.tipo === 'mencion' ? 'Os han mencionado' : 'Comentario en ' + esc(it.red || 'Instagram')) + (it.pie ? ' · «' + esc(it.pie) + '»' : '') + '</small>';
+    h += '<div class="q">' + esc(it.quien || '') + '</div><p>' + esc(it.texto || '') + '</p></div>';
+    if (it.captura) h += '<div class="shot"><img src="' + esc(ruta(it.captura)) + '" alt="Captura"></div>';
+    if (it.respuesta) h += '<div class="box dark"><small>Respuesta que propongo, en el tono de la marca</small><p>' + esc(it.respuesta) + '</p></div>';
+    if (it.publicacion) h += '<a class="lbl" href="' + esc(it.publicacion) + '" target="_blank" rel="noopener">Ver la publicación</a>';
+  } else {
+    h += media(it, it.tipo === 'historia' || it.tipo === 'encuesta' ? 'story' : 'post');
+    if (it.pie) h += '<div class="cap">' + esc(it.pie) + '</div>';
+    h += '<div class="lbl">Así se verá · ' + esc(it.etiqueta || it.tipo) + '</div>';
+  }
+  if (it.nota) h += '<div class="aviso">⚠️ ' + esc(it.nota) + '</div>';
+  return h;
+}
+
+function pinta(){
+  var n = lote.items.length, hechas = Object.keys(dec).length;
+  var h = '<div class="top"><h1>' + esc(lote.titulo || 'Mesa de aprobación') + '</h1><span class="pill">' + (i < n ? 'Te quedan ' + (n - i) : 'Hecho') + '</span></div>';
+  h += '<div class="bar"><div style="width:' + Math.round(Math.min(i, n) / n * 100) + '%"></div></div>';
+  if (i < n) {
+    var it = lote.items[i];
+    if (i > 0) h += '<button class="atras" data-a="atras">‹ Anterior</button>';
+    h += '<div class="card">' + tarjeta(it) + '</div>';
+    if (editando) {
+      h += '<div class="cambio"><textarea id="nota" placeholder="¿Qué cambio? Escríbelo aquí. Si prefieres audio, mándamelo luego en el chat.">' + esc((dec[it.id] || {}).n || '') + '</textarea>';
+      h += '<div class="btns" style="grid-template-columns:1fr 2fr"><button class="b-f" data-a="nocambio">Volver</button><button class="b-c" data-a="okcambio">Guardar cambio</button></div></div>';
+    } else {
+      if (it.solo_aviso) h += '<div class="btns" style="grid-template-columns:1fr 1fr"><button class="b-c" data-a="c">Dime algo</button><button class="b-a" data-a="a">Entendido</button></div>';
+      else h += '<div class="btns"><button class="b-f" data-a="f">Fuera</button><button class="b-c" data-a="c">Cambiar</button><button class="b-a" data-a="a">' + (it.respuesta ? 'Enviar' : 'Aprobar') + '</button></div>';
+    }
+  } else {
+    var cuenta = {a:0,c:0,f:0}; lote.items.forEach(function(x){ var d = dec[x.id]; if (d) cuenta[d.d]++; });
+    // 02/12/2026: textos como en ASISTENTE, por bloques y con emoticono de cabecera (solo texto; diseño y envío, igual)
+    var MSG = {whatsapp:1, idealista:1, correo:1, llamada:1, dm:1, resena:1, web:1, seguimiento:1, visita:1};
+    var deMensajes = lote.items.some(function(x){ return x.respuesta && MSG[x.tipo]; });
+    h += '<div class="fin"><h2>✅ Listo. ' + esc(lote.cierre || 'Todo revisado.') + '</h2><div class="res">';
+    lote.items.forEach(function(x, k){ var d = dec[x.id]; h += '<div class="it"><span>' + (k+1) + '. ' + esc(x.cliente || x.quien || '') + ' · ' + esc(x.etiqueta || x.tipo) + '</span><span>' + (d ? NOMBRE[d.d] : '⏸ Sin decidir') + '</span></div>'; });
+    h += '</div><div class="muted"><b>📋 TU RESUMEN</b><br>✅ ' + cuenta.a + ' aprobadas · ✏️ ' + cuenta.c + ' con cambios · 🗑 ' + cuenta.f + ' fuera<br><br>'
+      + (deMensajes ? '📤 Lo aprobado lo envío yo, tal cual, y te confirmo en el chat cada envío.' : '📅 Lo aprobado sale solo en su día y hora.')
+      + '<br>✏️ Los cambios te llegan al chat con la versión nueva.</div>';
+    h += '<button class="b-a" data-a="enviar">' + (enTelegram ? 'Enviar mis decisiones' : 'Ábrelo desde el bot para enviar') + '</button>';
+    h += '<button class="b-sec" data-a="repasar">Repasar desde el principio</button></div>';
+  }
+  app.innerHTML = h;
+  if (editando) { var t = document.getElementById('nota'); if (t) t.focus(); }
+}
+
+function decide(d, nota){
+  var it = lote.items[i];
+  dec[it.id] = nota ? {d:d, n:nota} : {d:d};
+  editando = false; i++; guardarLocal(); vib(d === 'a' ? 'medium' : 'light'); pinta(); window.scrollTo(0,0);
+}
+
+function enviar(){
+  if (!enTelegram) return;
+  var d = lote.items.map(function(x){ var v = dec[x.id]; return v ? (v.n ? [x.id, v.d, v.n] : [x.id, v.d]) : [x.id, '']; });
+  var datos = {l: L, d: d}, s = JSON.stringify(datos), tope = 300;
+  while (new Blob([s]).size > 4000 && tope > 20) { tope = Math.floor(tope * 0.7); datos.d = d.map(function(x){ return x[2] ? [x[0], x[1], x[2].slice(0, tope)] : x; }); s = JSON.stringify(datos); }
+  try { tg.HapticFeedback.notificationOccurred('success'); } catch(e){}
+  try { tg.sendData(s); }
+  catch (e) { app.insertAdjacentHTML('beforeend', '<div class="aviso">⚠️ No se ha podido enviar desde aquí. Cierra la mesa y vuelve a abrirla con el botón «Abrir la mesa» del chat.</div>'); }
+}
+
+app.addEventListener('click', function(ev){
+  var z = ev.target.closest('.zoom'); if (z) { z.remove(); return; }
+  var im = ev.target.closest('.shot img'); if (im) { var d = document.createElement('div'); d.className = 'zoom'; d.innerHTML = '<img src="' + im.getAttribute('src') + '" alt="Captura en grande">'; document.body.appendChild(d); return; }
+  var b = ev.target.closest('[data-a]'); if (!b) return;
+  var a = b.getAttribute('data-a');
+  if (a === 'a' || a === 'f') decide(a);
+  else if (a === 'c') { editando = true; pinta(); }
+  else if (a === 'nocambio') { editando = false; pinta(); }
+  else if (a === 'okcambio') { var t = (document.getElementById('nota') || {}).value || ''; decide('c', t.trim() || 'Lo comento por audio'); }
+  else if (a === 'atras') { if (i > 0) { i--; editando = false; pinta(); } }
+  else if (a === 'repasar') { i = 0; editando = false; pinta(); }
+  else if (a === 'enviar') enviar();
+});
+
+if (!L) { app.innerHTML = '<div class="muted">👇 Esta mesa se abre desde el botón «Abrir la mesa» del chat.</div>'; return; }
+function bajar(nombre){ return fetch('lotes/' + L + '/' + nombre, {cache: 'no-store'}).then(function(r){ if (!r.ok) throw 0; return r.arrayBuffer(); }); }
+function cargar(){
+  if (!K) return fetch('lotes/' + L + '/lote.json', {cache: 'no-store'}).then(function(r){ if (!r.ok) throw 0; return r.json(); });
+  var b64 = K.replace(/-/g, '+').replace(/_/g, '/'); while (b64.length % 4) b64 += '=';
+  var cruda = Uint8Array.from(atob(b64), function(c){ return c.charCodeAt(0); });
+  return crypto.subtle.importKey('raw', cruda, 'AES-GCM', false, ['decrypt']).then(function(clave){
+    function abrir(buf){ var u = new Uint8Array(buf); return crypto.subtle.decrypt({name: 'AES-GCM', iv: u.slice(0, 12)}, clave, u.slice(12)); }
+    return bajar('lote.bin').then(abrir).then(function(dat){
+      var j = JSON.parse(new TextDecoder().decode(dat)), tabla = j.bin || {};
+      var TIPO = {jpg:'image/jpeg', jpeg:'image/jpeg', png:'image/png', mp4:'video/mp4', webm:'video/webm', mov:'video/quicktime'};
+      return Promise.all(Object.keys(tabla).map(function(nombre){
+        return bajar(tabla[nombre]).then(abrir).then(function(d){
+          BLOBS[nombre] = URL.createObjectURL(new Blob([d], {type: TIPO[(nombre.split('.').pop() || '').toLowerCase()] || 'application/octet-stream'}));
+        });
+      })).then(function(){ return j; });
+    });
+  });
+}
+Promise.resolve().then(cargar).then(function(j){
+  lote = j;
+  try { var g = JSON.parse(localStorage.getItem('mesa_' + L) || 'null'); if (g) { dec = g.dec || {}; i = Math.min(g.i || 0, j.items.length); } } catch(e){}
+  if (!enTelegram && /^\d+$/.test(P.get('i') || '')) i = Math.min(+P.get('i'), j.items.length);   // solo para revisar la maqueta fuera de Telegram
+  pinta();
+}).catch(function(){ app.innerHTML = '<div class="muted">📭 Esta mesa ya no está disponible. Si te falta algo, dímelo en el chat.</div>'; });
+})();
+</script>
+</body>
+</html>
