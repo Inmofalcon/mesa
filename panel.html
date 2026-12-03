@@ -49,6 +49,8 @@ a{color:inherit}
 @keyframes entra{from{opacity:0;transform:translateY(12px)}}
 .tj.rojo{border-color:#ff4f6280;background:linear-gradient(90deg,#2a1218,var(--card) 60%)}
 .tj.rojo::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--r);animation:lat 1s infinite}
+.tj.rojo.espera{border-color:#ffb43d80;background:linear-gradient(90deg,#2a2110,var(--card) 60%)}.tj.rojo.espera::before{background:var(--w)}
+.pasos i.aw{background:var(--w);animation:lat 1.4s infinite}.hora b{color:var(--t)}
 .tj.listo{opacity:.6}.tj.quieto .av{filter:saturate(.5)}
 .av{width:42px;height:46px;flex:none;position:relative}
 .av .c{width:26px;height:22px;background:#f1c9a5;border:3px solid #0d0f15;border-radius:7px;margin:0 auto;position:relative}
@@ -221,13 +223,18 @@ function tarjeta(t, i){
   if (t.pasos) {
     ps = '<div class="pasos">' + t.pasos.map(function(x, k){
       var e = (t.pasos_e || [])[k] || '', c = e;
-      if (k === t.paso && e !== 'h' && e !== 's') c = t.estado === 'rojo' ? 'ar' : (t.estado === 'mueve' ? 'a' : 'aq');
+      if (k === t.paso && e !== 'h' && e !== 's') c = t.espera ? 'aw' : (t.estado === 'rojo' ? 'ar' : (t.estado === 'mueve' ? 'a' : 'aq'));
       return '<i class="' + c + '" title="' + esc(x) + '"></i>';
     }).join('') + '</div>';
   }
-  var pie = t.pasos ? (t.paso < 6 ? PASOS[Math.min(t.paso, 5)] : 'Terminado') : esc(t.quien || '');
-  var desde = t.desde ? (t.estado === 'rojo' ? 'parado desde ' + cuando(t.desde) + ' · ' + hace(t.desde) : (t.estado === 'mueve' ? 'desde ' + cuando(t.desde) : cuando(t.desde))) : '';
-  return '<div class="tj ' + esc(t.estado) + '" style="animation-delay:' + (i*40) + 'ms" data-id="' + esc(t.id) + '"><div class="av"><div class="c"></div><div class="b" style="background:' + esc(t.color || '#5b8cff') + '"></div></div>' +
+  var pie = esc(t.quien || '');
+  if (t.pasos) {
+    var hechos = (t.pasos_e || []).filter(function(e){ return e === 'h' || e === 's'; }).length, pct = Math.round(hechos / t.pasos.length * 100);
+    pie = t.paso < 6 ? 'Paso ' + (t.paso + 1) + ' de 6 · <b>' + esc(t.pasos[t.paso]) + '</b> · ' + pct + ' %' :
+      (t.espera ? '6 de 6 · 100 % · <b>falta el okey de ' + esc(t.espera) + '</b>' : '6 de 6 · <b>terminado</b> · 100 %');
+  }
+  var desde = t.desde ? (t.espera ? 'esperando a ' + esc(t.espera) + ' desde ' + cuando(t.desde) + ' · ' + hace(t.desde) : t.estado === 'rojo' ? 'parado desde ' + cuando(t.desde) + ' · ' + hace(t.desde) : (t.estado === 'mueve' ? 'desde ' + cuando(t.desde) : cuando(t.desde))) : '';
+  return '<div class="tj ' + esc(t.estado) + (t.espera ? ' espera' : '') + '" style="animation-delay:' + (i*40) + 'ms" data-id="' + esc(t.id) + '"><div class="av"><div class="c"></div><div class="b" style="background:' + esc(t.color || '#5b8cff') + '"></div></div>' +
     '<div class="cuerpo"><div class="tt"><b>' + esc(t.titulo) + '</b><span class="chip c-' + esc(t.chip_tipo || 'd') + '">' + esc(t.chip) + '</span></div>' +
     '<div class="sub">' + (t.pasos ? esc(t.quien) + ' · ' : '') + esc(t.sub) + '</div>' + ps +
     '<div class="hora"><span>' + pie + '</span><span>' + desde + '</span></div></div></div>';
