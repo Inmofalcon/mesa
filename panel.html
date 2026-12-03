@@ -81,6 +81,13 @@ a{color:inherit}
 .orden .fila{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px}
 .nota{font-size:11px;color:var(--d);line-height:1.4}
 /* agenda */
+.agsig{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 35%,#171a23),#171a23);border:1px solid var(--c);border-radius:16px;padding:12px 14px;margin-bottom:12px;animation:entra .5s both}
+.agsig small{display:block;font-size:11px;letter-spacing:1px;color:#fff;opacity:.8;font-weight:700}.agsig b{display:block;font-size:17px;margin:3px 0}.agsig span{font-size:12px;color:#d7dae4}
+.agdia{display:flex;align-items:baseline;gap:8px;margin:14px 0 6px}.agdia h3{font-size:15px}.agdia small{color:var(--d);font-size:11px}
+.agt{display:flex;gap:10px;align-items:stretch;background:#171a23;border:1px solid var(--l);border-left:4px solid var(--c);border-radius:12px;padding:8px 10px;margin-bottom:6px;animation:entra .4s both}
+.agt .agh{width:58px;flex:none;font-weight:800;font-size:13px;color:var(--c)}.agt .agh i{display:block;font-style:normal;font-weight:400;font-size:10px;color:var(--d)}
+.agt .agc b{display:block;font-size:13px;font-weight:600}.agt .agc span{display:block;font-size:11px;color:var(--d);margin-top:2px}
+.agt.hecho{opacity:.45}.agt.hecho .agc b{text-decoration:line-through}.agt.pasado{opacity:.6}.agt.sig{box-shadow:0 0 0 2px var(--c)}
 .ag{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--l);font-size:14px}.ag b{width:48px;flex:none;color:var(--inmo)}
 /* barra inferior */
 .nav{position:fixed;bottom:0;left:0;right:0;height:70px;background:#0d0f15ee;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--l);display:flex;justify-content:space-around;align-items:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
@@ -282,11 +289,36 @@ function linea(antes){
 function agenda(){
   var A = D.agenda;
   if (!A) { $('navAgenda').style.display = 'none'; return; }
-  var h = (A.items || []).map(function(x){ return '<div class="ag"><b>' + esc(x.hora) + '</b><span>' + esc(x.texto) + '</span></div>'; }).join('');
-  h = (h || '<div class="vacio">Hoy no tengo la agenda (sale del buenos días de las 7:30).</div>') +
-    '<p class="nota" style="margin-top:10px">' + (A.fuente ? 'Sacada del ' + esc(A.fuente) + '. ' : '') +
-    (A.ical ? '' : 'Pronto: conectada a tu Google Calendar (enlace privado de solo lectura) para verla entera y al momento.') + '</p>';
-  $('agenda').innerHTML = h;
+  if (!A.calendar) {
+    var h0 = (A.items || []).map(function(x){ return '<div class="ag"><b>' + esc(x.hora) + '</b><span>' + esc(x.texto) + '</span></div>'; }).join('');
+    $('agenda').innerHTML = (h0 || '<div class="vacio">Hoy no tengo la agenda todavía.</div>') + '<p class="nota" style="margin-top:10px">' + (A.fuente ? 'Sacada del ' + esc(A.fuente) + '.' : '') + '</p>';
+    return;
+  }
+  var COL = {'1':'#7986cb','2':'#33b679','3':'#8e24aa','4':'#e67c73','5':'#f6bf26','6':'#f4511e','7':'#039be5','8':'#616161','9':'#3f51b5','10':'#0b8043','11':'#d50000','':'#039be5'};
+  var ahora = new Date(), hoyS = ahora.toISOString().slice(0,10);
+  var hoyL = new Date(ahora.getTime() - ahora.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  function mins(hh){ var p = (hh||'').split(':'); return p.length == 2 ? (+p[0])*60 + (+p[1]) : -1; }
+  var nowM = ahora.getHours()*60 + ahora.getMinutes(), siguiente = null;
+  (A.items || []).forEach(function(x){ if (x.dia == hoyL && !x.todo && x.color != '8' && mins(x.hora) >= nowM && !siguiente) siguiente = x; });
+  var html = '';
+  if (siguiente) {
+    var falta = mins(siguiente.hora) - nowM, ft = falta >= 60 ? Math.floor(falta/60) + ' h ' + (falta%60) + ' min' : falta + ' min';
+    html += '<div class="agsig" style="--c:' + (COL[siguiente.color]||'#039be5') + '"><small>LO SIGUIENTE · en ' + ft + '</small><b>' + esc(siguiente.hora) + ' · ' + esc(siguiente.texto) + '</b>' + (siguiente.nota ? '<span>' + esc(siguiente.nota) + '</span>' : '') + '</div>';
+  }
+  var dias = {}; (A.items || []).forEach(function(x){ (dias[x.dia] = dias[x.dia] || []).push(x); });
+  Object.keys(dias).sort().forEach(function(d){
+    var nom = d == hoyL ? 'Hoy' : 'Mañana';
+    var L = dias[d], hechos = L.filter(function(x){ return x.color == '8'; }).length;
+    html += '<div class="agdia"><h3>' + nom + '</h3><small>' + L.length + ' en agenda · ' + hechos + ' hechos</small></div>';
+    L.forEach(function(x){
+      var pasado = d == hoyL && !x.todo && mins(x.fin || x.hora) >= 0 && mins(x.fin || x.hora) < nowM;
+      var cls = 'agt' + (x.color == '8' ? ' hecho' : '') + (pasado && x.color != '8' ? ' pasado' : '') + (x === siguiente ? ' sig' : '');
+      html += '<div class="' + cls + '" style="--c:' + (COL[x.color]||'#039be5') + '"><div class="agh">' + (x.todo ? 'Todo el día' : esc(x.hora) + (x.fin ? '<i>' + esc(x.fin) + '</i>' : '')) + '</div>' +
+        '<div class="agc"><b>' + esc(x.texto) + '</b>' + (x.nota ? '<span>' + esc(x.nota) + '</span>' : '') + '</div></div>';
+    });
+  });
+  html += '<p class="nota" style="margin-top:10px">De ' + esc(A.fuente) + '. Se pone al día cada hora. Gris = hecho.</p>';
+  $('agenda').innerHTML = html;
 }
 function enlaces(){
   var E = D.enlaces || {};
