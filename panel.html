@@ -242,7 +242,7 @@ function tarjeta(t, i){
 function bloques(){
   var T = D.tarjetas || [], h = '';
   var grupos = D.persona === 'Paloma' ? [['boafe','Tus vídeos y clientes','var(--boafe)']] :
-    [['boafe','BOAFE','var(--boafe)'],['inmo','Inmofalcon','var(--inmo)'],['equipo','Equipo y tareas','var(--eq)']];
+    [['boafe','BOAFE','var(--boafe)'],['inmo','Inmofalcon','var(--inmo)'],['equipo','Conversaciones y tareas','var(--eq)']];
   grupos.forEach(function(g){
     if (filtro !== 'todo' && filtro !== g[0]) return;
     var L = T.filter(function(t){ return t.empresa === g[0] && (!filtroEstado || t.estado === filtroEstado); })
