@@ -433,9 +433,24 @@ function abre(id){
     ((t.pasos_e || []).indexOf('s') >= 0 ? '<p class="nota">Rayado = paso que el sistema viejo (antes del 03/12) no tenía.</p>' : '') : '';
   $('dp').innerHTML = relojDet(t) + ((t.detalle || []).map(function(l){ return '<p>' + esc(l) + '</p>'; }).join('') || '<p>' + esc(t.sub) + '</p>');
   $('db').innerHTML = (t.enlaces || []).map(function(e){ return '<a class="btn si" href="' + esc(e.u) + '" target="_blank" rel="noopener">' + esc(e.t) + '</a>'; }).join('') +
+    (t.ventana && t.puede_cerrar ? '<button class="btn si" id="recap"' + (t.trabajando ? ' disabled style="opacity:.45;cursor:default"' : '') + '>' +
+      (t.trabajando ? 'Trabajando: luego se cierra' : '✅ Recapitula y cierra') + '</button>' : '') +
     '<button class="btn no" id="cerrar">Cerrar</button>';
   $('det').classList.add('ver'); $('velo').classList.add('ver');
   $('cerrar').onclick = cierra;
+  var rc = $('recap');
+  if (rc && !t.trabajando) rc.onclick = function(){   // 04/12/2026: cerrar una ventana SUYA del bot; segundo toque = confirmar
+    if (!rc._seguro) { rc._seguro = true; rc.textContent = '¿Seguro? Toca otra vez'; rc.style.background = 'var(--w)';
+      setTimeout(function(){ if (rc) { rc._seguro = false; rc.textContent = '✅ Recapitula y cierra'; rc.style.background = ''; } }, 5000); return; }
+    if (D.orden_senddata && desdeTecla) {
+      try { tg.sendData(JSON.stringify({tipo: 'cerrar', ventana: t.ventana})); return; } catch(e){}
+    }
+    var orden = t.ventana + ' recapitula y cierra';
+    var abrir = function(){ cierra(); toast('📋 Copiado: «' + esc(orden) + '». Pégalo en el chat del bot que se abre.');
+      setTimeout(function(){ if (tg && tg.openTelegramLink && enTelegram) tg.openTelegramLink(D.enlaces.bot); else window.open(D.enlaces.bot, '_blank'); }, 700); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(orden).then(abrir, function(){ toast('Escribe en el bot: ' + esc(orden)); });
+    else toast('Escribe en el bot: ' + esc(orden));
+  };
 }
 function cierra(){ $('det').classList.remove('ver'); $('velo').classList.remove('ver'); }
 $('velo').onclick = cierra;
