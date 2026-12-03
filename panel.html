@@ -220,7 +220,7 @@ function relojHTML(t){
 }
 function relojDet(t){
   var r = t.reloj; if (!r) return '';
-  var h = '<div class="dreloj"><h4>⏱ Reloj · objetivo 15-20 min por vídeo</h4>';
+  var h = '<div class="dreloj"><h4>⏱ Reloj · objetivo 15-20 min por pieza</h4>';
   if (r.sin) return h + '<p>Sin dato. ' + esc(r.sin) + '</p></div>';
   var c = calcReloj(r), now = Date.now()/1000;
   h += '<div class="fila ahora"><span>Trabajo nuestro ' + (c.cerrado ? '(hasta mandarlo)' : '(sigue contando)') + '</span><b class="' + colorReloj(c.prod) + '" style="padding:0 6px;border-radius:8px">' + dur(c.prod) + '</b></div>';
@@ -289,8 +289,9 @@ function tarjeta(t, i){
   var pie = t.barra ? (t.barra.n + ' de ' + t.barra.max + ' mensajes' + (t.barra.n >= t.barra.max ? ' · <b>toca relevo</b>' : '')) : t.dinero ? '<span class="dinero">💶 ' + esc(t.dinero) + '</span>' : esc(t.quien || '');
   if (t.pasos) {
     var hechos = (t.pasos_e || []).filter(function(e){ return e === 'h' || e === 's'; }).length, pct = Math.round(hechos / t.pasos.length * 100);
-    pie = t.paso < 6 ? 'Paso ' + (t.paso + 1) + ' de 6 · <b>' + esc(t.pasos[t.paso]) + '</b> · ' + pct + ' %' :
-      (t.espera ? '6 de 6 · 100 % · <b>falta el okey de ' + esc(t.espera) + '</b>' : '6 de 6 · <b>terminado</b> · 100 %');
+    var np = t.pasos.length;   // 04/12: vídeos 6 pasos; stories, carruseles, fotos y dossieres 5
+    pie = t.paso < np ? 'Paso ' + (t.paso + 1) + ' de ' + np + ' · <b>' + esc(t.pasos[t.paso]) + '</b> · ' + pct + ' %' :
+      (t.espera ? np + ' de ' + np + ' · 100 % · <b>falta el okey de ' + esc(t.espera) + '</b>' : np + ' de ' + np + ' · <b>terminado</b> · 100 %');
   }
   var desde = t.desde ? (t.espera ? 'esperando a ' + esc(t.espera) + ' desde ' + cuando(t.desde) + ' · ' + hace(t.desde) : t.estado === 'rojo' ? 'parado desde ' + cuando(t.desde) + ' · ' + hace(t.desde) : (t.estado === 'mueve' ? 'desde ' + cuando(t.desde) : cuando(t.desde))) : '';
   return '<div class="tj ' + esc(t.estado) + (t.espera ? ' espera' : '') + '" style="animation-delay:' + (i*40) + 'ms" data-id="' + esc(t.id) + '"><div class="av"><div class="c"></div><div class="b" style="background:' + esc(t.color || '#5b8cff') + '"></div></div>' +
@@ -427,10 +428,10 @@ function abre(id){
   var t = (D.tarjetas || []).filter(function(x){ return x.id === id; })[0]; if (!t) return;
   $('dh').textContent = t.titulo;
   $('dq').textContent = (t.quien ? t.quien + ' · ' : '') + t.chip + (t.desde ? ' · ' + cuando(t.desde) + ' (' + hace(t.desde) + ')' : '');
-  $('dlp').innerHTML = t.pasos ? '<div class="lp">' + t.pasos.map(function(x, k){
+  $('dlp').innerHTML = t.pasos ? '<div class="lp" style="grid-template-columns:repeat(' + t.pasos.length + ',1fr)">' + t.pasos.map(function(x, k){
     var e = (t.pasos_e || [])[k] || ''; if (k === t.paso && e === '') e = t.estado === 'rojo' ? 'ar' : 'a';
     return '<div><i class="' + e + '"></i>' + esc(x) + '</div>'; }).join('') + '</div>' +
-    ((t.pasos_e || []).indexOf('s') >= 0 ? '<p class="nota">Rayado = paso que el sistema viejo (antes del 03/12) no tenía.</p>' : '') : '';
+    ((t.pasos_e || []).indexOf('s') >= 0 ? '<p class="nota">' + (String(t.id).indexOf('bp:') === 0 ? 'Rayado = paso que no deja huella propia en los archivos: su tiempo va junto con el paso de al lado.' : 'Rayado = paso que el sistema viejo (antes del 03/12) no tenía.') + '</p>' : '') : '';
   $('dp').innerHTML = relojDet(t) + ((t.detalle || []).map(function(l){ return '<p>' + esc(l) + '</p>'; }).join('') || '<p>' + esc(t.sub) + '</p>');
   $('db').innerHTML = (t.enlaces || []).map(function(e){ return '<a class="btn si" href="' + esc(e.u) + '" target="_blank" rel="noopener">' + esc(e.t) + '</a>'; }).join('') +
     (t.ventana && t.puede_cerrar ? '<button class="btn si" id="recap"' + (t.trabajando ? ' disabled style="opacity:.45;cursor:default"' : '') + '>' +
