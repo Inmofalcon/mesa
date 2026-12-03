@@ -169,6 +169,8 @@ a{color:inherit}
 'use strict';
 var tg = window.Telegram && window.Telegram.WebApp;
 var enTelegram = !!(tg && ((tg.platform && tg.platform !== 'unknown') || tg.initData));
+// 04/12/2026: abierta desde la TECLA «📊 Cómo va» del teclado (initData vacío): solo así sendData llega al bot
+var desdeTecla = !!(enTelegram && tg && !tg.initData && tg.sendData);
 if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor && tg.setHeaderColor('#0d0f15'); } catch(e){} }
 var P = new URLSearchParams(location.search || location.hash.replace(/^#/, '?'));
 var ID = (P.get('d') || '').replace(/[^A-Za-z0-9_-]/g, '');
@@ -409,8 +411,9 @@ function enlaces(){
     var no = $('navOk'); if (no) no.onclick = function(ev){ ev.preventDefault(); tg.openTelegramLink(E.mesa); };
   }
   var va = $('verAgenda'); if (va) va.onclick = function(ev){ ev.preventDefault(); pantalla(document.getElementById('p-agenda').classList.contains('on') ? 'como' : 'agenda'); };
-  $('ordNota').textContent = D.orden_senddata && enTelegram ? 'Llega a la misma bandeja que tu bot.' :
-    'Se copia y se abre tu bot para que la pegues (pronto irá sola desde aquí).';
+  $('ordNota').textContent = D.orden_senddata && desdeTecla ? 'Le llega sola a tu bot, como si la escribieras.' :
+    (D.orden_senddata ? 'Se copia y se abre tu bot. Para que vaya sola, abre el panel con la tecla 📊 Cómo va de abajo del chat.' :
+    'Se copia y se abre tu bot para que la pegues.');
 }
 function pintar(antes){
   if (D.persona === 'Paloma') { $('titulo').textContent = 'Cómo va BOAFE'; $('tabs').style.display = 'none'; filtro = 'boafe'; }
@@ -459,7 +462,7 @@ document.querySelectorAll('.nav [data-p]').forEach(function(b){ b.onclick = func
 // ---------- dar una orden ----------
 $('ordBtn').onclick = function(){
   var t = $('ord').value.trim(); if (!t || !D) return;
-  if (D.orden_senddata && enTelegram && tg.sendData) {   // abierta desde el botón del teclado del bot: misma bandeja que el bot
+  if (D.orden_senddata && desdeTecla) {   // abierta desde la tecla del teclado del bot: llega sola (bot.py, web_app_data)
     try { tg.sendData(JSON.stringify({tipo: 'orden', texto: t.slice(0, 3500)})); return; } catch(e){}
   }
   var abrir = function(){ $('ord').value = ''; toast('📋 Orden copiada. Pégala en el chat del bot que se abre.');
