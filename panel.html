@@ -332,6 +332,17 @@ function enlaces(){
   $('navOk').href = E.mesa || '#'; $('navBot').href = E.bot || '#';
   $('enlacesAncho').innerHTML = '<a href="' + esc(E.mesa) + '" target="_blank" rel="noopener">✅ APROBACIONES</a><a href="' + esc(E.bot) + '" target="_blank" rel="noopener">💬 Bot</a>' +
     (D.agenda ? '<a href="#" id="verAgenda">📅 Agenda</a>' : '');
+  // 03/12 23:55 (Sergio: «el botón del bot no hace nada dentro de la app»): dentro de Telegram un enlace normal no abre nada.
+  // «Bot» cierra el panel y te deja en el chat del bot (ya estás en él); «Okeys/APROBACIONES» abre el chat de la mesa con openTelegramLink.
+  if (enTelegram && tg) {
+    [$('navBot')].concat([].slice.call($('enlacesAncho').querySelectorAll('a'))).forEach(function(a){
+      if (!a) return;
+      var hr = a.getAttribute('href') || '';
+      if (hr === E.bot) a.onclick = function(ev){ ev.preventDefault(); try { tg.close(); } catch(e) { tg.openTelegramLink(E.bot); } };
+      else if (hr === E.mesa) a.onclick = function(ev){ ev.preventDefault(); tg.openTelegramLink(E.mesa); };
+    });
+    var no = $('navOk'); if (no) no.onclick = function(ev){ ev.preventDefault(); tg.openTelegramLink(E.mesa); };
+  }
   var va = $('verAgenda'); if (va) va.onclick = function(ev){ ev.preventDefault(); pantalla(document.getElementById('p-agenda').classList.contains('on') ? 'como' : 'agenda'); };
   $('ordNota').textContent = D.orden_senddata && enTelegram ? 'Llega a la misma bandeja que tu bot.' :
     'Se copia y se abre tu bot para que la pegues (pronto irá sola desde aquí).';
