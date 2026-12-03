@@ -83,6 +83,7 @@ a{color:inherit}
 .dreloj .fila{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:3px 0;color:#c9ccd8}.dreloj .fila b{white-space:nowrap}
 .dreloj .fila.esp{color:#aeb8ff}.dreloj .fila.ahora b{color:var(--t)}
 .dinero{color:var(--inmo);font-weight:700}
+.barra{height:6px;border-radius:3px;background:#252937;overflow:hidden;margin-top:2px}.barra i{display:block;height:100%;border-radius:3px}
 /* línea */
 .linea{max-height:340px;overflow:auto}
 .ev{display:flex;gap:10px;font-size:12px;padding:6px 0 6px 12px;border-left:2px solid #252937;margin-left:6px;position:relative;color:var(--d);line-height:1.35}
@@ -279,7 +280,11 @@ function tarjeta(t, i){
       return '<i class="' + c + '" title="' + esc(x) + '"></i>';
     }).join('') + '</div>';
   }
-  var pie = t.dinero ? '<span class="dinero">💶 ' + esc(t.dinero) + '</span>' : esc(t.quien || '');
+  if (t.barra) {   // bots (04/12): mensajes de la ventana hacia el relevo
+    var bx = t.barra, pc = Math.min(100, Math.round(bx.n / Math.max(1, bx.max) * 100));
+    ps = '<div class="barra"><i style="width:' + pc + '%;background:' + (bx.n >= bx.max ? 'var(--r)' : pc >= 75 ? 'var(--w)' : 'var(--ok)') + '"></i></div>';
+  }
+  var pie = t.barra ? (t.barra.n + ' de ' + t.barra.max + ' mensajes' + (t.barra.n >= t.barra.max ? ' · <b>toca relevo</b>' : '')) : t.dinero ? '<span class="dinero">💶 ' + esc(t.dinero) + '</span>' : esc(t.quien || '');
   if (t.pasos) {
     var hechos = (t.pasos_e || []).filter(function(e){ return e === 'h' || e === 's'; }).length, pct = Math.round(hechos / t.pasos.length * 100);
     pie = t.paso < 6 ? 'Paso ' + (t.paso + 1) + ' de 6 · <b>' + esc(t.pasos[t.paso]) + '</b> · ' + pct + ' %' :
@@ -294,10 +299,10 @@ function tarjeta(t, i){
 function arriba(t){ return t.estado === 'rojo' || t.estado === 'mueve' || !!t.espera || !!t.destaca; }
 function bloques(){
   var T = D.tarjetas || [], h = '';
-  var grupos = D.persona === 'Paloma' ? [['boafe','Tus vídeos y clientes','var(--boafe)']] :
-    [['boafe','BOAFE','var(--boafe)'],['inmo','Inmofalcon','var(--inmo)'],['equipo','Conversaciones y tareas','var(--eq)']];
+  var grupos = D.persona === 'Paloma' ? [['boafe','Tus vídeos y clientes','var(--boafe)'],['bots','Tu bot','#8fd19e']] :
+    [['boafe','BOAFE','var(--boafe)'],['inmo','Inmofalcon','var(--inmo)'],['equipo','Conversaciones y tareas','var(--eq)'],['bots','Bots','#8fd19e']];
   grupos.forEach(function(g){
-    if (filtro !== 'todo' && filtro !== g[0]) return;
+    if (filtro !== 'todo' && filtro !== g[0] && !(D.persona === 'Paloma' && g[0] === 'bots')) return;
     // 04/12 (Sergio: menos ruido): arriba solo lo que necesita a alguien o se mueve (y en Inmofalcon, lo que tiene fecha esta semana);
     // lo quieto o terminado, recogido. Dentro, el orden que traiga el módulo (Inmofalcon: lo más cerca de cobrar).
     var L = T.filter(function(t){ return t.empresa === g[0] && (!filtroEstado || t.estado === filtroEstado); })
