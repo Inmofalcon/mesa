@@ -72,12 +72,23 @@ a{color:inherit}
 @keyframes barre{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 .hora{font-size:11px;color:var(--d);margin-top:5px;display:flex;justify-content:space-between;gap:8px}
 .mas{width:100%;background:none;border:1px dashed var(--l);color:var(--d);border-radius:12px;padding:9px;font-weight:700;cursor:pointer;font-family:inherit}
+.calma{font-size:12px;color:var(--d);padding:2px 2px 8px}
+/* reloj de cada vídeo (04/12: objetivo 15-20 min) */
+.reloj{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:11px}
+.reloj span{padding:3px 8px;border-radius:20px;font-weight:700;white-space:nowrap}
+.rv{background:#35d88f22;color:var(--ok)}.ra{background:#ffb43d22;color:var(--w)}.rr{background:#ff4f6222;color:var(--r)}.rs{background:#ffffff10;color:var(--d)}
+.rp{background:#ffffff0c;color:#c9ccd8;font-weight:600!important}.re{background:#7a8cff1f;color:#aeb8ff}
+.dreloj{background:#141720;border:1px solid var(--l);border-radius:12px;padding:10px 12px;margin:6px 0 12px}
+.dreloj h4{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--d);margin-bottom:6px}
+.dreloj .fila{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:3px 0;color:#c9ccd8}.dreloj .fila b{white-space:nowrap}
+.dreloj .fila.esp{color:#aeb8ff}.dreloj .fila.ahora b{color:var(--t)}
+.dinero{color:var(--inmo);font-weight:700}
 /* línea */
 .linea{max-height:340px;overflow:auto}
 .ev{display:flex;gap:10px;font-size:12px;padding:6px 0 6px 12px;border-left:2px solid #252937;margin-left:6px;position:relative;color:var(--d);line-height:1.35}
 .ev::before{content:"";position:absolute;left:-6px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--ev,#555)}
 .ev .h{flex:none;width:38px;font-variant-numeric:tabular-nums}
-.ev b{color:var(--t);font-weight:600}.ev.nuevo{animation:flash 2s}@keyframes flash{from{background:#35d88f30}}
+.ev b{color:var(--t);font-weight:600}.ev.oculto{display:none}.ev.nuevo{animation:flash 2s}@keyframes flash{from{background:#35d88f30}}
 /* orden */
 .orden textarea{width:100%;min-height:62px;background:#0f1117;border:1px solid var(--l);color:var(--t);border-radius:10px;padding:10px;font:inherit;font-size:14px;resize:vertical}
 .orden .fila{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px}
@@ -163,6 +174,7 @@ var ID = (P.get('d') || '').replace(/[^A-Za-z0-9_-]/g, '');
 var K = (P.get('k') || '').replace(/[^A-Za-z0-9_-]/g, '');
 var $ = function(id){ return document.getElementById(id); };
 var PASOS = ['Encargo','Hoja','Demo','Okey','Montaje','Revisión'];
+var lineaToda = false;
 var D = null, ultimoIV = '', filtro = 'todo', filtroEstado = null, abiertos = {}, vistosEv = null, clave = null;
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function hhmm(t){ return new Date(t*1000).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}); }
@@ -178,6 +190,46 @@ function hace(t){
   if (m < 1) return 'ahora'; if (m < 60) return 'hace ' + m + ' min';
   var h = Math.floor(m/60); if (h < 24) return 'hace ' + h + ' h' + (m%60 && h < 3 ? ' ' + (m%60) + ' min' : '');
   return 'hace ' + Math.floor(h/24) + ' d';
+}
+// ---------- reloj de los vídeos (04/12/2026) ----------
+function dur(min){ min = Math.max(0, Math.round(min)); if (min < 60) return min + ' min'; var m = min % 60; return Math.floor(min/60) + ' h' + (m ? ' ' + (m < 10 ? '0' : '') + m + ' min' : ''); }
+function calcReloj(r){
+  if (!r || r.sin) return null;
+  var now = Date.now()/1000, fin = r.fin || now;
+  var abierta = (!r.fin && r.esp_abierta) ? now - r.esp_abierta : 0;
+  var actual = null;
+  if (!r.fin) (r.pasos || []).forEach(function(p){ if (p.a == null) actual = p; });
+  return {prod: (fin - r.ini - (r.esp_s || 0) - abierta)/60, espAhora: abierta ? abierta/60 : (r.post ? (now - r.post)/60 : 0),
+          espTot: (r.esp_s || 0)/60, actual: actual, cerrado: !!r.fin};
+}
+function colorReloj(m){ return m <= 15 ? 'rv' : m <= 20 ? 'ra' : 'rr'; }
+function relojHTML(t){
+  var r = t.reloj; if (!r) return '';
+  var c = calcReloj(r), h;
+  if (!c) h = '<span class="rs">⏱ sin dato</span>';
+  else {
+    h = '<span class="' + colorReloj(c.prod) + '">⏱ ' + dur(c.prod) + (c.cerrado ? ' hasta mandarlo' : ' de trabajo') + '</span>';
+    if (c.actual && !c.actual.esp) h += '<span class="rp">' + esc(c.actual.n) + ': ' + dur((Date.now()/1000 - c.actual.de)/60) + '</span>';
+    if (c.espAhora >= 0.5) h += '<span class="re">⏳ esperando a ' + esc(r.quien || 'Paloma') + ': ' + dur(c.espAhora) + '</span>';
+    else if (c.espTot >= 1) h += '<span class="re">esperó a ' + esc(r.quien || 'Paloma') + ' ' + dur(c.espTot) + '</span>';
+  }
+  return '<div class="reloj" data-reloj="' + esc(t.id) + '">' + h + '</div>';
+}
+function relojDet(t){
+  var r = t.reloj; if (!r) return '';
+  var h = '<div class="dreloj"><h4>⏱ Reloj · objetivo 15-20 min por vídeo</h4>';
+  if (r.sin) return h + '<p>Sin dato. ' + esc(r.sin) + '</p></div>';
+  var c = calcReloj(r), now = Date.now()/1000;
+  h += '<div class="fila ahora"><span>Trabajo nuestro ' + (c.cerrado ? '(hasta mandarlo)' : '(sigue contando)') + '</span><b class="' + colorReloj(c.prod) + '" style="padding:0 6px;border-radius:8px">' + dur(c.prod) + '</b></div>';
+  (r.pasos || []).forEach(function(p){
+    var abierto = p.a == null && !r.fin, a = p.a != null ? p.a : (r.fin || now);
+    h += '<div class="fila' + (p.esp ? ' esp' : '') + (abierto ? ' ahora' : '') + '"><span>' + (p.esp ? '⏳ ' : '· ') + esc(p.n) + (abierto ? ' (ahora)' : '') +
+      ' <small style="color:var(--d)">' + hhmm(p.de) + (p.a != null ? '–' + hhmm(p.a) : '') + '</small></span><b>' + dur((a - p.de)/60) + '</b></div>';
+  });
+  if (r.post) h += '<div class="fila esp ahora"><span>⏳ Esperando el okey de ' + esc(r.quien || 'Paloma') + ' al vídeo (desde ' + hhmm(r.post) + ')</span><b>' + dur((now - r.post)/60) + '</b></div>';
+  h += '<p class="nota" style="margin-top:6px">Cuenta ' + esc(r.fuente) + '. Lo que se espera a ' + esc(r.quien || 'Paloma') + ' va aparte y no cuenta para el objetivo.</p>';
+  (r.notas || []).forEach(function(n){ h += '<p class="nota">' + esc(n) + '</p>'; });
+  return h + '</div>';
 }
 function toast(t){ var e = $('toast'); e.innerHTML = t; e.classList.add('ver'); clearTimeout(e._t); e._t = setTimeout(function(){ e.classList.remove('ver'); }, 3200); }
 $('fecha').textContent = new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
@@ -227,7 +279,7 @@ function tarjeta(t, i){
       return '<i class="' + c + '" title="' + esc(x) + '"></i>';
     }).join('') + '</div>';
   }
-  var pie = esc(t.quien || '');
+  var pie = t.dinero ? '<span class="dinero">💶 ' + esc(t.dinero) + '</span>' : esc(t.quien || '');
   if (t.pasos) {
     var hechos = (t.pasos_e || []).filter(function(e){ return e === 'h' || e === 's'; }).length, pct = Math.round(hechos / t.pasos.length * 100);
     pie = t.paso < 6 ? 'Paso ' + (t.paso + 1) + ' de 6 · <b>' + esc(t.pasos[t.paso]) + '</b> · ' + pct + ' %' :
@@ -236,25 +288,32 @@ function tarjeta(t, i){
   var desde = t.desde ? (t.espera ? 'esperando a ' + esc(t.espera) + ' desde ' + cuando(t.desde) + ' · ' + hace(t.desde) : t.estado === 'rojo' ? 'parado desde ' + cuando(t.desde) + ' · ' + hace(t.desde) : (t.estado === 'mueve' ? 'desde ' + cuando(t.desde) : cuando(t.desde))) : '';
   return '<div class="tj ' + esc(t.estado) + (t.espera ? ' espera' : '') + '" style="animation-delay:' + (i*40) + 'ms" data-id="' + esc(t.id) + '"><div class="av"><div class="c"></div><div class="b" style="background:' + esc(t.color || '#5b8cff') + '"></div></div>' +
     '<div class="cuerpo"><div class="tt"><b>' + esc(t.titulo) + '</b><span class="chip c-' + esc(t.chip_tipo || 'd') + '">' + esc(t.chip) + '</span></div>' +
-    '<div class="sub">' + (t.pasos ? esc(t.quien) + ' · ' : '') + esc(t.sub) + '</div>' + ps +
+    '<div class="sub">' + (t.pasos ? esc(t.quien) + ' · ' : '') + esc(t.sub) + '</div>' + ps + relojHTML(t) +
     '<div class="hora"><span>' + pie + '</span><span>' + desde + '</span></div></div></div>';
 }
+function arriba(t){ return t.estado === 'rojo' || t.estado === 'mueve' || !!t.espera || !!t.destaca; }
 function bloques(){
   var T = D.tarjetas || [], h = '';
   var grupos = D.persona === 'Paloma' ? [['boafe','Tus vídeos y clientes','var(--boafe)']] :
     [['boafe','BOAFE','var(--boafe)'],['inmo','Inmofalcon','var(--inmo)'],['equipo','Conversaciones y tareas','var(--eq)']];
   grupos.forEach(function(g){
     if (filtro !== 'todo' && filtro !== g[0]) return;
+    // 04/12 (Sergio: menos ruido): arriba solo lo que necesita a alguien o se mueve (y en Inmofalcon, lo que tiene fecha esta semana);
+    // lo quieto o terminado, recogido. Dentro, el orden que traiga el módulo (Inmofalcon: lo más cerca de cobrar).
     var L = T.filter(function(t){ return t.empresa === g[0] && (!filtroEstado || t.estado === filtroEstado); })
-      .sort(function(a, b){ return (ORDEN[a.estado] - ORDEN[b.estado]) || ((b.desde||0) - (a.desde||0)); });
+      .sort(function(a, b){ return ((arriba(b) ? 1 : 0) - (arriba(a) ? 1 : 0)) ||
+        ((a.orden != null && b.orden != null) ? a.orden - b.orden : 0) ||
+        (ORDEN[a.estado] - ORDEN[b.estado]) || ((b.desde||0) - (a.desde||0)); });
     if (!L.length) return;
-    var vivos = L.filter(function(t){ return t.estado === 'rojo' || t.estado === 'mueve'; }).length;
-    var corte = abiertos[g[0]] ? L.length : Math.max(vivos, Math.min(L.length, 5));
-    var parados = L.filter(function(t){ return t.estado === 'rojo'; }).length;
+    var vivos = L.filter(arriba).length;
+    var corte = (abiertos[g[0]] || filtroEstado) ? L.length : vivos;
+    var parados = L.filter(function(t){ return t.estado === 'rojo' && !t.espera; }).length, esperas = L.filter(function(t){ return !!t.espera; }).length;
     h += '<div class="bloque"><div class="bh"><span class="pt" style="background:' + g[2] + '"></span><h2>' + g[1] + '</h2><small>' +
-      (parados ? parados + ' parado' + (parados > 1 ? 's' : '') + ' · ' : '') + L.length + '</small></div>' +
+      (parados ? parados + ' parado' + (parados > 1 ? 's' : '') + ' · ' : '') + (esperas ? esperas + ' esperando · ' : '') + L.length + ' en total</small></div>' +
+      (vivos || corte ? '' : '<div class="calma">Nada que pida atención ahora mismo.</div>') +
       L.slice(0, corte).map(tarjeta).join('') +
-      (corte < L.length ? '<button class="mas" data-mas="' + g[0] + '">Ver ' + (L.length - corte) + ' más (quietos o terminados)</button>' : '') + '</div>';
+      (corte < L.length ? '<button class="mas" data-mas="' + g[0] + '">Ver ' + (L.length - corte) + ' más (quietos o terminados)</button>' :
+        (abiertos[g[0]] && vivos < L.length && !filtroEstado ? '<button class="mas" data-menos="' + g[0] + '">Recoger</button>' : '')) + '</div>';
   });
   if (!h) h = '<div class="vacio">' + (filtroEstado ? 'Nada en este estado ahora mismo.' : 'Nada en marcha ahora mismo.') + '</div>';
   $('bloques').innerHTML = '<div class="' + (filtro === 'todo' && D.persona !== 'Paloma' ? '' : '') + '">' + h + '</div>';
@@ -286,11 +345,12 @@ function okeys(){
 }
 function linea(antes){
   var vist = {}; (antes && antes.linea || []).forEach(function(e){ vist[e.t + e.texto] = 1; });
-  var nuevos = [];
-  $('linea').innerHTML = (D.linea || []).map(function(e){
+  var nuevos = [], LL = D.linea || [];
+  $('linea').innerHTML = (LL.map(function(e, i){
     var n = antes && !vist[e.t + e.texto]; if (n) nuevos.push(e);
-    return '<div class="ev' + (n ? ' nuevo' : '') + '" style="--ev:' + esc(e.color) + '"><span class="h">' + esc(cuando(e.t)) + '</span><span><b>' + esc(e.quien) + '</b> · ' + esc(e.texto) + '</span></div>';
-  }).join('') || '<div class="vacio">Hoy todavía no ha pasado nada.</div>';
+    return '<div class="ev' + (n ? ' nuevo' : '') + (i >= 6 && !lineaToda ? ' oculto' : '') + '" style="--ev:' + esc(e.color) + '"><span class="h">' + esc(cuando(e.t)) + '</span><span><b>' + esc(e.quien) + '</b> · ' + esc(e.texto) + '</span></div>';
+  }).join('') + (LL.length > 6 && !lineaToda ? '<button class="mas" id="lineaMas" style="margin-top:6px">Ver las ' + (LL.length - 6) + ' anteriores</button>' : '')) ||
+    '<div class="vacio">Hoy todavía no ha pasado nada.</div>';
   if (nuevos.length) toast('✨ <b>' + esc(nuevos[0].quien) + '</b> · ' + esc(nuevos[0].texto.slice(0, 90)));
 }
 function agenda(){
@@ -363,7 +423,7 @@ function abre(id){
     var e = (t.pasos_e || [])[k] || ''; if (k === t.paso && e === '') e = t.estado === 'rojo' ? 'ar' : 'a';
     return '<div><i class="' + e + '"></i>' + esc(x) + '</div>'; }).join('') + '</div>' +
     ((t.pasos_e || []).indexOf('s') >= 0 ? '<p class="nota">Rayado = paso que el sistema viejo (antes del 03/12) no tenía.</p>' : '') : '';
-  $('dp').innerHTML = (t.detalle || []).map(function(l){ return '<p>' + esc(l) + '</p>'; }).join('') || '<p>' + esc(t.sub) + '</p>';
+  $('dp').innerHTML = relojDet(t) + ((t.detalle || []).map(function(l){ return '<p>' + esc(l) + '</p>'; }).join('') || '<p>' + esc(t.sub) + '</p>');
   $('db').innerHTML = (t.enlaces || []).map(function(e){ return '<a class="btn si" href="' + esc(e.u) + '" target="_blank" rel="noopener">' + esc(e.t) + '</a>'; }).join('') +
     '<button class="btn no" id="cerrar">Cerrar</button>';
   $('det').classList.add('ver'); $('velo').classList.add('ver');
@@ -374,6 +434,8 @@ $('velo').onclick = cierra;
 document.addEventListener('click', function(ev){
   var t = ev.target.closest('.tj'); if (t) return abre(t.getAttribute('data-id'));
   var m = ev.target.closest('[data-mas]'); if (m) { abiertos[m.getAttribute('data-mas')] = 1; return bloques(); }
+  var mn = ev.target.closest('[data-menos]'); if (mn) { abiertos[mn.getAttribute('data-menos')] = 0; return bloques(); }
+  if (ev.target.closest('#lineaMas')) { lineaToda = true; return linea(null); }
   var l = ev.target.closest('[data-luego]');
   if (l) { var L = luego(); L[l.getAttribute('data-luego')] = Date.now() + 3*3600*1000; localStorage.setItem('panel_luego', JSON.stringify(L)); toast('⏰ Te la vuelvo a enseñar en 3 horas'); return okeys(); }
   if (ev.target.closest('#tiraOk')) { var c = $('listaOkMovil'); if (c) c.style.display = c.style.display === 'none' ? 'block' : 'none'; return; }
@@ -405,6 +467,13 @@ if (!ID || !K) { $('bloques').innerHTML = '<div class="aviso">👇 Este panel se
 refrescar(true);
 setInterval(function(){ refrescar(false); }, 60000);
 setInterval(vivo, 30000);
+setInterval(function(){   // los relojes cuentan solos entre datos y datos
+  if (!D) return;
+  document.querySelectorAll('[data-reloj]').forEach(function(el){
+    var t = (D.tarjetas || []).filter(function(x){ return x.id === el.getAttribute('data-reloj'); })[0];
+    if (t) el.outerHTML = relojHTML(t);
+  });
+}, 30000);
 document.addEventListener('visibilitychange', function(){ if (!document.hidden) refrescar(false); });
 })();
 </script>
