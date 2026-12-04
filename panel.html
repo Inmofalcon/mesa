@@ -924,7 +924,7 @@ function abreOk(id){
     bMandar({tipo: 'mesa', l: o.l, i: o.i, d: d, h: o.h || '', c: cambio || ''}, boton, function(){
       var ya = hhmm(Date.now()/1000);
       okLoc[o.id] = d === 'f' ? {k: 'fuera', t: '🙈 Fuera: no sale'} : d === 'c' ? {k: 'marcha', t: '✏️ Rehaciendo con tu cambio…'} :
-        o.solo_aviso ? {k: 'ok', t: '👍 Entendido ' + ya} : {k: 'marcha', t: o.mensaje ? 'Enviando… desde las ' + ya + (/whatsapp/i.test(o.destino || '') ? ' (sale en cuanto el portátil lleve 90 s quieto)' : '') : '✅ Aprobado ' + ya};
+        o.solo_aviso ? {k: 'ok', t: '👍 Entendido ' + ya} : {k: 'marcha', t: o.mensaje ? 'Enviando… desde las ' + ya + (/whatsapp/i.test(o.destino || '') ? ' (sale ya: no toques el ratón ni el teclado unos 40 s)' : '') : '✅ Aprobado ' + ya};
       okeys(); if (typeof inicio === 'function') inicio(); abreOk(o.id);
     });
   };
@@ -1329,7 +1329,7 @@ function abreB(id){
       bCopiar(x.respuesta); bAbrir(x.abrir); toast('Texto copiado: pégalo en el chat que se ha abierto');
     }
     bMandar({tipo: 'bandeja', id: x.id, accion: 'enviar', h: x.h}, env, function(){   // se queda en la lista: «Enviando…» y luego «✔ enviado HH:MM»
-      x.accion = 'enviando'; x.accion_txt = 'Enviando… desde las ' + hhmm(Date.now()/1000) + (x.dest && /WhatsApp/.test(x.dest) ? ' (sale en cuanto dejes el portátil 90 s quieto)' : '');
+      x.accion = 'enviando'; x.accion_txt = 'Enviando… desde las ' + hhmm(Date.now()/1000) + (x.dest && /WhatsApp/.test(x.dest) ? ' (sale ya: no toques el ratón ni el teclado unos 40 s)' : '');
       bandeja(); abreB(x.id); });
   };
   var abr = $('bAbr'); if (abr) abr.onclick = function(){ bAbrir(x.abrir); };
