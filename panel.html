@@ -207,6 +207,10 @@ a{color:inherit}
 @keyframes qtiembla{0%,88%,100%{transform:translateX(0)}90%{transform:translateX(-2px)}92%{transform:translateX(2px)}94%{transform:translateX(-2px)}96%{transform:translateX(1px)}}
 .maq .caja-q{flex:none;width:auto;background:#16241d;border-color:#1f6b4b}
 .maq .caja-q b{white-space:normal}
+/* 04/12: vídeos que monta un ayudante (fuera de la cola pesada) */
+.ayq{background:#151b26;border:1px solid #2f4f7a;border-radius:14px;padding:8px;margin:0 0 10px}
+.ayq .zt{margin-bottom:6px}.ayq .fil{display:flex;gap:8px;flex-wrap:wrap}
+.ayq .caja-q{flex:1 1 200px;background:#18233a;border-color:#2f4f7a;font-size:11px;color:var(--d)}.ayq .caja-q b{white-space:normal}
 .maq .barra-q{height:6px;border-radius:4px;margin-top:6px;background:repeating-linear-gradient(-45deg,#35d88f 0 8px,#21915f 8px 16px);background-size:23px 6px;animation:qbarra 1.2s linear infinite}
 .maq .barra-q.pausa{background:#5a4a20;animation:none}
 @keyframes qbarra{to{background-position:23px 0}}
@@ -377,6 +381,17 @@ a{color:inherit}
 .ini-sec small{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:600}
 .inec{background:linear-gradient(135deg,#2c2110,#1c1912 70%);border:1px solid #ffb43d55;border-radius:18px;padding:10px 12px;margin-bottom:12px}
 .inec.cero{background:var(--card);border-color:var(--l)}
+/* 04/12 11:12: ☀️ Buenos días (solo Sergio) */
+.ibd{background:var(--card);border:1px solid var(--l);border-radius:18px;padding:10px 12px;margin-bottom:12px;font-size:13px;color:#c9ccd8}
+.ibd h3{font-size:15px;color:var(--t);margin:0 0 6px;display:flex;justify-content:space-between;align-items:baseline}.ibd h3 small{font-size:11px;color:var(--d);font-weight:600}
+.ibd ul{margin:0 0 6px 18px;padding:0}.ibd li{margin:2px 0;line-height:1.35}
+.ibd-l{margin:5px 0;line-height:1.35}.ibd-l b{color:var(--t)}
+.ibd-falta{margin:6px 0;padding:6px 9px;border-radius:10px;background:#3a1418;border:1px solid var(--r);color:#ffb3bc;line-height:1.35}.ibd-falta.gris{background:#1b1f2b;border-color:var(--l);color:var(--d)}
+.ibd-ll{margin:6px 0;padding:6px 9px;border-radius:10px;background:#2c2110;border:1px solid #ffb43d88;color:#ffd79a;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ibd-ll button{flex:none}
+.ibd-c{border-top:1px solid var(--l);padding:5px 0}.ibd-c summary{cursor:pointer;font-weight:800;color:var(--t);font-size:12.5px}.ibd-c summary small{color:var(--d);font-weight:600;margin-left:4px}
+.ibd-it{margin:6px 0 8px;padding-left:8px;border-left:2px solid var(--l)}.ibd-it p{margin:2px 0;line-height:1.35}.ibd-it p.li{color:#aeb3c4}
+.ibd-it blockquote{margin:3px 0;padding:4px 8px;background:#141720;border-radius:8px;color:var(--t)}
 .inec h2{font-size:14px;display:flex;align-items:center;gap:8px;margin:2px 0 8px}.inec h2 b{background:var(--w);color:#1a1205;border-radius:9px;min-width:26px;height:26px;display:grid;place-items:center;font-size:14px;animation:bote 1.6s infinite}
 .inec.cero h2 b{background:#1d3b30;color:var(--ok);animation:none}
 .ini-it{display:flex;gap:10px;align-items:center;padding:8px 6px;border-top:1px solid #ffffff10;cursor:pointer;border-radius:10px}
@@ -622,13 +637,37 @@ function bajar(url){
         .then(function(dat){ return JSON.parse(new TextDecoder().decode(dat)); });
     });
 }
+// 04/12 11:20 (Sergio: «al segundo, si no es engañoso»): raw de la rama guarda hasta 5 min (medido: media 71 s, hasta 281 s tarde).
+// Arreglo: la API de GitHub dice en qué versión (SHA) está la rama AHORA (con ?t= no sirve su copia de 60 s) y se baja esa versión
+// exacta por raw (una dirección nueva cada vez: no hay copia vieja). Sin llave, la API da 60 consultas por hora y por conexión (también
+// cuentan las respuestas 304, medido): se reparten las que quedan hasta la hora de renovarse (mínimo 20 s entre dos, 6 de reserva
+// para otro móvil en la misma wifi). Si se acaban, sigue con lo de antes (raw de la rama y de main, y la web) sin romperse.
+var API_REF = 'https://api.github.com/repos/Inmofalcon/mesa/git/ref/heads/panel-datos';
+var RAW_SHA = 'https://raw.githubusercontent.com/Inmofalcon/mesa/';
+var apiSig = 0, apiSha = '';
+function porSha(){
+  var now = Date.now();
+  if (now < apiSig) return Promise.reject(new Error('cupo'));
+  apiSig = now + 20000;
+  return fetch(API_REF + '?t=' + now, {cache: 'no-store'}).then(function(r){
+    var rem = parseInt(r.headers.get('X-RateLimit-Remaining'), 10), rst = parseInt(r.headers.get('X-RateLimit-Reset'), 10) * 1000;
+    if (!r.ok) { apiSig = rst > now ? rst : now + 600000; throw new Error('cupo'); }
+    if (rem >= 0 && rst > now) apiSig = now + Math.max(20000, (rst - now) / Math.max(1, rem - 6));
+    return r.json();
+  }).then(function(j){
+    var sha = j && j.object && j.object.sha;
+    if (!sha || !/^[0-9a-f]{40}$/.test(sha)) throw new Error('nodata');
+    apiSha = sha;
+    return bajar(RAW_SHA + sha + '/panel/' + ID + '.bin');
+  });
+}
 function cargar(){
   if (!clave) clave = crypto.subtle.importKey('raw', b64(K), 'AES-GCM', false, ['decrypt']);
   var ok = function(d){ return {d: d}; }, mal = function(e){ return {e: e}; };
   // 04/12 02:30: la copia directa de main (al momento tras cada subida a la web) y la rama del panel (cada minuto, pero raw la guarda
   // hasta 5 min en caché); la web Pages solo si fallan las dos (es la misma que main, pero tarda más en publicarse). Gana la más nueva.
-  return Promise.all([bajar(RAW_MAIN + 'panel/' + ID + '.bin').then(ok, mal), bajar(RAW + 'panel/' + ID + '.bin').then(ok, mal)]).then(function(rs){
-    if (!rs[0].d && !rs[1].d) return bajar('panel/' + ID + '.bin').then(ok, mal).then(function(r){ return [r]; });
+  return Promise.all([bajar(RAW_MAIN + 'panel/' + ID + '.bin').then(ok, mal), bajar(RAW + 'panel/' + ID + '.bin').then(ok, mal), porSha().then(ok, mal)]).then(function(rs){
+    if (!rs.some(function(r){ return r.d; })) return bajar('panel/' + ID + '.bin').then(ok, mal).then(function(r){ return [r]; });
     return rs;
   }).then(function(rs){
     var buenos = rs.filter(function(r){ return r.d; }).map(function(r){ return r.d; });
@@ -972,9 +1011,16 @@ function colaB(){
     pila = '<div class="ch gris' + (pm ? ' mal' : '') + '">🧪 ' + P.length + ' prueba' + (P.length > 1 ? 's' : '') + (pm ? ' · ' + pm + ' con error' : ' · bien') + '</div>' + pila;
   }
   var nR = H.length - P.length;
+  // 04/12 (Sergio 11:04: «y que salgan en la cola no?»): vídeos que monta un ayudante de una conversación del ordenador; se van solos al acabar
+  var AY = Q.ayudantes || [];
+  var ayH = !AY.length ? '' : '<div class="ayq"><div class="zt">🧑‍💻 Montando ahora con un ayudante</div><div class="fil">' + AY.map(function(a){
+    return '<div class="caja-q" style="--cc:#5b8def" title="' + esc((a.cliente ? a.cliente + ' · ' : '') + a.nombre + ' · ' + (a.encargo || '')) + '"><div>🧑‍💻 ' + esc(a.cliente || 'Ayudante') + '</div><b>' + esc(a.nombre) + '</b>' +
+      'Desde las ' + esc(cuando(a.desde)) + ' · lleva <b style="display:inline">' + dur((now - a.desde)/60) + '</b>' +
+      '<div>' + esc(a.estado === 'cola' ? 'Ha mandado su trabajo pesado a la cola' : (a.motivo || 'Lo hace un ayudante, no la cola')) + '</div></div>';
+  }).join('') + '</div></div>';
   var h = '<div class="cola"><div class="bh"><span class="pt" style="background:var(--ok)"></span><h2>🚦 La cola</h2><small>' +
-    A.length + ' en marcha · ' + E.length + ' esperando</small></div>' +
-    '<p class="qi">Los trabajos pesados (sacar vídeos, recortar personas) van de uno en uno para que el portátil no se ahogue. Aquí ves cuál va ahora y cuáles esperan.</p>' +
+    A.length + ' en marcha · ' + E.length + ' esperando' + (AY.length ? ' · ' + AY.length + ' con ayudante' : '') + '</small></div>' +
+    '<p class="qi">Los trabajos pesados (sacar vídeos, recortar personas) van de uno en uno para que el portátil no se ahogue. Aquí ves cuál va ahora y cuáles esperan.</p>' + ayH +
     '<div class="cinta">' +
       '<div class="hechos"><div class="zt">Terminados · 1 h</div><div class="pila">' + (pila || '<p class="qr">Nada aún</p>') + '</div>' +
         (nR > 5 ? '<p class="qr">y ' + (nR - 5) + ' más</p>' : '') + '</div>' +
@@ -1371,7 +1417,8 @@ function cxCargar(){
   if (!D || !D.cartera_v || D.cartera_v === cxV || D.cartera_v === cxCargando) return;
   var v = cxCargando = D.cartera_v;
   if (!clave) clave = crypto.subtle.importKey('raw', b64(K), 'AES-GCM', false, ['decrypt']);
-  fetch(RAW + 'panel/' + ID + 'c.bin?v=' + v, {cache: 'no-store'}).catch(function(){ return {ok: false}; })   // 04/12: primero la rama del panel (al momento)
+  fetch((apiSha ? RAW_SHA + apiSha + '/' : RAW) + 'panel/' + ID + 'c.bin?v=' + v, {cache: 'no-store'}).catch(function(){ return {ok: false}; })   // 04/12: primero la versión exacta de la rama (SHA), si no la rama
+    .then(function(r){ return (r.ok || !apiSha) ? r : fetch(RAW + 'panel/' + ID + 'c.bin?v=' + v, {cache: 'no-store'}).catch(function(){ return {ok: false}; }); })
     .then(function(r){ return r.ok ? r : fetch('panel/' + ID + 'c.bin?v=' + v, {cache: 'no-store'}); })
     .then(function(r){ if (!r.ok) throw new Error('nodata'); return r.arrayBuffer(); })
     .then(function(buf){ var u = new Uint8Array(buf); return clave.then(function(k){ return crypto.subtle.decrypt({name: 'AES-GCM', iv: u.slice(0, 12)}, k, u.slice(12)); }); })
@@ -1811,6 +1858,7 @@ function inicio(){
   h += '<div class="inec' + (N.length ? '' : ' cero') + '"><h2><b>' + (N.length || '✓') + '</b>' + (N.length ? 'Te necesita' + (N.length > 1 ? 'n' : '') + (nR ? ' · <span style="color:var(--r)">' + nR + ' urgente' + (nR > 1 ? 's' : '') + '</span>' : '') : 'Nada te espera ahora mismo') + '</h2>' +
     N.slice(0, corte).map(function(x){ return '<div class="ini-it' + (x.rojo ? ' rojo' : '') + '" ' + x.a + '><div class="ic">' + x.ic + '</div><div class="tx"><b>' + esc(x.b) + '</b><span>' + esc(x.s) + '</span></div><div class="ed">' + esc(x.ed) + '</div></div>'; }).join('') +
     (N.length > corte ? '<button class="mas" id="iniMas" style="margin-top:6px">Ver las ' + N.length + '</button>' : (iniTodo && N.length > 4 ? '<button class="mas" id="iniMas" style="margin-top:6px">Recoger</button>' : '')) + '</div>';
+  h += iniBD();   // 04/12: ☀️ Buenos días (solo Sergio)
   // 2. Las dos empresas
   var pz = T.filter(function(t){ return /^b[vp]:/.test(t.id) && !t.espera && (t.estado === 'mueve' || t.estado === 'rojo'); });   // lo que espera el okey de Paloma va en «Te necesita» (suyo) o en su tarjeta
   var Cl = D.clientes && D.clientes.cifras || {}, cob = (Cl.cobros || []).reduce(function(s, c){ return s + (parseFloat(String(c.total || '0').replace(/\./g, '').replace(',', '.')) || 0); }, 0);
@@ -1845,6 +1893,7 @@ function inicio(){
   g += '<div class="icard" data-emp="' + (pal ? 'boafe' : 'todo') + '" data-sec2="bloques"><h4>⚙️ En marcha<small>' + mv.length + '</small></h4>' +
     (mv.length || Q.length ? mv.slice(0, 5).map(function(t){ return '<div class="imv" data-iid="' + esc(t.id) + '"><i></i><span>' + esc(t.titulo) + '</span><small>' + esc(t.chip) + '</small></div>'; }).join('') +
       Q.slice(0, 1).map(function(j){ return '<div class="imv"><i></i><span>🚦 Portátil: ' + esc((j.cliente ? j.cliente + ' · ' : '') + j.nombre) + '</span><small>cola</small></div>'; }).join('') +
+      (D.cola && D.cola.ayudantes || []).slice(0, 2).map(function(a){ return '<div class="imv"><i></i><span>🧑‍💻 Ayudante: ' + esc((a.cliente ? a.cliente + ' · ' : '') + a.nombre) + '</span><small>desde ' + esc(cuando(a.desde)) + '</small></div>'; }).join('') +
       (mv.length > 5 ? '<div class="imv" style="color:var(--d)"><span>y ' + (mv.length - 5) + ' más</span></div>' : '') : '<div class="vacio" style="font-size:12px">Nada en marcha ahora mismo.</div>') + '</div>';
   var HI = (D.hoy && D.hoy.items || []).filter(function(x){ return x.t >= hoy0.getTime()/1000 && x.e !== 'equipo' && (!pal || x.e === 'boafe'); });
   var cnt = {}; HI.forEach(function(x){ var kk = x.e + ':' + x.k; cnt[kk] = (cnt[kk] || 0) + 1; });
@@ -1860,6 +1909,36 @@ function inicio(){
   var ea = $('enlacesAncho');   // en el ordenador no hay barra de abajo: botón de Inicio en la fila de enlaces
   if (ea && !ea.querySelector('[data-ini]')) ea.insertAdjacentHTML('afterbegin', '<a href="#" data-ini="1">🏠 Inicio</a>');
 }
+// 04/12 11:12 (Sergio): «☀️ Buenos días» en Inicio, solo Sergio (modulos/buenos_dias.py). Los canales, plegados (se recuerda cuál abrió).
+var bdAb = {};
+document.addEventListener('toggle', function(e){ var d = e.target; if (d && d.classList && d.classList.contains('ibd-c')) bdAb[d.getAttribute('data-k')] = d.open; }, true);
+function iniBD(){
+  var B = D.buenos_dias; if (!B || D.persona === 'Paloma') return '';
+  if (!B.hay) return '<div class="ibd"><h3>☀️ Buenos días</h3><div class="ibd-falta' + (B.tarde ? '' : ' gris') + '">' + esc(B.aviso || '') + '</div></div>';
+  var h = '<div class="ibd"><h3>☀️ Buenos días<small>' + (B.hecho ? 'salió a las ' + hhmm(B.hecho) : '') + '</small></h3>';
+  if ((B.resumen || []).length) h += '<ul>' + B.resumen.map(function(r){ return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>';
+  if (B.hoy) h += '<div class="ibd-l"><b>Hoy:</b> ' + esc(B.hoy) + '</div>';
+  if (B.aprob) h += '<div class="ibd-l"><b>✅ ' + esc(B.aprob) + '</b>' + (D.okeys ? ' <span style="color:var(--d)">· ahora hay ' + D.okeys.length + '</span>' : '') + '</div>';
+  if (B.falta) h += '<div class="ibd-falta"><b>Falta:</b> ' + esc(B.falta) + '</div>';
+  var L = B.llamadas;
+  if (L) h += (L.vistas || bdAb._vistas) ? '<div class="ibd-l">📞 Llamadas del iPhone: ya las has mirado' + (L.vistas ? ' (' + esc(L.vistas) + ')' : '') + '</div>' :
+    '<div class="ibd-ll"><span>📞 Llamadas sin mirar desde ' + esc(L.desde || 'anoche') + ': míralas en el móvil</span><button class="mas" id="bdVistas">Ya las he visto</button></div>';
+  h += (B.canales || []).map(function(c, i){
+    var k = c.t;
+    return '<details class="ibd-c" data-k="' + esc(k) + '"' + (bdAb[k] ? ' open' : '') + '><summary>' + esc(c.t) + '<small>' + c.items.length + '</small></summary>' +
+      c.items.map(function(it){
+        return '<div class="ibd-it">' + it.map(function(x, j){
+          if (x.q) return '<blockquote>' + esc(x.q) + '</blockquote>';
+          return (!x.li && j === 0 && it.length > 1) ? '<p><b>' + esc(x.t) + '</b></p>' : '<p class="' + (x.li ? 'li' : '') + '">' + (x.li ? '· ' : '') + esc(x.t) + '</p>';
+        }).join('') + '</div>';
+      }).join('') + '</details>';
+  }).join('');
+  return h + '</div>';
+}
+document.addEventListener('click', function(ev){
+  var b = ev.target.closest('#bdVistas'); if (!b) return;
+  bMandar({tipo: 'bandeja', id: 'buenos_dias', accion: 'llamadas_vistas'}, b, function(){ bdAb._vistas = true; inicio(); });
+});
 function iniOk(id){ return abreOk(id); }   // 04/12: el okey se decide aquí (abreOk)
 document.addEventListener('click', function(ev){
   if (!D) return;
