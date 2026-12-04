@@ -176,6 +176,16 @@ a{color:inherit}
 .act.viejo{background:#33240a;border-color:var(--w);color:var(--w)}.act.viejo i{background:var(--w);animation:none}
 .act small{font-weight:400;color:var(--d);margin-left:auto;font-size:11px}
 .ocupado{background:var(--card);border:1px dashed var(--l);border-radius:12px;padding:8px 12px;font-size:12px;color:var(--d);margin-bottom:12px}
+/* 04/12: bloque «🚦 La cola» (modulos/cola.py) */
+.cola{background:var(--card);border:1px solid var(--l);border-radius:16px;padding:12px 14px;margin-bottom:16px}
+.cola .qi{font-size:12px;color:var(--d);margin:-2px 0 8px;line-height:1.4}
+.cola .qt{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--d);font-weight:800;margin:10px 0 6px}
+.cola .qf{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--l);border-radius:12px;margin-bottom:6px;background:#1b1f2b}
+.cola .qf.va{border-color:#1f6b4b;background:#12251d}.cola .qf.tarde{border-color:var(--r);background:#2a1218}
+.cola .qn{width:24px;height:24px;border-radius:8px;background:#252a3a;display:grid;place-items:center;font-weight:900;font-size:12px;flex:none}
+.cola .va .qn{background:var(--ok);color:#0d0f15}.cola .tarde .qn{background:var(--r);color:#fff}
+.cola b{font-size:13px}.cola p{font-size:12px;color:var(--d);margin-top:2px;line-height:1.35}.cola .tarde p{color:#ffb3bc}
+.cola .qr{font-size:12px;color:var(--d);padding:2px 2px 4px;line-height:1.4}
 .avisov{font-size:12px;color:var(--w);font-weight:700;margin:-3px 0 7px}
 .aviso{background:#2a1218;border:1px solid var(--r);border-radius:14px;padding:12px;font-size:13px;margin-bottom:14px}
 .solo-ancho{display:none}
@@ -305,6 +315,7 @@ a{color:inherit}
    <div class="solo-movil" id="okMovil"></div>
    <div class="tabs" id="tabs"><button class="on" data-f="todo">Todo</button><button data-f="boafe">BOAFE</button><button data-f="inmo">Inmofalcon</button></div>
    <div id="bloques"></div>
+   <div id="cola"></div>
    <div id="clientesB"></div>
    <div id="equipo"></div>
    <div id="cartera"></div>
@@ -652,7 +663,49 @@ function pintar(antes){
   else $('avisos').innerHTML = '';
   $('ocupado').innerHTML = (D.ocupado && D.ocupado.length) ? '<div class="ocupado">🖥 Ordenador ocupado con: ' + D.ocupado.map(esc).join(' · ') + '</div>' : '';
   enlaces(); bandeja(); bloques(); okeys(); linea(antes); agenda(); vivo();
+  try { colaB(); } catch (e) {}   // 04/12: «🚦 La cola»
 }
+// ---------- 🚦 La cola (04/12/2026, modulos/cola.py; solo Sergio). Los minutos los cuenta la página ----------
+function colaB(){
+  var el = $('cola'); if (!el) return;
+  var Q = D && D.cola; if (!Q) { el.innerHTML = ''; return; }
+  var now = Date.now()/1000, A = Q.ahora || [], E = Q.espera || [];
+  var H = (Q.hechos || []).filter(function(j){ return j.fin && now - j.fin <= 3600; });
+  var grafVa = A.some(function(j){ return j.tipo === 'grafica'; });
+  function nom(j){ return (j.banco ? '🧪 Prueba de velocidad · ' : '') + (j.cliente ? j.cliente + ' · ' : '') + j.nombre; }
+  function tipo(j){ return j.tipo === 'corto' ? 'corto' : (j.tipo === 'grafica' ? 'largo · recorte con IA (va solo)' : 'largo'); }
+  function prio(j){ return j.prioridad ? ' · prioridad: ' + j.prioridad : ''; }
+  var h = '<div class="cola"><div class="bh"><span class="pt" style="background:var(--ok)"></span><h2>🚦 La cola</h2><small>' +
+    A.length + ' en marcha · ' + E.length + ' esperando</small></div>' +
+    '<p class="qi">Los trabajos pesados (sacar vídeos, recortar personas) van de uno en uno para que el portátil no se ahogue. Aquí ves cuál va ahora y cuáles esperan.</p>';
+  h += '<div class="qt">Ahora</div>';
+  h += A.length ? A.map(function(j){
+    return '<div class="qf va"><div class="qn">▶</div><div><b>' + esc(nom(j)) + '</b><p>' +
+      (j.estado === 'PAUSADO' ? 'Pausado un momento para que el portátil respire (empezó ' + esc(cuando(j.desde)) + ')' :
+        'En marcha desde las ' + esc(cuando(j.desde)) + ' · lleva ' + dur((now - j.desde)/60)) +
+      ' · ' + tipo(j) + (j.carril_corto ? ' · por el carril rápido' : '') + (j.quien ? ' · lo pidió ' + esc(j.quien) : '') + esc(prio(j)) + '</p></div></div>';
+  }).join('') : '<p class="qr">No va ninguno ahora mismo.</p>';
+  h += '<div class="qt">Esperando</div>';
+  h += E.length ? E.map(function(j){
+    var m = (now - j.encolado)/60, tarde = m > 15;
+    return '<div class="qf' + (tarde ? ' tarde' : '') + '"><div class="qn">' + j.n + '</div><div><b>' + esc(nom(j)) + '</b><p>' +
+      (tarde ? '⚠ ' : '') + 'Esperando ' + dur(m) + ' (desde las ' + esc(cuando(j.encolado)) + ') · ' + tipo(j) +
+      (j.quien ? ' · lo pidió ' + esc(j.quien) : '') + esc(prio(j)) +
+      (grafVa && j.tipo !== 'corto' ? ' · espera a que acabe el recorte' : '') + '</p></div></div>';
+  }).join('') : '<p class="qr">Nada esperando.</p>';
+  var P = H.filter(function(j){ return j.banco; }), R = H.filter(function(j){ return !j.banco; });
+  function cuenta(L){
+    var ok = L.filter(function(j){ return j.ok; }).length, ca = L.filter(function(j){ return j.cancelado; }).length, er = L.length - ok - ca;
+    return [ok ? ok + ' bien' : '', er ? er + ' con error' : '', ca ? ca + ' cancelado' + (ca > 1 ? 's' : '') : ''].filter(Boolean).join(', ');
+  }
+  h += '<div class="qt">Terminado en la última hora</div>';
+  if (!H.length) h += '<p class="qr">Nada en la última hora.</p>';
+  if (R.length) h += '<p class="qr">✅ ' + R.length + ' trabajo' + (R.length > 1 ? 's' : '') + ': ' + cuenta(R) + '<br>' +
+    R.map(function(j){ return (j.ok ? '✓ ' : (j.cancelado ? '· ' : '✗ ')) + esc((j.cliente ? j.cliente + ' · ' : '') + j.nombre) + ' (' + esc(cuando(j.fin)) + ')'; }).join('<br>') + '</p>';
+  if (P.length) h += '<p class="qr">🧪 ' + P.length + ' prueba' + (P.length > 1 ? 's' : '') + ' de velocidad: ' + cuenta(P) + '</p>';
+  el.innerHTML = h + '</div>';
+}
+setInterval(function(){ if (D && D.cola && !document.hidden) { try { colaB(); } catch (e) {} } }, 60000);   // los minutos cuentan solos
 
 // ---------- detalle ----------
 function abre(id){
