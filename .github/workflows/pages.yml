@@ -20,6 +20,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: main   # siempre lo ÚLTIMO de main (una ejecución atrasada no publica una versión vieja)
       - uses: actions/upload-pages-artifact@v4
         with:
           path: .
