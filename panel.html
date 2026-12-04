@@ -998,6 +998,13 @@ function enlaces(){
     });
     var no = $('navOk'); if (no) no.onclick = function(ev){ ev.preventDefault(); tg.openTelegramLink(E.mesa); };
   }
+  // 04/12/2026: sin chat de APROBACIONES (Sergio decide todo aquí): «Okeys» lleva a «Te necesitan» del Inicio y se quita el enlace
+  if (!E.mesa) {
+    var a0 = $('enlacesAncho').querySelector('a'); if (a0 && /APROBACIONES/.test(a0.textContent)) a0.remove();
+    $('navOk').removeAttribute('target');
+    $('navOk').onclick = function(ev){ ev.preventDefault(); var b = document.querySelector('[data-p="inicio"]'); if (b) b.click();
+      setTimeout(function(){ var c = $('cajaOk'); if (c && c.offsetParent) c.scrollIntoView({behavior: 'smooth'}); else window.scrollTo(0, 0); }, 80); };
+  }
   var va = $('verAgenda'); if (va) va.onclick = function(ev){ ev.preventDefault(); pantalla(document.getElementById('p-agenda').classList.contains('on') ? 'como' : 'agenda'); };
   $('ordNota').textContent = (D.orden_senddata && desdeTecla) || !enTelegram ? 'Le llega sola a tu bot, como si la escribieras' + (enTelegram ? '.' : ' (en el portátil).') :
     (D.orden_senddata ? 'Se copia y se abre tu bot. Para que vaya sola, abre el panel con la tecla 📊 Cómo va de abajo del chat.' :
