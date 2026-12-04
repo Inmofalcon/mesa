@@ -267,6 +267,8 @@ a{color:inherit}
 .babr{color:#7aa2ff;font-weight:800;cursor:pointer;font-size:12px;text-decoration:none}.bb1{background:var(--ok);color:#0d2417}.bb2{background:#7aa2ff;color:#0e1630}.bb3{background:#3a3f4d;color:#eee}
 .bcambio textarea{width:100%;min-height:70px;background:#0f1117;border:1px solid var(--l);color:var(--t);border-radius:10px;padding:10px;font:inherit;font-size:14px;margin:8px 0}
 .bestado{font-size:12.5px;padding:8px 10px;border-radius:10px;background:#1f2540;color:#c6cdfa;margin-bottom:10px}
+.okmini{display:block;max-width:100%;max-height:340px;border-radius:10px;margin:0 auto 10px;border:1px solid var(--l)}.ok.okhecha{opacity:.8}.ok .bestado{margin:4px 0 0}
+.okest-ok{background:#13301f;color:#9fe0bb}.okest-fallo{background:#3a1717;color:#ffb3b3}.okest-fuera{background:#262a35;color:#a9adba}
 .bvacio{font-size:13px;color:var(--d);padding:14px 6px;text-align:center}
 /* 🎯 CLIENTES BOAFE (04/12/2026, modulos/boafe_clientes.py). Paloma y Sergio: lo pactado frente a lo entregado este mes */
 .clb{margin:6px 0 20px}.clb .bh small{font-size:10.5px}
@@ -776,25 +778,76 @@ function abreEq(id){
 }
 
 function luego(){ try { return JSON.parse(localStorage.getItem('panel_luego') || '{}'); } catch(e){ return {}; } }
+// 04/12/2026 (Sergio): los okeys de APROBACIONES se DECIDEN aquí (abreOk). okLoc: lo decidido en esta pantalla hasta que lleguen datos nuevos
+var okLoc = {};
+function okVivo(o){ return !o.dec && !okLoc[o.id]; }
+function okEst(o){ return o.dec ? {k: o.dec, t: o.dec_txt} : (okLoc[o.id] || null); }   // lo que dicen los datos manda sobre lo de esta pantalla
 function okeys(){
   var L = luego(), ahora = Date.now();
-  var O = (D.okeys || []).filter(function(o){ return !(L[o.id] && L[o.id] > ahora); });
+  var O = (D.okeys || []).filter(function(o){ return okVivo(o) && !(L[o.id] && L[o.id] > ahora); });
+  var H = (D.okeys || []).filter(function(o){ return !okVivo(o); });
   $('nok').textContent = O.length;
-  var lista = O.length ? O.map(function(o){
-    return '<div class="ok" id="o_' + esc(o.id) + '"><div class="q">' + esc(o.que) + (o.quien ? ' · ' + esc(o.quien) : '') + '<span>' + (o.desde ? hace(o.desde) : '') + '</span></div>' +
-      (D.persona === 'Sergio' && o.de === 'Paloma' ? '<div class="nota">(es de Paloma)</div>' : '') +
+  var tarj = function(o){ var est = okEst(o);
+    return '<div class="ok' + (est ? ' okhecha' : '') + '" id="o_' + esc(o.id) + '"><div class="q">' + esc(o.que) + (o.quien ? ' · ' + esc(o.quien) : '') + '<span>' + (o.desde ? hace(o.desde) : '') + '</span></div>' +
+      (D.persona === 'Sergio' && o.de === 'Paloma' ? '<div class="nota">(es de Paloma: lo decide ella)</div>' : '') +
       '<p>' + esc(o.texto || o.lote) + '</p>' +
-      '<a class="btn si" href="' + esc(o.abrir) + '" target="_blank" rel="noopener">Sí, ábrela</a>' +
-      '<button class="btn no" data-luego="' + esc(o.id) + '">Más tarde</button>' +
-      '<a class="btn mini" href="' + esc(o.ver) + '" target="_blank" rel="noopener">ver tarjeta</a></div>';
-  }).join('') + '<div class="nota">Las decides en APROBACIONES (botón «Abrir la mesa» de su chat): aquí no se aprueba nada, para que nunca haya dos caminos.</div>'
-    : '<div class="vacio">Nada te espera ahora mismo.</div>';
+      (est ? '<div class="bestado okest-' + esc(est.k) + '">' + esc(est.t) + '</div>' :
+       o.mio ? '<button class="btn si" data-okd="' + esc(o.id) + '">' + (o.solo_aviso ? '👀 Ver el aviso' : '✅ Ver y decidir') + '</button><button class="btn no" data-luego="' + esc(o.id) + '">Más tarde</button>'
+             : '<a class="btn mini" href="' + esc(o.ver) + '" target="_blank" rel="noopener">ver tarjeta</a>') + '</div>';
+  };
+  var lista = (O.length || H.length) ? O.map(tarj).join('') + H.map(tarj).join('') : '<div class="vacio">Nada te espera ahora mismo.</div>';
   $('okeysAncho').innerHTML = lista;
   var nombres = O.slice(0, 3).map(function(o){ return o.quien || o.que; }).join(' · ');
   $('okMovil').innerHTML = '<div class="okeys' + (O.length ? '' : ' cero') + '" id="tiraOk"><div class="num">' + O.length + '</div><div><b>' +
     (O.length ? 'Te espera' + (O.length > 1 ? 'n ' : ' ') + O.length + ' okey' + (O.length > 1 ? 's' : '') : 'Sin okeys pendientes') + '</b><p>' +
     (O.length ? esc(nombres) : 'APROBACIONES está al día') + '</p></div>' + (O.length ? '<span class="fl">›</span>' : '') + '</div>' +
-    (O.length ? '<div class="caja" id="listaOkMovil" style="display:none">' + lista + '</div>' : '');
+    ((O.length || H.length) ? '<div class="caja" id="listaOkMovil" style="display:none">' + lista + '</div>' : '');
+}
+// Detalle de un okey: captura, lo que llegó, contexto, el texto EXACTO y su destino. Botones: Enviar/Aprobar (dos toques), Cambiar, Fuera;
+// los avisos, Entendido. Manda {tipo:'mesa', l, i, d, h, c} al bot (tecla o receptor local); mesa.py comprueba dueño, huella y que no estuviera decidida.
+function abreOk(id){
+  var o = (D.okeys || []).filter(function(x){ return x.id === id; })[0]; if (!o) return;
+  var est = okEst(o);
+  $('dh').textContent = (o.que || 'Okey') + (o.quien ? ' · ' + o.quien : '');
+  $('dq').textContent = [o.ficha, o.hora, (o.lote || '') + (o.n ? ' · ' + o.n : '')].filter(function(s){ return s; }).join(' · ');
+  $('dlp').innerHTML = '';
+  if (!o.mio) {
+    $('dp').innerHTML = '<p>' + esc(o.texto || o.lote || '') + '</p>' + (est ? '<div class="bestado">' + esc(est.t) + '</div>' : '') + '<p class="nota">Es de ' + esc(o.de || '') + ': lo decide ' + (o.de === 'Paloma' ? 'ella' : 'él') + ' en su panel o en APROBACIONES.</p>';
+    $('db').innerHTML = '<a class="btn mini" href="' + esc(o.ver) + '" target="_blank" rel="noopener">ver tarjeta</a><button class="btn no" id="cerrar">Cerrar</button>';
+    $('det').classList.add('ver'); $('velo').classList.add('ver'); $('cerrar').onclick = cierra; return;
+  }
+  var txt = o.respuesta || o.pie || '';
+  $('dp').innerHTML = (/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(o.mini || '') ? '<img class="okmini" src="' + o.mini + '" alt="captura">' : '') +
+    (o.llego ? '<div class="bburb">' + esc(o.llego) + '</div>' : '') +
+    ((o.contexto || o.nota) ? '<div class="bctx">' + (o.contexto ? '<b>Contexto:</b> ' + esc(o.contexto) : '') + (o.nota ? (o.contexto ? '<br>' : '') + '<b>Ojo:</b> ' + esc(o.nota) : '') + '</div>' : '') +
+    (est ? '<div class="bestado okest-' + esc(est.k) + '">' + esc(est.t) + '</div>' : '') +
+    (!o.solo_aviso && txt ? (o.asunto ? '<div class="bfirma" style="text-align:left">Asunto: <b>' + esc(o.asunto) + '</b></div>' : '') +
+      '<div class="prop bprop">' + esc(txt) + '</div><div class="bfirma">' + (o.respuesta ? 'Texto EXACTO que sale' : 'Texto de la publicación') + (o.destino ? ' · ' + esc(o.destino) : '') + '</div>' : '') +
+    (o.enlace ? '<div class="bfirma" style="text-align:left"><a class="babr" href="' + esc(o.enlace) + '" target="_blank" rel="noopener">🔗 Ver el enlace</a></div>' : '');
+  var si = o.mensaje ? '✅ Enviar' : '✅ Aprobar';
+  $('db').innerHTML = '<div class="bbots">' + (est ? '' : o.solo_aviso ? '<button class="bb1" id="okA">👍 Entendido</button>' :
+      '<button class="bb1" id="okA">' + si + '</button><button class="bb2" id="okC">✏️ Cambiar</button><button class="bb3" id="okF">🙈 Fuera</button>') +
+    (est ? '' : '<button class="bb3" data-luego="' + esc(o.id) + '">⏰ Más tarde</button>') +
+    '<a class="btn mini" href="' + esc(o.ver) + '" target="_blank" rel="noopener" style="align-self:center">ver en APROBACIONES</a><button class="btn no" id="cerrar">Cerrar</button></div>' +
+    '<div class="bcambio" id="okCaja" style="display:none"><textarea id="okTxt" placeholder="Qué cambio: «más corto», «dile que el lunes a las 12», «sin precio»…"></textarea><button class="bb2" id="okCOk" style="border:0;border-radius:10px;padding:10px 13px;font-weight:800">Que el mentor lo rehaga</button></div>';
+  $('det').classList.add('ver'); $('velo').classList.add('ver'); $('cerrar').onclick = cierra;
+  var manda = function(d, boton, cambio){
+    bMandar({tipo: 'mesa', l: o.l, i: o.i, d: d, h: o.h || '', c: cambio || ''}, boton, function(){
+      var ya = hhmm(Date.now()/1000);
+      okLoc[o.id] = d === 'f' ? {k: 'fuera', t: '🙈 Fuera: no sale'} : d === 'c' ? {k: 'marcha', t: '✏️ Rehaciendo con tu cambio…'} :
+        o.solo_aviso ? {k: 'ok', t: '👍 Entendido ' + ya} : {k: 'marcha', t: o.mensaje ? 'Enviando… desde las ' + ya + (/whatsapp/i.test(o.destino || '') ? ' (sale en cuanto el portátil lleve 90 s quieto)' : '') : '✅ Aprobado ' + ya};
+      okeys(); if (typeof inicio === 'function') inicio(); abreOk(o.id);
+    });
+  };
+  var a = $('okA');
+  if (a) a.onclick = function(){
+    if (!o.solo_aviso && !a._seguro) { a._seguro = true; a.textContent = '¿Seguro? Toca otra vez'; a.style.background = 'var(--w)';
+      setTimeout(function(){ if (a && !a.disabled) { a._seguro = false; a.textContent = si; a.style.background = ''; } }, 5000); return; }
+    manda('a', a);
+  };
+  var c = $('okC'); if (c) c.onclick = function(){ $('okCaja').style.display = 'block'; $('okTxt').focus(); };
+  var cOk = $('okCOk'); if (cOk) cOk.onclick = function(){ var t = $('okTxt').value.trim(); if (!t) return; manda('c', cOk, t.slice(0, 900)); };
+  var f = $('okF'); if (f) f.onclick = function(){ manda('f', f); };
 }
 function linea(antes){
   var vist = {}; (antes && antes.linea || []).forEach(function(e){ vist[e.t + e.texto] = 1; });
@@ -1598,7 +1651,7 @@ function ofGente(){
     (B.radar || {}).ultimo ? 'Último repaso ' + hhmm(B.radar.ultimo) + ((B.radar || {}).proximo ? ' · próximo ' + hhmm(B.radar.proximo) : '') : 'Aún no ha pasado hoy');
   G.push({id:'radar', z:'inmo', n:'Radar de la Bandeja', rol:'Cada 30 min mira WhatsApp, Idealista, correo, redes y llamadas, y apunta lo que hay que contestar.', look:'radar', est:ra.est, txt:ra.txt, items:ra.items, ir:['inmo','bandeja']});
   var conR = Cn.filter(function(x){ return x.respuesta; }), viejas = Cn.filter(function(x){ return bEst(x) === 'rojo'; });
-  var okI = (D.okeys || []).filter(function(o){ return o.empresa !== 'boafe'; });
+  var okI = (D.okeys || []).filter(function(o){ return o.empresa !== 'boafe' && okVivo(o); });
   G.push({id:'mentor', z:'inmo', n:'Mentor', rol:'Prepara en tu voz las respuestas a los clientes. Nada sale sin tu okey.', look:'mentor',
     est: Cn.length || okI.length ? (viejas.length ? 'atasco' : 'necesita') : 'libre', lab: viejas.length ? 'Te necesita ya' : '',
     txt: Cn.length ? conR.length + ' respuesta' + (conR.length === 1 ? '' : 's') + ' lista' + (conR.length === 1 ? '' : 's') + ' para tu okey' + (viejas.length ? ' · ' + viejas.length + ' llevan más de 2 h' : '') :
@@ -1736,7 +1789,7 @@ function empNav(){
 }
 function iniNec(){   // lo que te necesita: okeys, consultas que nos tocan (rojo > 2 h), lo parado nuestro; Paloma: lo que falta de su okey
   var L = [], pal = D.persona === 'Paloma', lg = luego(), now = Date.now();
-  (D.okeys || []).filter(function(o){ return !(lg[o.id] && lg[o.id] > now); }).forEach(function(o){
+  (D.okeys || []).filter(function(o){ return okVivo(o) && !(lg[o.id] && lg[o.id] > now); }).forEach(function(o){
     L.push({ic:'✅', b:(o.que || 'Okey') + (o.quien ? ' · ' + o.quien : ''), s:o.texto || o.lote || '', ed:o.desde ? hace(o.desde).replace('hace ', '') : '', t:o.desde || 0, a:'data-iok="' + esc(o.id) + '"'}); });
   if (!pal && D.bandeja) (D.bandeja.consultas || []).filter(function(x){ return !bHechos[x.id]; }).forEach(function(x){
     var ic = {}; (D.bandeja.canales || []).forEach(function(c){ ic[c.k] = c.i; });
@@ -1807,14 +1860,7 @@ function inicio(){
   var ea = $('enlacesAncho');   // en el ordenador no hay barra de abajo: botón de Inicio en la fila de enlaces
   if (ea && !ea.querySelector('[data-ini]')) ea.insertAdjacentHTML('afterbegin', '<a href="#" data-ini="1">🏠 Inicio</a>');
 }
-function iniOk(id){
-  var o = (D.okeys || []).filter(function(x){ return x.id === id; })[0]; if (!o) return;
-  $('dh').textContent = (o.que || 'Okey') + (o.quien ? ' · ' + o.quien : ''); $('dq').textContent = o.desde ? 'desde ' + cuando(o.desde) + ' · ' + hace(o.desde) : '';
-  $('dlp').innerHTML = ''; $('dp').innerHTML = '<p>' + esc(o.texto || o.lote || '') + '</p><p class="nota">Se decide en APROBACIONES: aquí no se aprueba nada, para que nunca haya dos caminos.</p>';
-  $('db').innerHTML = '<a class="btn si" href="' + esc(o.abrir) + '" target="_blank" rel="noopener">Sí, ábrela</a><button class="btn no" data-luego="' + esc(o.id) + '">Más tarde</button>' +
-    '<a class="btn mini" href="' + esc(o.ver) + '" target="_blank" rel="noopener">ver tarjeta</a><button class="btn no" id="cerrar">Cerrar</button>';
-  $('det').classList.add('ver'); $('velo').classList.add('ver'); $('cerrar').onclick = cierra;
-}
+function iniOk(id){ return abreOk(id); }   // 04/12: el okey se decide aquí (abreOk)
 document.addEventListener('click', function(ev){
   if (!D) return;
   var x;
@@ -1822,6 +1868,7 @@ document.addEventListener('click', function(ev){
   if ((x = ev.target.closest('[data-luego]'))) { cierra(); setTimeout(inicio, 0); return; }
   if ((x = ev.target.closest('#iniMas'))) { iniTodo = !iniTodo; return inicio(); }
   if ((x = ev.target.closest('[data-iok]'))) return iniOk(x.getAttribute('data-iok'));
+  if ((x = ev.target.closest('[data-okd]'))) return abreOk(x.getAttribute('data-okd'));
   if ((x = ev.target.closest('[data-ibq]'))) return abreB(x.getAttribute('data-ibq'));
   if ((x = ev.target.closest('[data-iid]'))) { ev.stopPropagation(); return abre(x.getAttribute('data-iid')); }
   if ((x = ev.target.closest('[data-ofid]'))) return abre(x.getAttribute('data-ofid'));
