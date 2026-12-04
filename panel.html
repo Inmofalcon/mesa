@@ -269,6 +269,10 @@ a{color:inherit}
 .bfirma{font-size:11px;color:var(--d);text-align:right;margin-bottom:10px}
 .bbots{display:flex;gap:7px;flex-wrap:wrap}.bbots button{border:0;border-radius:10px;padding:10px 13px;font-weight:800;cursor:pointer;font-size:13.5px;font-family:inherit}
 .babr{color:#7aa2ff;font-weight:800;cursor:pointer;font-size:12px;text-decoration:none}.bb1{background:var(--ok);color:#0d2417}.bb2{background:#7aa2ff;color:#0e1630}.bb3{background:#3a3f4d;color:#eee}
+.bcambio{margin:12px 0 4px;padding:12px;border:1px solid var(--eq);border-radius:14px;background:#151a2a}
+.bcambio .bcam-t{display:block;font-size:15px;font-weight:800;color:var(--t)}
+.bcambio #bCamOk{display:block;width:100%;background:var(--eq);color:#fff;font-size:15px;padding:13px!important;cursor:pointer;font-family:inherit}
+.bcambio .bcam-no{display:block;margin:8px auto 0;background:none;border:0;color:var(--d);font:inherit;font-size:12.5px;cursor:pointer;text-decoration:underline}
 .bcambio textarea{width:100%;min-height:70px;background:#0f1117;border:1px solid var(--l);color:var(--t);border-radius:10px;padding:10px;font:inherit;font-size:14px;margin:8px 0}
 .bestado{font-size:12.5px;padding:8px 10px;border-radius:10px;background:#1f2540;color:#c6cdfa;margin-bottom:10px}
 .okmini{display:block;max-width:100%;max-height:340px;border-radius:10px;margin:0 auto 10px;border:1px solid var(--l)}.ok.okhecha{opacity:.8}.ok .bestado{margin:4px 0 0}
@@ -552,6 +556,38 @@ a{color:inherit}
 .ofz.pausa *{animation-play-state:paused!important}
 .dofi{background:#141720;border:1px solid var(--l);border-radius:12px;padding:8px 10px;margin:6px 0;cursor:pointer;font-size:12.5px}
 .dofi b{display:block;font-size:13px}.dofi span{color:var(--d);font-size:11.5px}
+/* 04/12/2026 13:00 (Sergio: «bloques que se pudieran cerrar y abrir»): bloques plegables. Cabecera con resumen; se recuerda por vista y persona */
+.plg{background:var(--card);border:1px solid var(--l);border-radius:16px;margin-bottom:12px;transition:border-color .3s}
+.plg.plg-w{background:linear-gradient(135deg,#2c2110,#1c1912 70%);border-color:#ffb43d55}
+.plg.al:not(.on){border-color:#ff4f6288}
+.plg-h{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;color:var(--t);font:inherit;padding:12px 14px;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent;border-radius:16px}
+.plg-h:focus-visible{outline:2px solid var(--eq);outline-offset:-2px}
+.plg-t{font-size:13px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;white-space:nowrap;flex:none}
+.plg-r{flex:1;min-width:0;text-align:right;font-size:11.5px;color:var(--d);font-weight:600;line-height:1.3;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.plg-r b{color:var(--t);font-weight:800}
+.plg-al{flex:none;background:var(--r);color:#fff;font-size:11px;font-weight:900;border-radius:10px;min-width:20px;height:20px;padding:0 6px;display:grid;place-items:center;animation:bote 1.6s infinite}
+.plg-f{flex:none;color:var(--d);font-size:20px;line-height:1;width:14px;text-align:center;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.plg.on>.plg-h .plg-f{transform:rotate(90deg)}
+.plg-c{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:0fr;transition:grid-template-rows .32s cubic-bezier(.2,.8,.2,1)}
+.plg.on>.plg-c{grid-template-rows:1fr}
+.plg-in{min-height:0;min-width:0;overflow:hidden}
+.plg.ini .plg-c,.plg.ini .plg-f{transition:none!important}
+.plg.on:not(.anim)>.plg-c>.plg-in{overflow:visible}
+.plg:not(.on):not(.anim)>.plg-c{visibility:hidden}
+.plg-p{padding:0 12px 12px}
+.plg.ini:has(>.plg-c>.plg-in>.plg-p>div:empty){display:none}
+.plg-p>div>.bdj,.plg-p>div>.cola,.plg-p>div>.hoyb,.plg-p>.ibd,.plg-p>.inec{background:none;border:0;padding:0;margin:0;border-radius:0}
+.plg-p>div>.clb,.plg-p>div>.dn,.plg-p>div>.cx,.plg-p>div>.eqb{margin:0}
+.plg-p>.inec>h2,.plg-p>.ibd>h3,#oficina>.ini-sec:first-child,#bandeja>.bdj>.bdj-h>h2,
+#cola>.cola>.bh>h2,#cola>.cola>.bh>.pt,#clientesB>.clb>.bh>h2,#clientesB>.clb>.bh>.pt,#dineroB>.dn>.bh>h2,#dineroB>.dn>.bh>.pt,
+#equipo>.eqb>.bh>h2,#equipo>.eqb>.bh>.pt,#cartera>.cx>.bh>h2,#cartera>.cx>.bh>.pt,#hoyB>.hoyb>.bh>h2,#hoyB>.hoyb>.bh>.pt{display:none}
+#bandeja>.bdj>.bdj-h{justify-content:flex-end}
+.lado .plg .linea{margin-top:2px}
+.plg-todo{display:flex;justify-content:flex-end;margin:-4px 0 10px}
+.plg-todo button{background:none;border:1px solid var(--l);color:var(--d);border-radius:10px;padding:5px 11px;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
+.plg-todo button:active{background:#ffffff0b}
+@media (max-width:420px){.plg-t{font-size:12px;letter-spacing:.8px}.plg-h{padding:11px 12px;gap:7px}.plg-r{font-size:11px}.plg-p{padding:0 10px 10px}}
+@media (prefers-reduced-motion:reduce){.plg-c,.plg-f{transition:none}.plg-al{animation:none}}
 </style></head><body>
 <div class="toast" id="toast"></div>
 <div class="velo" id="velo"></div>
@@ -563,7 +599,8 @@ a{color:inherit}
   <div id="ocupado"></div>
   <div class="enlaces-ancho solo-ancho" id="enlacesAncho"></div>
   <div id="avisos"></div>
-  <div class="pantalla" id="p-inicio"><div id="inicio"></div><div id="oficina"></div></div>
+  <div class="plg-todo" id="plgTodoF" style="display:none"><button type="button" id="plgTodo">Abrir todo</button></div>
+  <div class="pantalla" id="p-inicio"><div id="inicio"></div><section class="plg on ini" data-plg="oficina"><button type="button" class="plg-h"></button><div class="plg-c"><div class="plg-in"><div class="plg-p"><div id="oficina"></div></div></div></div></section></div>
   <div class="pantalla on" id="p-como">
    <div id="empNav"></div>
    <div class="anillos">
@@ -571,22 +608,22 @@ a{color:inherit}
     <div class="an" data-f="rojo"><svg viewBox="0 0 70 70"><circle class="f" cx="35" cy="35" r="29"/><circle class="v" id="r2" cx="35" cy="35" r="29" stroke="#ff4f62"/></svg><b id="n2">0</b><span>parados</span></div>
     <div class="an" data-f="listo"><svg viewBox="0 0 70 70"><circle class="f" cx="35" cy="35" r="29"/><circle class="v" id="r3" cx="35" cy="35" r="29" stroke="#8b90a3"/></svg><b id="n3">0</b><span>listos hoy</span></div>
    </div>
-   <div id="bandeja"></div>
+   <section class="plg on ini" data-plg="bandeja"><button type="button" class="plg-h"></button><div class="plg-c"><div class="plg-in"><div class="plg-p"><div id="bandeja"></div></div></div></div></section>
    <div class="solo-movil" id="okMovil"></div>
    <div class="tabs" id="tabs"><button class="on" data-f="todo">Todo</button><button data-f="boafe">BOAFE</button><button data-f="inmo">Inmofalcon</button></div>
-   <div id="bloques"></div>
-   <div id="hoyB"></div>
-   <div id="cola"></div>
-   <div id="clientesB"></div>
-   <div id="dineroB"></div>
-   <div id="equipo"></div>
-   <div id="cartera"></div>
+   <section class="plg on ini" data-plg="bloques"><button type="button" class="plg-h"></button><div class="plg-c"><div class="plg-in"><div class="plg-p"><div id="bloques"></div></div></div></div></section>
+   <section class="plg on ini" data-plg="hoyB"><button type="button" class="plg-h"></button><div class="plg-c"><div class="plg-in"><div class="plg-p"><div id="hoyB"></div></div></div></div></section>
+   <section class="plg on ini" data-plg="cola"><button type="button" class="plg-h"></button><div class="plg-c"><div class="plg-in"><div class="plg-p"><div id="cola"></div></div></div></div></section>
+   <section class="plg on ini" data-plg="clientesB"><button type="button" class="plg-h"></button><div class="plg-c"><div class="plg-in"><div class="plg-p"><div id="clientesB"></div></div></div></div></section>
+   <section class="plg on ini" data-plg="dineroB"><button type="button" class="plg-h"></button><div class="plg-c"><div class="plg-in"><div class="plg-p"><div id="dineroB"></div></div></div></div></section>
+   <section class="plg on ini" data-plg="equipo"><button type="button" class="plg-h"></button><div class="plg-c"><div class="plg-in"><div class="plg-p"><div id="equipo"></div></div></div></div></section>
+   <section class="plg on ini" data-plg="cartera"><button type="button" class="plg-h"></button><div class="plg-c"><div class="plg-in"><div class="plg-p"><div id="cartera"></div></div></div></div></section>
   </div>
   <div class="pantalla" id="p-agenda"><button class="evol evol2" data-ini="1">‹ Inicio</button><div class="caja"><h2><span class="pt" style="background:var(--inmo)"></span>Agenda de hoy</h2><div id="agenda"></div></div></div>
  </div>
  <div class="lado" id="lado">
   <div class="caja solo-ancho" id="cajaOk"><h2><span class="pt" style="background:var(--w)"></span>Te necesitan (<span id="nok">0</span>)</h2><div id="okeysAncho"></div></div>
-  <div class="caja"><h2><span class="pt" style="background:var(--eq)"></span>Lo que va pasando</h2><div class="linea" id="linea"></div></div>
+  <section class="plg on ini" data-plg="linea"><button type="button" class="plg-h"></button><div class="plg-c"><div class="plg-in"><div class="plg-p"><div class="linea" id="linea"></div></div></div></div></section>
   <div class="caja orden"><h2><span class="pt" style="background:var(--ok)"></span>Dar una orden</h2>
    <textarea id="ord" placeholder="Ej.: prioriza el circo y avisa a Paloma"></textarea>
    <div class="fila"><span class="nota" id="ordNota"></span><button class="btn si" id="ordBtn">Enviar</button></div></div>
@@ -1002,7 +1039,7 @@ function enlaces(){
   if (!E.mesa) {
     var a0 = $('enlacesAncho').querySelector('a'); if (a0 && /APROBACIONES/.test(a0.textContent)) a0.remove();
     $('navOk').removeAttribute('target');
-    $('navOk').onclick = function(ev){ ev.preventDefault(); var b = document.querySelector('[data-p="inicio"]'); if (b) b.click();
+    $('navOk').onclick = function(ev){ ev.preventDefault(); var b = document.querySelector('[data-p="inicio"]'); if (b) b.click(); plgVe('inec', true);
       setTimeout(function(){ var c = $('cajaOk'); if (c && c.offsetParent) c.scrollIntoView({behavior: 'smooth'}); else window.scrollTo(0, 0); }, 80); };
   }
   var va = $('verAgenda'); if (va) va.onclick = function(ev){ ev.preventDefault(); pantalla(document.getElementById('p-agenda').classList.contains('on') ? 'como' : 'agenda'); };
@@ -1245,6 +1282,7 @@ function pantalla(p){
   document.querySelectorAll('.pantalla').forEach(function(x){ x.classList.toggle('on', x.id === 'p-' + p); });
   document.querySelectorAll('.nav [data-p]').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-p') === p); });
   window.scrollTo(0, 0);
+  try { plgBoton(); } catch (e) {}
 }
 document.querySelectorAll('.nav [data-p]').forEach(function(b){ b.onclick = function(){ pantalla(b.getAttribute('data-p')); }; });
 
@@ -1302,7 +1340,11 @@ function bCopiar(t){ try { if (navigator.clipboard) return navigator.clipboard.w
 function bMandar(dato, boton, ok){
   if (!bPuede()) { toast('Para que los botones manden, abre el panel con la tecla «📊 Cómo va» de abajo del chat del bot (o en el portátil).'); return; }
   if (boton) { boton.disabled = true; boton.textContent = 'Enviando…'; }
-  mandarAlBot(dato).then(function(r){ if (r) { ok && ok(); } else if (boton) { boton.disabled = false; boton.textContent = 'Reintentar'; } });
+  mandarAlBot(dato).then(function(r){ if (r) { ok && ok(); return; }
+    if (boton) { boton.disabled = false; boton.textContent = 'Reintentar'; }
+    // 04/12 13:15: fallo dicho claro (si Chrome bloquea o el bot lo rechaza, se queda ese aviso, que dice más)
+    if (!/bloqueado|no lo aceptó/.test($('toast').textContent || '')) toast('⚠️ No ha llegado: el bot se estaba reiniciando, vuelve a tocar');
+  });
 }
 function abreB(id){
   var x = ((D.bandeja || {}).consultas || []).filter(function(c){ return c.id === id; })[0]; if (!x) return;
@@ -1318,7 +1360,7 @@ function abreB(id){
   $('db').innerHTML = '<div class="bbots">' + (x.respuesta && !saliendo ? '<button class="bb1" id="bEnv">' + (x.puede_solo === false ? '📋 Copiar y abrir' : '✅ Enviar') + '</button>' : '') +
     (bEnlaceOk(x.abrir) ? '<button class="bb3" id="bAbr">↗ ' + esc(x.abrir_txt || 'Abrir') + '</button>' : '') +
     (!saliendo ? '<button class="bb2" id="bCam">✏️ Cambiar</button>' : '') + '<button class="bb3" id="bTar">⏰ Más tarde</button><button class="bb3" id="bNo">🙈 No contestar</button>' +
-    '<button class="btn no" id="cerrar">Cerrar</button></div><div class="bcambio" id="bCaja" style="display:none"><textarea id="bTxt" placeholder="Qué cambio: «más corto», «dile que el lunes a las 12», «sin precio»…"></textarea><button class="bb2" id="bCamOk" style="border:0;border-radius:10px;padding:10px 13px;font-weight:800">Que el mentor lo rehaga</button></div>';
+    '<button class="btn no" id="cerrar">Cerrar</button></div><div class="bcambio" id="bCaja" style="display:none"><b class="bcam-t">✏️ ¿Qué le cambio?</b><textarea id="bTxt" placeholder="Por ejemplo: «más corto», «dile que el lunes a las 12», «sin precio»…"></textarea><button class="bb2" id="bCamOk" style="border:0;border-radius:12px;font-weight:800">🔁 Que el mentor lo rehaga</button><button class="bcam-no" id="bCamNo" type="button">Dejarlo como está</button></div>';
   $('det').classList.add('ver'); $('velo').classList.add('ver'); $('cerrar').onclick = cierra;
   var fuera = function(t){ return function(){ bHechos[x.id] = 1; cierra(); bandeja(); if (t) toast(t); }; };
   var env = $('bEnv');
@@ -1333,9 +1375,16 @@ function abreB(id){
       bandeja(); abreB(x.id); });
   };
   var abr = $('bAbr'); if (abr) abr.onclick = function(){ bAbrir(x.abrir); };
-  var cam = $('bCam'); if (cam) cam.onclick = function(){ $('bCaja').style.display = 'block'; $('bTxt').focus(); };
+  // 04/12 13:20: la caja de «Cambiar» sale justo debajo del texto del mentor, en lugar de los botones, a la vista y con el foco (antes quedaba abajo, fuera de la vista)
+  var cam = $('bCam'); if (cam) cam.onclick = function(){ var c = $('bCaja'), bb = document.querySelector('#db .bbots');
+    $('dp').appendChild(c); c.style.display = 'block'; if (bb) bb.style.display = 'none';
+    try { $('bTxt').focus({preventScroll: true}); } catch (e) { $('bTxt').focus(); }
+    setTimeout(function(){ c.scrollIntoView({behavior: 'smooth', block: 'center'}); }, 30); };
+  var camNo = $('bCamNo'); if (camNo) camNo.onclick = function(){ var bb = document.querySelector('#db .bbots'); $('bCaja').style.display = 'none'; if (bb) bb.style.display = ''; };
   var camOk = $('bCamOk'); if (camOk) camOk.onclick = function(){ var t = $('bTxt').value.trim(); if (!t) return;
-    bMandar({tipo: 'bandeja', id: x.id, accion: 'cambiar', texto: t.slice(0, 900)}, camOk, function(){ cierra(); }); };
+    bMandar({tipo: 'bandeja', id: x.id, accion: 'cambiar', texto: t.slice(0, 900)}, camOk, function(){   // 04/12 13:15 (Sergio: «no hace nada»): se ve que el mentor la rehace
+      x.accion = 'cambiando'; x.accion_txt = 'El mentor la está rehaciendo con tu cambio (desde ' + hhmm(Date.now()/1000) + ')';
+      bandeja(); abreB(x.id); toast('Hecho: el mentor la rehace con tu cambio; en un par de minutos la tienes aquí'); }); };
   $('bTar').onclick = function(){ bMandar({tipo: 'bandeja', id: x.id, accion: 'tarde'}, $('bTar'), fuera()); };
   $('bNo').onclick = function(){ bMandar({tipo: 'bandeja', id: x.id, accion: 'no'}, $('bNo'), fuera()); };
 }
@@ -2031,7 +2080,7 @@ function irEmpresa(f, ancla){
   document.querySelectorAll('.tabs button').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-f') === filtro); });
   document.querySelectorAll('.an').forEach(function(x){ x.style.borderColor = ''; });
   pantalla('como'); bloques(); empNav();
-  if (ancla && ancla !== 'bloques') setTimeout(function(){ var e = $(ancla); if (e && e.offsetHeight) e.scrollIntoView({behavior:'smooth', block:'start'}); }, 80);
+  if (ancla) setTimeout(function(){ plgVe(ancla, ancla === 'bloques'); }, 80);   // 04/12: abre el bloque plegable al que lleva
 }
 function empNav(){
   var el = $('empNav'); if (!el || !D) return;
@@ -2066,10 +2115,16 @@ function inicio(){
   if (!pal && D.cartera_v && !CXD) { cxCargar(); clearTimeout(inicio._t); inicio._n = (inicio._n || 0) + 1; if (inicio._n < 20) inicio._t = setTimeout(inicio, 1500); }
   // 1. Te necesitan
   var N = iniNec(), nR = N.filter(function(x){ return x.rojo; }).length, corte = iniTodo ? N.length : 4;
-  h += '<div class="inec' + (N.length ? '' : ' cero') + '"><h2><b>' + (N.length || '✓') + '</b>' + (N.length ? 'Te necesita' + (N.length > 1 ? 'n' : '') + (nR ? ' · <span style="color:var(--r)">' + nR + ' urgente' + (nR > 1 ? 's' : '') + '</span>' : '') : 'Nada te espera ahora mismo') + '</h2>' +
+  h += plgHTML('inec', '🙋 Te necesitan', N.length ? '<b>' + N.length + '</b> ' + (N.length > 1 ? 'cosas' : 'cosa') + (nR ? ' · ' + nR + ' urgente' + (nR > 1 ? 's' : '') : '') : 'nada te espera', nR, (N.length ? 'plg-w' : ''), '<div class="inec' + (N.length ? '' : ' cero') + '"><h2><b>' + (N.length || '✓') + '</b>' + (N.length ? 'Te necesita' + (N.length > 1 ? 'n' : '') + (nR ? ' · <span style="color:var(--r)">' + nR + ' urgente' + (nR > 1 ? 's' : '') + '</span>' : '') : 'Nada te espera ahora mismo') + '</h2>' +
     N.slice(0, corte).map(function(x){ return '<div class="ini-it' + (x.rojo ? ' rojo' : '') + '" ' + x.a + '><div class="ic">' + x.ic + '</div><div class="tx"><b>' + esc(x.b) + '</b><span>' + esc(x.s) + '</span></div><div class="ed">' + esc(x.ed) + '</div></div>'; }).join('') +
-    (N.length > corte ? '<button class="mas" id="iniMas" style="margin-top:6px">Ver las ' + N.length + '</button>' : (iniTodo && N.length > 4 ? '<button class="mas" id="iniMas" style="margin-top:6px">Recoger</button>' : '')) + '</div>';
-  h += iniBD();   // 04/12: ☀️ Buenos días (solo Sergio)
+    (N.length > corte ? '<button class="mas" id="iniMas" style="margin-top:6px">Ver las ' + N.length + '</button>' : (iniTodo && N.length > 4 ? '<button class="mas" id="iniMas" style="margin-top:6px">Recoger</button>' : '')) + '</div>' + (N.length ? '' : '<div class="vacio" style="font-size:12px">Nada te espera ahora mismo.</div>'));
+  var bdH = iniBD(), BD = D.buenos_dias || {};   // 04/12: ☀️ Buenos días (solo Sergio)
+  if (bdH) {   // 04/12 13:09 (Sergio: «que el buenos días se pueda plegar a un toque»): resumen corto; un buenos días nuevo sale abierto otra vez
+    var bdLl = BD.llamadas && !BD.llamadas.vistas && !bdAb._vistas, bdFl = BD.falta && !(/llamad/i.test(BD.falta) && BD.llamadas && !bdLl) ? String(BD.falta) : '';
+    var bdFt = bdFl ? (/llamad/i.test(bdFl) ? 'llamadas' : (bdFl.length > 38 ? bdFl.slice(0, 36).replace(/\s+\S*$/, '') + '…' : bdFl)) : (bdLl ? 'llamadas' : '');
+    h += plgHTML('ibd', '☀️ Buenos días', !BD.hay ? (BD.aviso ? String(BD.aviso).slice(0, 60) : 'aún no ha salido') : (bdFt ? '<b>Falta:</b> ' + bdFt : 'todo mirado') + (BD.hecho ? ' · ' + hhmm(BD.hecho) : ''),
+      (bdFt || (!BD.hay && BD.tarde)) ? '!' : 0, '', bdH);
+  }
   // 2. Las dos empresas
   var pz = T.filter(function(t){ return /^b[vp]:/.test(t.id) && !t.espera && (t.estado === 'mueve' || t.estado === 'rojo'); });   // lo que espera el okey de Paloma va en «Te necesita» (suyo) o en su tarjeta
   var Cl = D.clientes && D.clientes.cifras || {}, cob = (Cl.cobros || []).reduce(function(s, c){ return s + (parseFloat(String(c.total || '0').replace(/\./g, '').replace(',', '.')) || 0); }, 0);
@@ -2090,7 +2145,7 @@ function inicio(){
     if (cer.length) inm += '<div class="ipz">' + cer.map(function(t){ return '<div class="p" data-iid="' + esc(t.id) + '"><b>' + esc(t.titulo) + '</b><span style="color:var(--d);font-size:11px;white-space:nowrap">' + esc(t.chip) + '</span></div>'; }).join('') + '</div>';
     inm += '</div>';
   }
-  h += '<div class="ini-sec">' + (pal ? 'Tu empresa' : 'Las dos empresas') + '</div><div class="ini-emp">' + inm + bo + '</div>';
+  h += '<div class="ini-sec">' + (pal ? 'Tu empresa' : 'Las dos empresas') + '</div><div class="ini-emp" style="margin-bottom:12px">' + inm + bo + '</div>';   // 04/12 13:09: siempre a la vista (no se pliegan)
   // 3. Hoy · En marcha · Hecho hoy
   var g = '';
   if (!pal) {
@@ -2113,10 +2168,11 @@ function inicio(){
   if (!D.hoy) { var lt = T.filter(function(t){ return t.estado === 'listo' && t.desde*1000 >= hoy0.getTime() && t.empresa !== 'bots' && !/^cv:/.test(t.id); }).length; if (lt) chips.push('<span><b>' + lt + '</b>terminados</span>'); }
   g += '<div class="icard" data-emp="' + (pal ? 'boafe' : 'todo') + '" data-sec2="hoyB"><h4>✅ Hecho hoy<small>' + (HI.length || '') + '</small></h4><div class="ihc">' +
     (chips.join('') || '<span class="e">Todavía nada terminado hoy.</span>') + '</div></div>';
-  h += '<div class="ini-sec">Hoy</div><div class="ini-g">' + g + '</div>';
+  h += plgHTML('hoyIni', '📅 Hoy', (ag && ag.length ? ag.length + ' en agenda · ' : '') + mv.length + ' en marcha · ' + HI.length + ' hecho' + (HI.length === 1 ? '' : 's'), 0, '', '<div class="ini-g">' + g + '</div>');
   el.innerHTML = h;
   oficina();
   empNav();
+  plgBoton();
   var ea = $('enlacesAncho');   // en el ordenador no hay barra de abajo: botón de Inicio en la fila de enlaces
   if (ea && !ea.querySelector('[data-ini]')) ea.insertAdjacentHTML('afterbegin', '<a href="#" data-ini="1">🏠 Inicio</a>');
 }
@@ -2168,7 +2224,7 @@ document.addEventListener('click', function(ev){
   if ((x = ev.target.closest('[data-ofw]'))) return abre(x.getAttribute('data-ofw'));
   if ((x = ev.target.closest('[data-ip]'))) return pantalla(x.getAttribute('data-ip'));
   if ((x = ev.target.closest('[data-sec]'))) { var s = x.getAttribute('data-sec'); if (s === '@agenda') return pantalla('agenda');
-    var e = $(s); if (e && e.offsetHeight) e.scrollIntoView({behavior:'smooth', block:'start'}); else toast('Ahora mismo no hay nada en ese apartado.'); return; }
+    if (!plgVe(s)) toast('Ahora mismo no hay nada en ese apartado.'); return; }
   if ((x = ev.target.closest('[data-emp]'))) return irEmpresa(x.getAttribute('data-emp'), x.getAttribute('data-sec2'));
 });
 setInterval(function(){ if (D && !document.hidden && $('p-inicio') && $('p-inicio').classList.contains('on')) { try { inicio(); } catch (e) {} } }, 30000);   // relojes y «hace X min» de la portada
@@ -2285,6 +2341,139 @@ document.addEventListener('click', function(ev){
     return hoyAbre(function(y){ return y.e === e && y.k === k; }, tt[0] + ' ' + tt[1][0].toUpperCase() + tt[1].slice(1) + ' · ' + (e === 'boafe' ? 'BOAFE' : 'Inmofalcon'), per);
   }
 });
+// ---------- 🗂 BLOQUES PLEGABLES (04/12/2026 13:00, Sergio: «bloques que se pudieran cerrar y abrir para tener aún un poco más de orden») ----------
+// Cada bloque: cabecera (icono, título, resumen, punto rojo si hay algo urgente, flecha). Abiertos de serie solo los de acción o de hoy.
+// Lo que abre y cierra Sergio (o Paloma) se recuerda en este aparato, por vista y por persona (localStorage «panel_plegables»).
+// Los datos nuevos NO cambian lo abierto: lo de serie se decide la primera vez que sale el bloque y se queda así hasta que lo toque.
+var PLG_LS = 'panel_plegables', PLG_INI = {inec:1, ibd:1, hoyIni:1, oficina:1};
+var plgMem = (function(){ try { return JSON.parse(localStorage.getItem(PLG_LS) || '{}') || {}; } catch (e) { return {}; } })(), plgSes = {};
+function plgVista(k){ return PLG_INI[k] ? 'inicio' : k === 'linea' ? 'lado' : 'como:' + (D && D.persona === 'Paloma' ? 'boafe' : filtro); }
+function plgK(k){ var B = k === 'ibd' && D && D.buenos_dias; return ((D && D.persona) || '?') + '|' + plgVista(k) + '|' + k + (B ? '|' + (B.hecho ? new Date(B.hecho * 1000).toDateString() : new Date().toDateString()) : ''); }
+function plgDef(k){
+  if (!D) return true;
+  if (k === 'bandeja') return ((D.bandeja || {}).consultas || []).some(function(x){ return !bHechos[x.id]; });
+  if (k === 'bloques') return (D.tarjetas || []).some(function(t){ return visible(t) && t.empresa !== 'bots' && (t.estado === 'rojo' || t.estado === 'mueve' || !!t.espera); });
+  return !!{inec:1, ibd:1, hoyIni:1, hoyB:1, linea:1}[k];
+}
+function plgOn(k){ var kk = plgK(k); if (kk in plgMem) return !!plgMem[kk]; if (!(kk in plgSes)) plgSes[kk] = plgDef(k); return plgSes[kk]; }
+function plgGuarda(k, on){ var kk = plgK(k); if (k === 'ibd') Object.keys(plgMem).forEach(function(x){ if (/\|ibd\|/.test(x) && x !== kk) delete plgMem[x]; }); plgMem[kk] = on ? 1 : 0; try { localStorage.setItem(PLG_LS, JSON.stringify(plgMem)); } catch (e) {} }
+function plgCab(t, r, a){
+  return '<span class="plg-t">' + esc(t) + '</span>' + (a ? '<span class="plg-al" title="Hay algo urgente dentro">' + esc(a) + '</span>' : '') +
+    '<span class="plg-r">' + String(r || '').split(/(<b>[^<]*<\/b>)/).map(function(x){ return /^<b>[^<]*<\/b>$/.test(x) ? x : esc(x); }).join('') + '</span><span class="plg-f">›</span>';
+}
+function plgHTML(k, t, r, a, cls, cuerpo){   // bloque plegable que se pinta entero (Inicio)
+  var on = plgOn(k);
+  return '<section class="plg' + (on ? ' on' : '') + (a ? ' al' : '') + (cls ? ' ' + cls : '') + '" data-plg="' + k + '"><button type="button" class="plg-h" aria-expanded="' + on + '">' + plgCab(t, r, a) +
+    '</button><div class="plg-c"><div class="plg-in"><div class="plg-p">' + cuerpo + '</div></div></div></section>';
+}
+function plgN(n, uno, varios){ return n + ' ' + (n === 1 ? uno : varios); }
+function plgRes(k){   // título, resumen y urgentes de los bloques fijos (se ve también cerrado)
+  var now = Date.now()/1000, pal = D && D.persona === 'Paloma';
+  if (!D) return {t: k === 'linea' ? '🕒 Lo que va pasando' : '📁 Todo lo que hay', r: ''};
+  if (k === 'bandeja') {
+    var B = D.bandeja || {}, C = (B.consultas || []).filter(function(x){ return !bHechos[x.id]; }), nR = C.filter(function(x){ return bEst(x) === 'rojo'; }).length, E = B.esperando || [];
+    var CI = (B.citas || []).filter(function(x){ return !bHechos[x.id]; });
+    return {t: '📥 Bandeja', r: (C.length ? '<b>' + C.length + '</b> te toca' + (C.length > 1 ? 'n' : '') + (nR ? ' · ' + nR + ' de más de 2 h' : '') : 'nada que contestar') +
+      (E.length ? ' · ' + E.length + ' esperando a ellos' : '') + (CI.length ? ' · ' + plgN(CI.length, 'cita', 'citas') + ' hoy' : ''), a: nR};
+  }
+  if (k === 'bloques') {
+    var T = (D.tarjetas || []).filter(function(t){ return visible(t) || (pal && t.empresa === 'bots'); });
+    var par = T.filter(function(t){ return t.estado === 'rojo' && !t.espera; }).length, esp = T.filter(function(t){ return !!t.espera; }).length, mv = T.filter(function(t){ return t.estado === 'mueve'; }).length;
+    var tt = pal ? '🎬 Tus vídeos y clientes' : filtro === 'inmo' ? '📁 Expedientes' : filtro === 'boafe' ? '🎬 Piezas con reloj' : '📁 Todo lo que hay';
+    if (filtroEstado) return {t: tt, r: 'solo ' + ({mueve: 'lo que está en marcha', rojo: 'lo parado', listo: 'lo listo hoy'}[filtroEstado] || filtroEstado), a: par};
+    return {t: tt, r: [par ? plgN(par, 'parado', 'parados') : '', esp ? esp + ' esperando' : '', mv ? mv + ' en marcha' : ''].filter(Boolean).concat([T.length + ' en total']).join(' · '), a: par};
+  }
+  if (k === 'hoyB') {
+    var M = hoyItems().filter(function(x){ return x.e !== 'equipo' && (pal ? x.e === 'boafe' : (filtro === 'todo' || x.e === filtro)); });
+    return {t: '📊 ' + ({hoy: 'Hoy hemos hecho', semana: 'Esta semana', mes: 'Este mes'}[hoyP]), r: M.length ? '<b>' + M.length + '</b> ' + (M.length === 1 ? 'pieza' : 'piezas') : (hoyP === 'hoy' ? 'todavía nada hoy' : 'nada en este tiempo')};
+  }
+  if (k === 'cola') {
+    var Q = D.cola || {}, A = Q.ahora || [], Es = Q.espera || [], AY = Q.ayudantes || [];
+    var mal = (Q.hechos || []).filter(function(j){ return j.fin && now - j.fin <= 3600 && !j.ok && !j.cancelado && !j.banco; }).length;
+    return {t: '🚦 La cola', r: (A.length || Es.length || AY.length) ? [A.length ? A.length + ' en marcha' : '', Es.length ? Es.length + ' esperando' : '', AY.length ? AY.length + ' con ayudante' : ''].filter(Boolean).join(' · ') : 'vacía, portátil libre', a: mal};
+  }
+  if (k === 'clientesB') {
+    var kc = (D.clientes || {}).cifras || {}, cb = kc.cobros || [];
+    return {t: '🎯 Clientes BOAFE', r: (kc.activos != null ? kc.activos + ' activos · ' : '') + (kc.faltan ? plgN(kc.faltan, 'pieza falta', 'piezas faltan') + ' este mes' : 'piezas del mes al día') + (cb.length ? ' · ' + cb.length + ' sin cobrar' : '')};
+  }
+  if (k === 'dineroB') {
+    var Z = D.dinero || {}, P = Z.pendientes || [], venc = P.filter(function(p){ return p.vencida; }).length;
+    return {t: '💶 Facturación BOAFE', r: Z.error ? 'no se ha podido leer' : '<b>' + dnE(Z.cobrado || 0) + '</b> de ' + dnE(Z.previsto || 0) + ' cobrado' + (P.length ? ' · ' + P.length + ' sin cobrar' : ''), a: venc};
+  }
+  if (k === 'equipo') {
+    var c = {rev: 0, oro: 0, plata: 0, bronce: 0};
+    ((D.equipo || {}).items || []).filter(function(x){ return filtro === 'todo' || x.empresa === filtro; }).forEach(function(x){ c[x.nivel] = (c[x.nivel] || 0) + 1; });
+    return {t: '🏅 Equipo', r: (c.rev ? c.rev + ' en obras · ' : '') + c.oro + ' oro · ' + c.plata + ' plata · ' + c.bronce + ' bronce'};
+  }
+  if (k === 'cartera') {
+    var kx = (CXD && CXD.cifras) || {};
+    return {t: '🏠 Propiedades y clientes', r: CXD ? kx.activos + ' inmuebles · ' + kx.calientes + ' compradores calientes' + (kx.enfrian ? ' · ' + kx.enfrian + ' enfriándose' : '') : 'cargando…'};
+  }
+  if (k === 'oficina') {
+    var G = OFG || [], tr = G.filter(function(g){ return g.est === 'trabaja'; }).length, ne = G.filter(function(g){ return g.est === 'necesita'; }).length, at = G.filter(function(g){ return g.est === 'atasco'; }).length;
+    var rs = (D.oficina || {}).resumen;
+    return {t: '🏢 La oficina', r: (tr ? tr + ' trabajando' : 'nadie trabajando') + (ne + at ? ' · <b>' + (ne + at) + '</b> te espera' + (ne + at > 1 ? 'n' : '') : ''), a: ne + at};
+  }
+  if (k === 'linea') {
+    var LL = D.linea || [];
+    return {t: '🕒 Lo que va pasando', r: LL.length ? 'lo último, ' + cuando(LL[0].t) + ' · ' + LL[0].quien : 'hoy aún nada'};
+  }
+  return {t: k, r: ''};
+}
+function plgSync(){   // cabeceras y estado de los bloques fijos (lo llama el vigilante cada vez que cambia un bloque)
+  document.querySelectorAll('section.plg[data-plg]').forEach(function(s){
+    var k = s.getAttribute('data-plg'), cont = $(k);
+    if (!cont || !s.contains(cont)) return;   // los de Inicio se pintan enteros en inicio()
+    s.style.display = cont.innerHTML.trim() ? '' : 'none';
+    var R = {}; try { R = plgRes(k); } catch (e) { R = {t: k, r: ''}; }
+    var hb = s.querySelector('.plg-h'), cab = plgCab(R.t, R.r, R.a);
+    if (hb._cab !== cab) { hb.innerHTML = cab; hb._cab = cab; }
+    var on = plgOn(k) || (k === 'bloques' && !!filtroEstado);
+    if (on !== s.classList.contains('on')) { s.classList.toggle('on', on); hb.setAttribute('aria-expanded', on); }
+    s.classList.toggle('al', !!R.a);
+  });
+  plgBoton();
+  if (D && !plgSync._ya) { plgSync._ya = 1; setTimeout(function(){ document.querySelectorAll('section.plg.ini').forEach(function(s){ s.classList.remove('ini'); }); }, 120); }
+}
+function plgPon(s, on, guardar){
+  if (!s || on === s.classList.contains('on')) return;
+  var k = s.getAttribute('data-plg');
+  if (guardar !== false) plgGuarda(k, on);
+  s.classList.add('anim'); clearTimeout(s._anim); s._anim = setTimeout(function(){ s.classList.remove('anim'); }, 360);
+  s.classList.toggle('on', on);
+  var hb = s.querySelector('.plg-h'); if (hb) hb.setAttribute('aria-expanded', on);
+  if (on && k === 'oficina') try { ofPausa(); } catch (e) {}
+}
+function plgVe(id, sinScroll){   // atajos: abre el bloque y va a él. false si no hay nada que enseñar
+  var e = $(id) || document.querySelector('section.plg[data-plg="' + id + '"]'); if (!e) return false;
+  var s = e.closest ? e.closest('section.plg') : null;
+  if (s) { if (s.style.display === 'none') return false; plgPon(s, true); if (!sinScroll) s.scrollIntoView({behavior: 'smooth', block: 'start'}); plgBoton(); return true; }
+  if (!e.offsetHeight) return false;
+  if (!sinScroll) e.scrollIntoView({behavior: 'smooth', block: 'start'});
+  return true;
+}
+function plgVisibles(){
+  var L = [];
+  [document.querySelector('.pantalla.on'), document.querySelector('.lado')].forEach(function(r){
+    if (r) r.querySelectorAll('section.plg').forEach(function(s){ if (s.style.display !== 'none' && s.offsetParent !== null) L.push(s); });
+  });
+  return L;
+}
+function plgBoton(){
+  var f = $('plgTodoF'), b = $('plgTodo'); if (!f || !b) return;
+  var L = plgVisibles();
+  f.style.display = L.length > 1 && !$('p-agenda').classList.contains('on') ? '' : 'none';
+  b.textContent = L.some(function(s){ return !s.classList.contains('on'); }) ? 'Abrir todo' : 'Cerrar todo';
+}
+document.addEventListener('click', function(ev){
+  var h = ev.target.closest('.plg-h');
+  if (h) { var s = h.parentNode; ev.preventDefault(); plgPon(s, !s.classList.contains('on')); plgBoton(); return; }
+  if (ev.target.closest('#plgTodo')) { var L = plgVisibles(), abrir = L.some(function(s){ return !s.classList.contains('on'); }); L.forEach(function(s){ plgPon(s, abrir); }); plgBoton(); }
+});
+if ('MutationObserver' in window) {
+  var plgObs = new MutationObserver(function(){ try { plgSync(); } catch (e) { console.error(e); } });
+  ['bandeja', 'bloques', 'hoyB', 'cola', 'clientesB', 'dineroB', 'equipo', 'cartera', 'oficina', 'linea'].forEach(function(k){ var e = $(k); if (e) plgObs.observe(e, {childList: true}); });
+}
 document.addEventListener('visibilitychange', function(){ if (!document.hidden) refrescar(false); });
 })();
 </script>
