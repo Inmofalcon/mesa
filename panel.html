@@ -1208,9 +1208,13 @@ function abre(id){
   $('db').innerHTML = (t.enlaces || []).map(function(e){ return '<a class="btn si" href="' + esc(e.u) + '" target="_blank" rel="noopener">' + esc(e.t) + '</a>'; }).join('') +
     ((t.ventana || t.pc_id) && t.puede_cerrar ? '<button class="btn si" id="recap"' + (t.trabajando && !t.pc_id && !deOtra(t) ? ' disabled style="opacity:.45;cursor:default"' : '') + '>' +
       (t.trabajando && !t.pc_id ? (deOtra(t) ? '✅ Recapitula y cierra (se cierra al acabar)' : 'Trabajando: luego se cierra') : '✅ Recapitula y cierra') + '</button>' : '') +
+    (D.persona === 'Sergio' && /^b[vp]:/.test(t.id) && !t.gestionada ? '<button class="btn si" id="pzHecha">✓ Gestionado</button>' : '') +   // 04/12 (Sergio)
     '<button class="btn no" id="cerrar">Cerrar</button>';
   $('det').classList.add('ver'); $('velo').classList.add('ver');
   $('cerrar').onclick = cierra;
+  var ph = $('pzHecha');
+  if (ph) ph.onclick = function(){ if (!ph._seguro) { ph._seguro = 1; ph.textContent = '¿Seguro? Toca otra vez'; return; }
+    bMandar({tipo: 'bandeja', id: t.id, accion: 'pieza_hecha'}, ph, function(){ t.estado = 'listo'; t.espera = null; t.chip = 'Gestionado ✓'; t.gestionada = true; cierra(); try { inicio(); } catch (e) {} toast('Hecho: dada por gestionada'); }); };
   var rc = $('recap');
   if (rc && (!t.trabajando || t.pc_id || deOtra(t))) rc.onclick = function(){   // 04/12: las del ordenador, aunque trabajen (el bot la deja en cola)
      // 04/12/2026: cerrar una ventana SUYA del bot; segundo toque = confirmar
@@ -2176,8 +2180,11 @@ function inicio(){
   var bo = '<div class="iemp boafe" data-emp="boafe"><div class="ih"><h3>🎬 BOAFE</h3><span class="ir">Entrar ›</span></div><div class="icf">' +
     '<div class="' + (pz.length ? 'v' : '') + '"><b>' + pz.length + '</b><span>piezas en marcha</span></div>' +
     '<div class="' + (Cl.faltan ? 'w' : '') + '"><b>' + (Cl.faltan != null ? Cl.faltan : '–') + '</b><span>piezas que faltan este mes</span></div>' +
-    (function(){ var Z = D.dinero && !D.dinero.error ? D.dinero : null, En = Z && Z.entrado || {}, nP = (Cl.cobros || []).length;   // 04/12 (Sergio): «ver lo que se ha ganado este mes»
-      return '<div class="' + (Z ? 'v' : '') + '"><b>' + (Z ? clbEur(En.base || 0) : '–') + '</b><span>' + (Z ? 'entrado en ' + esc(Z.mes) + ' (sin IVA)' : 'ganado este mes') + (nP ? ' · <i style="color:var(--r);font-style:normal">' + nP + ' sin cobrar (' + clbEur(cob) + ')</i>' : '') + '</span></div></div>'; })() + iniDinero() +
+    (function(){ var Z = D.dinero && !D.dinero.error ? D.dinero : null, nP = (Cl.cobros || []).length;   // 04/12 (Sergio): «este mes y el anterior en pequeño»; ganado = por fecha de factura
+      var M = Z && Z.meses || [], ant = M.length > 1 ? M[M.length - 2] : null;
+      return '<div class="' + (Z ? 'v' : '') + '"><b>' + (Z ? clbEur(Z.facturado || 0) : '–') + '</b><span>' + (Z ? 'ganado en ' + esc(Z.mes) + ' · previsto ' + clbEur(Z.previsto || 0) : 'ganado este mes') +
+        (ant && ant.fact != null ? '<br><i style="font-style:normal;opacity:.75">' + esc(ant.mes) + ': ' + clbEur(ant.fact) + (ant.cob != null ? (ant.cob >= ant.fact ? ' · cobrado' : ' · faltan ' + clbEur(ant.fact - ant.cob)) : '') + '</i>' : '') +
+        (nP ? ' · <i style="color:var(--r);font-style:normal">' + nP + ' sin cobrar (' + clbEur(cob) + ')</i>' : '') + '</span></div></div>'; })() + iniDinero() +
     (pz.length ? '<div class="ipz">' + pz.slice(0, 3).map(function(t){ return '<div class="p" data-iid="' + esc(t.id) + '"><b>' + esc(t.titulo) + '</b>' + relojHTML(t) + '</div>'; }).join('') + (pz.length > 3 ? '<div class="p" style="color:var(--d)">y ' + (pz.length - 3) + ' más</div>' : '') + '</div>' : '') + '</div>';
   var inm = '';
   if (!pal) {
