@@ -433,6 +433,19 @@ a{color:inherit}
 .ini-sec small{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:600}
 .inec{background:linear-gradient(135deg,#2c2110,#1c1912 70%);border:1px solid #ffb43d55;border-radius:18px;padding:10px 12px;margin-bottom:12px}
 .inec.cero{background:var(--card);border-color:var(--l)}
+/* 05/12: 🗓 Semana BOAFE */
+.sem .semk{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}.sem .semk span{background:#ffffff0d;border:1px solid var(--l);border-radius:10px;padding:4px 9px;font-size:12px}.sem .semk b{margin-right:4px}
+.sem .semd{display:grid;grid-template-columns:repeat(7,minmax(118px,1fr));gap:6px;overflow-x:auto;padding-bottom:4px}
+.sem .dia{background:#ffffff08;border:1px solid var(--l);border-radius:12px;padding:7px 8px;min-height:74px}.sem .dia.hoy{border-color:var(--boafe);background:#ff5fa214}
+.sem .dia h5{margin:0 0 5px;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--d)}.sem .dia.hoy h5{color:var(--boafe)}
+.sem .ev{font-size:11.5px;line-height:1.3;margin:3px 0;padding-left:6px;border-left:3px solid #888}.sem .ev b{display:block;font-size:11px}
+.sem .ev.grab{border-color:#ff7a59}.sem .ev.pub{border-color:#5fb3ff}.sem .ev.entrega{border-color:#ffc94d}.sem .ev.fecha{border-color:#b98cff}
+.sem .dia .nada{font-size:11px;color:var(--d)}
+.sem h4{margin:12px 0 6px;font-size:13px}.sem .fr{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:4px 0;border-top:1px solid #ffffff10}.sem .fr i{font-style:normal;color:var(--d)}.sem .fr .w{color:var(--w);font-weight:800}
+.sem .cli{border-top:1px solid #ffffff10;padding:7px 0}.sem .cli .ch{display:flex;justify-content:space-between;gap:8px;font-size:13px}.sem .cli .ch small{color:var(--d);font-size:11px}
+.sem .pzs{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}.sem .pz{font-size:11px;border-radius:8px;padding:3px 7px;background:#ffffff0d;border:1px solid var(--l);cursor:pointer}
+.sem .pz.okey{border-color:#ffb43d88;color:#ffd27a}.sem .pz.edicion,.sem .pz.guion{border-color:#5fb3ff66}.sem .pz.hecho{opacity:.55}
+.sem .sd{font-size:11px;color:var(--d);margin-top:8px}
 /* 04/12: 📌 pizarra de Paloma (post-it) */
 .pzr{background:#f6d860;color:#2a2205;border-radius:6px 18px 6px 18px;padding:12px 14px 10px;margin-bottom:12px;box-shadow:0 6px 18px #0006;transform:rotate(-.4deg)}
 .pzr h3{margin:0 0 6px;font-size:15px;display:flex;justify-content:space-between;align-items:center}.pzr h3 small{background:#2a2205;color:#f6d860;border-radius:9px;padding:1px 8px;font-size:12px}
@@ -619,6 +632,7 @@ a{color:inherit}
    <section class="plg on ini" data-plg="bloques"><button type="button" class="plg-h"></button><div class="plg-c"><div class="plg-in"><div class="plg-p"><div id="bloques"></div></div></div></div></section>
    <section class="plg on ini" data-plg="hoyB"><button type="button" class="plg-h"></button><div class="plg-c"><div class="plg-in"><div class="plg-p"><div id="hoyB"></div></div></div></div></section>
    <section class="plg on ini" data-plg="cola"><button type="button" class="plg-h"></button><div class="plg-c"><div class="plg-in"><div class="plg-p"><div id="cola"></div></div></div></div></section>
+   <section class="plg on ini" data-plg="semanaB"><button type="button" class="plg-h"></button><div class="plg-c"><div class="plg-in"><div class="plg-p"><div id="semanaB"></div></div></div></div></section>
    <section class="plg on ini" data-plg="clientesB"><button type="button" class="plg-h"></button><div class="plg-c"><div class="plg-in"><div class="plg-p"><div id="clientesB"></div></div></div></div></section>
    <section class="plg on ini" data-plg="dineroB"><button type="button" class="plg-h"></button><div class="plg-c"><div class="plg-in"><div class="plg-p"><div id="dineroB"></div></div></div></div></section>
    <section class="plg on ini" data-plg="equipo"><button type="button" class="plg-h"></button><div class="plg-c"><div class="plg-in"><div class="plg-p"><div id="equipo"></div></div></div></div></section>
@@ -862,6 +876,7 @@ function bloques(){
   $('n1').textContent = a; $('n2').textContent = b; $('n3').textContent = c; anillo('r1', a, mx); anillo('r2', b, mx); anillo('r3', c, mx);
   equipo();   // 04/12: bloque «Equipo» (madurez), con el mismo filtro de pestañas
   cartera();   // 04/12: «🏠 Propiedades y 👥 Clientes» (solo en Todo e Inmofalcon)
+  try { semanaB(); } catch (e) { console.error(e); }   // 05/12: «🗓 Semana BOAFE» (Todo y BOAFE; Paloma también)
   clientesB();   // 04/12: «🎯 Clientes BOAFE» (Todo y BOAFE; Paloma también)
   try { dineroB(); } catch (e) {}   // 04/12: «💶 Facturación BOAFE» (Todo y BOAFE; Paloma también)
   try { hoyB(); } catch (e) {}   // 04/12: «📊 Hoy hemos hecho» (mismo filtro de pestañas)
@@ -2133,8 +2148,8 @@ function empNav(){
   var pal = D.persona === 'Paloma';
   $('p-como').classList.toggle('f-boafe', filtro === 'boafe'); $('p-como').classList.toggle('f-inmo', filtro === 'inmo');
   var sec = filtro === 'inmo' ? [['bandeja','📥 Bandeja'],['cartera','🏠 Propiedades y clientes'],['@agenda','📅 Agenda'],['bloques','📁 Expedientes'],['hoyB','📊 Hecho hoy']] :
-    filtro === 'boafe' ? [['bloques','🎬 Piezas con reloj'],['clientesB','🎯 Clientes BOAFE'],['dineroB','💶 Facturación'],['cola','🚦 La cola'],['hoyB','📊 Hecho hoy']] :
-    [['bandeja','📥 Bandeja'],['bloques','📁 Todo lo que hay'],['hoyB','📊 Hecho hoy'],['cola','🚦 La cola'],['clientesB','🎯 Clientes BOAFE'],['dineroB','💶 Facturación BOAFE'],['equipo','🏅 Equipo'],['cartera','🏠 Propiedades']];
+    filtro === 'boafe' ? [['semanaB','🗓 Semana'],['bloques','🎬 Piezas con reloj'],['clientesB','🎯 Clientes BOAFE'],['dineroB','💶 Facturación'],['cola','🚦 La cola'],['hoyB','📊 Hecho hoy']] :
+    [['bandeja','📥 Bandeja'],['bloques','📁 Todo lo que hay'],['hoyB','📊 Hecho hoy'],['cola','🚦 La cola'],['semanaB','🗓 Semana BOAFE'],['clientesB','🎯 Clientes BOAFE'],['dineroB','💶 Facturación BOAFE'],['equipo','🏅 Equipo'],['cartera','🏠 Propiedades']];
   sec = sec.filter(function(s){ return s[0] === '@agenda' ? !!D.agenda : s[0] === 'cola' ? !!D.cola : s[0] === 'bandeja' ? !!D.bandeja : s[0] === 'equipo' ? !!D.equipo : s[0] === 'cartera' ? !!D.cartera_v : s[0] === 'dineroB' ? !!D.dinero : true; });
   el.innerHTML = '<div class="enav"><button class="evol" data-ini="1">‹ Inicio</button>' + (pal ? '<div class="esw"><button class="on" data-emp="boafe">🎬 BOAFE</button></div>' :
     '<div class="esw">' + [['inmo','🏠 Inmofalcon'],['boafe','🎬 BOAFE'],['todo','Todo']].map(function(b){ return '<button data-emp="' + b[0] + '" class="' + (filtro === b[0] ? 'on' : '') + '">' + b[1] + '</button>'; }).join('') + '</div>') +
@@ -2167,6 +2182,7 @@ function inicio(){
   var PZ = T.filter(function(t){ return t.id === 'pizarra:paloma'; })[0];   // 04/12: 📌 pizarra de Paloma (Sergio y Paloma)
   if (PZ && (PZ.detalle || []).length) h += '<div class="pzr"><h3>📌 ' + (pal ? 'Tu pizarra: lo que falta de ti' : 'Pizarra: pendiente de Paloma') + '<small>' + PZ.detalle.length + '</small></h3><ol>' +
     PZ.detalle.map(function(x){ x = String(x).replace(/^\d+\.\s*/, ''); var m = x.match(/^(.*?)\s*\((desde [^)]*)\)\s*$/); return '<li>' + esc(m ? m[1] : x) + (m ? ' <i>' + esc(m[2]) + '</i>' : '') + '</li>'; }).join('') + '</ol></div>';
+  if (D.semana) h += plgHTML('isem', '🗓 Semana BOAFE', semRes(), (D.semana.cifras || {}).preparar || 0, '', semanaHTML());   // 05/12: debajo de la pizarra
   var bdH = iniBD(), BD = D.buenos_dias || {};   // 04/12: ☀️ Buenos días (solo Sergio)
   if (bdH) {   // 04/12 13:09 (Sergio: «que el buenos días se pueda plegar a un toque»): resumen corto; un buenos días nuevo sale abierto otra vez
     var bdLl = BD.llamadas && !BD.llamadas.vistas && !bdAb._vistas, bdFl = BD.falta && !(/llamad/i.test(BD.falta) && BD.llamadas && !bdLl) ? String(BD.falta) : '';
@@ -2422,6 +2438,31 @@ function plgCab(t, r, a){
   return '<span class="plg-t">' + esc(t) + '</span>' + (a ? '<span class="plg-al" title="Hay algo urgente dentro">' + esc(a) + '</span>' : '') +
     '<span class="plg-r">' + String(r || '').split(/(<b>[^<]*<\/b>)/).map(function(x){ return /^<b>[^<]*<\/b>$/.test(x) ? x : esc(x); }).join('') + '</span><span class="plg-f">›</span>';
 }
+// ---------- 🗓 SEMANA BOAFE (05/12/2026; datos de modulos/semana_boafe.py). Sergio y Paloma ----------
+var SEM_TIPO = {grab:'🎥 Grabación', pub:'📲 Sale', entrega:'📦 Entrega', fecha:'⭐ Fecha'};
+function semRes(){ var S = D && D.semana; if (!S) return null; var k = S.cifras || {};
+  return [k.grab ? plgN(k.grab, 'grabación', 'grabaciones') : '', k.okey ? k.okey + ' esperan okey' : '', k.edicion ? k.edicion + ' en edición' : '', k.preparar ? plgN(k.preparar, 'fecha que preparar', 'fechas que preparar') : ''].filter(Boolean).join(' · ') || 'semana tranquila'; }
+function semanaHTML(){
+  var S = D && D.semana; if (!S) return '';
+  var k = S.cifras || {}, h = '<div class="sem">';
+  h += '<div class="semk"><span><b>' + (k.grab || 0) + '</b>grabaciones</span><span><b>' + (k.okey || 0) + '</b>esperan okey</span><span><b>' + (k.edicion || 0) + '</b>en edición</span>' + (k.faltan != null ? '<span><b>' + k.faltan + '</b>piezas faltan este mes</span>' : '') + '</div>';
+  h += '<div class="semd">' + (S.dias || []).map(function(d){ return '<div class="dia' + (d.hoy ? ' hoy' : '') + '"><h5>' + (d.hoy ? 'Hoy · ' : '') + esc(d.txt) + '</h5>' +
+    ((d.items || []).length ? d.items.map(function(i){ return '<div class="ev ' + esc(i.tipo) + '" title="' + esc(i.fuente || '') + '"><b>' + SEM_TIPO[i.tipo] + (i.cliente ? ' · ' + esc(i.cliente) : '') + '</b>' + esc(i.texto) + '</div>'; }).join('') : '<div class="nada">Nada apuntado</div>') + '</div>'; }).join('') + '</div>';
+  var F = (S.fechas || []).slice(0, 6);
+  if (F.length) h += '<h4>⭐ Fechas que vienen para las redes</h4>' + F.map(function(f){ return '<div class="fr"><span><b>' + esc(f.txt) + '</b> · ' + esc(f.nombre) + '<br><i>' + esc(f.encaja) + '</i></span><span class="' + (f.preparar ? 'w' : '') + '">' + (f.preparar ? 'toca preparar · ' : '') + 'en ' + f.faltan + ' días</span></div>'; }).join('');
+  var C = (S.clientes || []);
+  h += '<h4>🎬 Por cliente</h4>' + C.map(function(c){
+    var P = c.piezas || [];
+    return '<div class="cli"><div class="ch"><b>' + esc(c.nombre) + '</b><small>' + (c.faltan != null ? (c.faltan ? c.faltan + ' por hacer este mes' : 'mes al día') : 'sin dato del mes') + (c.grab_prox ? ' · 🎥 ' + esc(c.grab_prox) : (c.grab_ult ? ' · última grabación ' + esc(c.grab_ult) : '')) + '</small></div>' +
+      (P.length ? '<div class="pzs">' + P.map(function(p){ return '<span class="pz ' + esc(p.etapa) + '" data-iid="' + esc(p.id) + '">' + esc(p.titulo) + ' · ' + esc(p.txt) + '</span>'; }).join('') + '</div>' : '') + '</div>'; }).join('');
+  if ((S.sin_dato || []).length) h += '<div class="sd">' + S.sin_dato.map(esc).join(' · ') + '</div>';
+  return h + '</div>';
+}
+function semanaB(){
+  var el = $('semanaB'); if (!el) return;
+  if (!D || !D.semana || filtroEstado || (filtro !== 'todo' && filtro !== 'boafe')) { el.innerHTML = ''; return; }
+  el.innerHTML = semanaHTML();
+}
 function plgHTML(k, t, r, a, cls, cuerpo){   // bloque plegable que se pinta entero (Inicio)
   var on = plgOn(k);
   return '<section class="plg' + (on ? ' on' : '') + (a ? ' al' : '') + (cls ? ' ' + cls : '') + '" data-plg="' + k + '"><button type="button" class="plg-h" aria-expanded="' + on + '">' + plgCab(t, r, a) +
@@ -2453,6 +2494,7 @@ function plgRes(k){   // título, resumen y urgentes de los bloques fijos (se ve
     var mal = (Q.hechos || []).filter(function(j){ return j.fin && now - j.fin <= 3600 && !j.ok && !j.cancelado && !j.banco; }).length;
     return {t: '🚦 La cola', r: (A.length || Es.length || AY.length) ? [A.length ? A.length + ' en marcha' : '', Es.length ? Es.length + ' esperando' : '', AY.length ? AY.length + ' con ayudante' : ''].filter(Boolean).join(' · ') : 'vacía, portátil libre', a: mal};
   }
+  if (k === 'semanaB') return {t: '🗓 Semana BOAFE', r: semRes() || '', a: ((D.semana || {}).cifras || {}).preparar || 0};
   if (k === 'clientesB') {
     var kc = (D.clientes || {}).cifras || {}, cb = kc.cobros || [];
     return {t: '🎯 Clientes BOAFE', r: (kc.activos != null ? kc.activos + ' activos · ' : '') + (kc.faltan ? plgN(kc.faltan, 'pieza falta', 'piezas faltan') + ' este mes' : 'piezas del mes al día') + (cb.length ? ' · ' + cb.length + ' sin cobrar' : '')};
@@ -2533,7 +2575,7 @@ document.addEventListener('click', function(ev){
 });
 if ('MutationObserver' in window) {
   var plgObs = new MutationObserver(function(){ try { plgSync(); } catch (e) { console.error(e); } });
-  ['bandeja', 'bloques', 'hoyB', 'cola', 'clientesB', 'dineroB', 'equipo', 'cartera', 'oficina', 'linea'].forEach(function(k){ var e = $(k); if (e) plgObs.observe(e, {childList: true}); });
+  ['bandeja', 'bloques', 'hoyB', 'cola', 'semanaB', 'clientesB', 'dineroB', 'equipo', 'cartera', 'oficina', 'linea'].forEach(function(k){ var e = $(k); if (e) plgObs.observe(e, {childList: true}); });
 }
 document.addEventListener('visibilitychange', function(){ if (!document.hidden) refrescar(false); });
 })();
