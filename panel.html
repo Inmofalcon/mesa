@@ -450,6 +450,7 @@ a{color:inherit}
 .ibd-it blockquote{margin:3px 0;padding:4px 8px;background:#141720;border-radius:8px;color:var(--t)}
 .inec h2{font-size:14px;display:flex;align-items:center;gap:8px;margin:2px 0 8px}.inec h2 b{background:var(--w);color:#1a1205;border-radius:9px;min-width:26px;height:26px;display:grid;place-items:center;font-size:14px;animation:bote 1.6s infinite}
 .inec.cero h2 b{background:#1d3b30;color:var(--ok);animation:none}
+.ini-hecho{flex:none;background:#1d3b30;color:var(--ok);border:1px solid #2f6b55;border-radius:9px;font:inherit;font-size:11px;font-weight:800;padding:5px 8px;cursor:pointer}
 .ini-it{display:flex;gap:10px;align-items:center;padding:8px 6px;border-top:1px solid #ffffff10;cursor:pointer;border-radius:10px}
 .ini-it:first-of-type{border-top:0}.ini-it:active{background:#ffffff08}
 .ini-it .ic{width:30px;height:30px;border-radius:10px;background:#ffffff0d;display:grid;place-items:center;flex:none;font-size:15px}
@@ -2141,7 +2142,7 @@ function iniNec(){   // lo que te necesita: okeys, consultas que nos tocan (rojo
     L.push({ic:'✅', b:(o.que || 'Okey') + (o.quien ? ' · ' + o.quien : ''), s:o.texto || o.lote || '', ed:o.desde ? hace(o.desde).replace('hace ', '') : '', t:o.desde || 0, a:'data-iok="' + esc(o.id) + '"'}); });
   if (!pal && D.bandeja) (D.bandeja.consultas || []).filter(function(x){ return !bHechos[x.id]; }).forEach(function(x){
     var ic = {}; (D.bandeja.canales || []).forEach(function(c){ ic[c.k] = c.i; });
-    L.push({ic:ic[x.canal] || '📥', b:x.quien, s:x.mensaje || '', ed:bEdad((now/1000 - x.desde)/60), rojo:bEst(x) === 'rojo', t:x.desde, a:'data-ibq="' + esc(x.id) + '"'}); });
+    L.push({ic:ic[x.canal] || '📥', b:x.quien, s:x.mensaje || '', ed:bEdad((now/1000 - x.desde)/60), rojo:bEst(x) === 'rojo', t:x.desde, a:'data-ibq="' + esc(x.id) + '"', bq:x.id}); });
   (D.tarjetas || []).forEach(function(t){
     if (pal ? (t.espera === 'Paloma' || (t.empresa === 'boafe' && t.estado === 'rojo' && !t.espera)) : (t.estado === 'rojo' && !t.espera && t.empresa !== 'bots'))
       L.push({ic: t.espera ? '👀' : (t.empresa === 'boafe' ? '🎬' : t.empresa === 'inmo' ? '🏠' : '⚙️'), b:t.titulo, s:(t.espera ? 'Falta tu okey · ' : 'Parado · ') + (t.sub || ''), ed:t.desde ? hace(t.desde).replace('hace ', '') : '', rojo:!t.espera, t:t.desde || 0, a:'data-iid="' + esc(t.id) + '"'});
@@ -2157,7 +2158,7 @@ function inicio(){
   // 1. Te necesitan
   var N = iniNec(), nR = N.filter(function(x){ return x.rojo; }).length, corte = iniTodo ? N.length : 4;
   h += plgHTML('inec', '🙋 Te necesitan', N.length ? '<b>' + N.length + '</b> ' + (N.length > 1 ? 'cosas' : 'cosa') + (nR ? ' · ' + nR + ' urgente' + (nR > 1 ? 's' : '') : '') : 'nada te espera', nR, (N.length ? 'plg-w' : ''), '<div class="inec' + (N.length ? '' : ' cero') + '"><h2><b>' + (N.length || '✓') + '</b>' + (N.length ? 'Te necesita' + (N.length > 1 ? 'n' : '') + (nR ? ' · <span style="color:var(--r)">' + nR + ' urgente' + (nR > 1 ? 's' : '') + '</span>' : '') : 'Nada te espera ahora mismo') + '</h2>' +
-    N.slice(0, corte).map(function(x){ return '<div class="ini-it' + (x.rojo ? ' rojo' : '') + '" ' + x.a + '><div class="ic">' + x.ic + '</div><div class="tx"><b>' + esc(x.b) + '</b><span>' + esc(x.s) + '</span></div><div class="ed">' + esc(x.ed) + '</div></div>'; }).join('') +
+    N.slice(0, corte).map(function(x){ return '<div class="ini-it' + (x.rojo ? ' rojo' : '') + '" ' + x.a + '><div class="ic">' + x.ic + '</div><div class="tx"><b>' + esc(x.b) + '</b><span>' + esc(x.s) + '</span></div><div class="ed">' + esc(x.ed) + '</div>' + (x.bq ? '<button class="ini-hecho" data-ihecho="' + esc(x.bq) + '">✓ Gestionado</button>' : '') + '</div>'; }).join('') +
     (N.length > corte ? '<button class="mas" id="iniMas" style="margin-top:6px">Ver las ' + N.length + '</button>' : (iniTodo && N.length > 4 ? '<button class="mas" id="iniMas" style="margin-top:6px">Recoger</button>' : '')) + '</div>' + (N.length ? '' : '<div class="vacio" style="font-size:12px">Nada te espera ahora mismo.</div>'));
   var PZ = T.filter(function(t){ return t.id === 'pizarra:paloma'; })[0];   // 04/12: 📌 pizarra de Paloma (Sergio y Paloma)
   if (PZ && (PZ.detalle || []).length) h += '<div class="pzr"><h3>📌 ' + (pal ? 'Tu pizarra: lo que falta de ti' : 'Pizarra: pendiente de Paloma') + '<small>' + PZ.detalle.length + '</small></h3><ol>' +
@@ -2175,7 +2176,8 @@ function inicio(){
   var bo = '<div class="iemp boafe" data-emp="boafe"><div class="ih"><h3>🎬 BOAFE</h3><span class="ir">Entrar ›</span></div><div class="icf">' +
     '<div class="' + (pz.length ? 'v' : '') + '"><b>' + pz.length + '</b><span>piezas en marcha</span></div>' +
     '<div class="' + (Cl.faltan ? 'w' : '') + '"><b>' + (Cl.faltan != null ? Cl.faltan : '–') + '</b><span>piezas que faltan este mes</span></div>' +
-    '<div class="' + ((Cl.cobros || []).length ? 'r' : '') + '"><b>' + (cob ? clbEur(cob) : (Cl.cobros ? '0 €' : '–')) + '</b><span>' + ((Cl.cobros || []).length ? (Cl.cobros.length + ' cobro' + (Cl.cobros.length > 1 ? 's' : '') + ' pendiente' + (Cl.cobros.length > 1 ? 's' : '')) : 'sin cobros pendientes') + '</span></div></div>' + iniDinero() +
+    (function(){ var Z = D.dinero && !D.dinero.error ? D.dinero : null, En = Z && Z.entrado || {}, nP = (Cl.cobros || []).length;   // 04/12 (Sergio): «ver lo que se ha ganado este mes»
+      return '<div class="' + (Z ? 'v' : '') + '"><b>' + (Z ? clbEur(En.base || 0) : '–') + '</b><span>' + (Z ? 'entrado en ' + esc(Z.mes) + ' (sin IVA)' : 'ganado este mes') + (nP ? ' · <i style="color:var(--r);font-style:normal">' + nP + ' sin cobrar (' + clbEur(cob) + ')</i>' : '') + '</span></div></div>'; })() + iniDinero() +
     (pz.length ? '<div class="ipz">' + pz.slice(0, 3).map(function(t){ return '<div class="p" data-iid="' + esc(t.id) + '"><b>' + esc(t.titulo) + '</b>' + relojHTML(t) + '</div>'; }).join('') + (pz.length > 3 ? '<div class="p" style="color:var(--d)">y ' + (pz.length - 3) + ' más</div>' : '') + '</div>' : '') + '</div>';
   var inm = '';
   if (!pal) {
@@ -2183,7 +2185,7 @@ function inicio(){
     var k = CXD && CXD.cifras || {};
     inm = '<div class="iemp inmo" data-emp="inmo"><div class="ih"><h3>🏠 Inmofalcon</h3><span class="ir">Entrar ›</span></div><div class="icf">' +
       '<div class="' + (rojas ? 'r' : Cn.length ? 'w' : 'v') + '"><b>' + Cn.length + '</b><span>consultas por contestar' + (rojas ? ' · ' + rojas + ' de más de 2 h' : '') + '</span></div>' +
-      '<div class="o"><b>' + (CXD ? (k.honorarios ? (k.honorarios/1000).toLocaleString('es-ES', {maximumFractionDigits: 1}) + ' mil €' : 'sin apuntar') : '…') + '</b><span>honorarios en juego</span></div>' +
+      '<div class="o" data-iprob="1" style="cursor:pointer"><b>' + (CXD ? (k.probables ? (k.probables/1000).toLocaleString('es-ES', {maximumFractionDigits: 1}) + ' mil €' : (k.honorarios ? (k.honorarios/1000).toLocaleString('es-ES', {maximumFractionDigits: 1}) + ' mil €' : 'sin apuntar')) : '…') + '</b><span>' + (k.probables ? 'lo más probable · ' + (k.honorarios/1000).toLocaleString('es-ES', {maximumFractionDigits: 0}) + ' mil en cartera' : 'honorarios en juego') + '</span></div>' +   // 04/12 (Sergio): «el dinero que hay realmente»
       '<div class="' + (k.calientes ? 'v' : '') + '"><b>' + (CXD ? k.calientes : '…') + '</b><span>compradores calientes</span></div></div>';
     var cer = T.filter(function(t){ return t.empresa === 'inmo' && t.destaca; }).slice(0, 3);
     if (cer.length) inm += '<div class="ipz">' + cer.map(function(t){ return '<div class="p" data-iid="' + esc(t.id) + '"><b>' + esc(t.titulo) + '</b><span style="color:var(--d);font-size:11px;white-space:nowrap">' + esc(t.chip) + '</span></div>'; }).join('') + '</div>';
@@ -2259,6 +2261,14 @@ document.addEventListener('click', function(ev){
   if ((x = ev.target.closest('#iniMas'))) { iniTodo = !iniTodo; return inicio(); }
   if ((x = ev.target.closest('[data-iok]'))) return iniOk(x.getAttribute('data-iok'));
   if ((x = ev.target.closest('[data-okd]'))) return abreOk(x.getAttribute('data-okd'));
+  if ((x = ev.target.closest('[data-ihecho]'))) { ev.stopPropagation(); var bid = x.getAttribute('data-ihecho');   // 04/12 (Sergio): «ya gestionado»
+    if (!x._seguro) { x._seguro = 1; x.textContent = '¿Seguro?'; setTimeout(function(){ if (x) { x._seguro = 0; x.textContent = '✓ Gestionado'; } }, 4000); return; }
+    return bMandar({tipo: 'bandeja', id: bid, accion: 'hecho'}, x, function(){ bHechos[bid] = 1; inicio(); toast('Hecho: fuera de «Te necesitan»'); }); }
+  if ((x = ev.target.closest('[data-iprob]'))) { var kk = CXD && CXD.cifras || {}; if (!(kk.probables_items || []).length) return;
+    $('dh').textContent = '💶 Lo más probable de cobrar'; $('dq').textContent = 'Inmofalcon · honorarios + IVA'; $('dlp').innerHTML = '';
+    $('dp').innerHTML = kk.probables_items.map(function(p){ return '<div class="ini-it" data-iid2="' + esc(p.id) + '"><div class="tx"><b>' + esc(p.titulo) + '</b><span>' + esc(p.paso || '') + '</span></div><div class="ed">' + (p.cifra ? clbEur(p.cifra) : 'sin cifra') + '</div></div>'; }).join('') +
+      '<div class="bctx" style="margin-top:8px">Total: <b>' + clbEur(kk.probables) + '</b> de ' + clbEur(kk.honorarios) + ' en cartera. La lista se cambia diciéndomelo.</div>';
+    $('db').innerHTML = '<div class="bbots"><button class="btn no" id="cerrar">Cerrar</button></div>'; $('det').classList.add('ver'); $('velo').classList.add('ver'); $('cerrar').onclick = cierra; return; }
   if ((x = ev.target.closest('[data-ibq]'))) return abreB(x.getAttribute('data-ibq'));
   if ((x = ev.target.closest('[data-iid]'))) { ev.stopPropagation(); return abre(x.getAttribute('data-iid')); }
   if ((x = ev.target.closest('[data-ofid]'))) return abre(x.getAttribute('data-ofid'));
