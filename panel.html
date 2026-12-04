@@ -364,7 +364,7 @@ function tarjeta(t, i){
   return '<div class="tj ' + esc(t.estado) + (t.espera ? ' espera' : '') + '" style="animation-delay:' + (i*40) + 'ms" data-id="' + esc(t.id) + '"><div class="av"><div class="c"></div><div class="b" style="background:' + esc(t.color || '#5b8cff') + '"></div></div>' +
     '<div class="cuerpo"><div class="tt"><b>' + esc(t.titulo) + '</b><span class="chip c-' + esc(t.chip_tipo || 'd') + '">' + esc(t.chip) + '</span></div>' +
     '<div class="sub">' + (t.pasos ? esc(t.quien) + ' · ' : '') + esc(t.sub) + '</div>' + (t.aviso ? '<div class="avisov">' + esc(t.aviso) + '</div>' : '') + ps + relojHTML(t) +
-    (t.ventana && t.puede_cerrar ? '<div style="margin:8px 0 2px"><span class="btn si" style="display:inline-block;padding:6px 12px;font-size:13px">' +   // 04/12 01:20 Sergio: el botón, A LA VISTA (antes solo en el detalle)
+    ((t.ventana || t.pc_id) && t.puede_cerrar ? '<div style="margin:8px 0 2px"><span class="btn si" style="display:inline-block;padding:6px 12px;font-size:13px">' +   // 04/12 01:20 Sergio: el botón, A LA VISTA (antes solo en el detalle)
       (t.trabajando ? '⏳ Trabajando: se cierra al acabar' : '✅ Recapitula y cierra') + '</span></div>' : '') +
     '<div class="hora"><span>' + pie + '</span><span>' + desde + '</span></div></div></div>';
 }
@@ -528,7 +528,7 @@ function enlaces(){
     var no = $('navOk'); if (no) no.onclick = function(ev){ ev.preventDefault(); tg.openTelegramLink(E.mesa); };
   }
   var va = $('verAgenda'); if (va) va.onclick = function(ev){ ev.preventDefault(); pantalla(document.getElementById('p-agenda').classList.contains('on') ? 'como' : 'agenda'); };
-  $('ordNota').textContent = D.orden_senddata && desdeTecla ? 'Le llega sola a tu bot, como si la escribieras.' :
+  $('ordNota').textContent = (D.orden_senddata && desdeTecla) || !enTelegram ? 'Le llega sola a tu bot, como si la escribieras' + (enTelegram ? '.' : ' (en el portátil).') :
     (D.orden_senddata ? 'Se copia y se abre tu bot. Para que vaya sola, abre el panel con la tecla 📊 Cómo va de abajo del chat.' :
     'Se copia y se abre tu bot para que la pegues.');
 }
@@ -551,26 +551,60 @@ function abre(id){
     ((t.pasos_e || []).indexOf('s') >= 0 ? '<p class="nota">' + (String(t.id).indexOf('bp:') === 0 ? 'Rayado = paso que no deja huella propia en los archivos: su tiempo va junto con el paso de al lado.' : 'Rayado = paso que el sistema viejo (antes del 03/12) no tenía.') + '</p>' : '') : '';
   $('dp').innerHTML = relojDet(t) + ((t.detalle || []).map(function(l){ return '<p>' + esc(l) + '</p>'; }).join('') || '<p>' + esc(t.sub) + '</p>');
   $('db').innerHTML = (t.enlaces || []).map(function(e){ return '<a class="btn si" href="' + esc(e.u) + '" target="_blank" rel="noopener">' + esc(e.t) + '</a>'; }).join('') +
-    (t.ventana && t.puede_cerrar ? '<button class="btn si" id="recap"' + (t.trabajando ? ' disabled style="opacity:.45;cursor:default"' : '') + '>' +
-      (t.trabajando ? 'Trabajando: luego se cierra' : '✅ Recapitula y cierra') + '</button>' : '') +
+    ((t.ventana || t.pc_id) && t.puede_cerrar ? '<button class="btn si" id="recap"' + (t.trabajando && !t.pc_id ? ' disabled style="opacity:.45;cursor:default"' : '') + '>' +
+      (t.trabajando && !t.pc_id ? 'Trabajando: luego se cierra' : '✅ Recapitula y cierra') + '</button>' : '') +
     '<button class="btn no" id="cerrar">Cerrar</button>';
   $('det').classList.add('ver'); $('velo').classList.add('ver');
   $('cerrar').onclick = cierra;
   var rc = $('recap');
-  if (rc && !t.trabajando) rc.onclick = function(){   // 04/12/2026: cerrar una ventana SUYA del bot; segundo toque = confirmar
+  if (rc && (!t.trabajando || t.pc_id)) rc.onclick = function(){   // 04/12: las del ordenador, aunque trabajen (el bot la deja en cola)
+     // 04/12/2026: cerrar una ventana SUYA del bot; segundo toque = confirmar
     if (!rc._seguro) { rc._seguro = true; rc.textContent = '¿Seguro? Toca otra vez'; rc.style.background = 'var(--w)';
       setTimeout(function(){ if (rc) { rc._seguro = false; rc.textContent = '✅ Recapitula y cierra'; rc.style.background = ''; } }, 5000); return; }
-    if (D.orden_senddata && desdeTecla) {
-      try { tg.sendData(JSON.stringify({tipo: 'cerrar', ventana: t.ventana})); return; } catch(e){}
-    }
+    // 04/12/2026 (Sergio 01:23): las del ORDENADOR mandan {tipo:'cerrar_pc', id}; las del bot, {tipo:'cerrar', ventana}
+    var dato = t.pc_id ? {tipo: 'cerrar_pc', id: t.pc_id} : {tipo: 'cerrar', ventana: t.ventana};
+    if ((D.orden_senddata && desdeTecla) || !enTelegram) { rc.disabled = true; rc.textContent = 'Enviando…';
+      mandarAlBot(dato).then(function(ok){ if (ok) { cierra(); t.puede_cerrar = false; t.chip = t.pc_id ? 'En cola para recapitular' : t.chip; bloques(); } else { rc.disabled = false; rc._seguro = false; rc.textContent = '✅ Recapitula y cierra'; rc.style.background = ''; } });
+      return; }
+    if (t.pc_id) { toast('Para recapitular una conversación del ordenador, abre el panel con la tecla 📊 Cómo va de abajo del chat del bot.'); return; }
     var orden = t.ventana + ' recapitula y cierra';
     var abrir = function(){ cierra(); toast('📋 Copiado: «' + esc(orden) + '». Pégalo en el chat del bot que se abre.');
-      setTimeout(function(){ if (tg && tg.openTelegramLink && enTelegram) tg.openTelegramLink(D.enlaces.bot); else window.open(D.enlaces.bot, '_blank'); }, 700); };
+      setTimeout(function(){ if (tg && tg.openTelegramLink) tg.openTelegramLink(D.enlaces.bot); }, 700); };   // 04/12: aquí solo se llega dentro de Telegram
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(orden).then(abrir, function(){ toast('Escribe en el bot: ' + esc(orden)); });
     else toast('Escribe en el bot: ' + esc(orden));
   };
 }
 function cierra(){ $('det').classList.remove('ver'); $('velo').classList.remove('ver'); }
+// ---------- 04/12/2026 (Sergio 01:25): el panel en el NAVEGADOR del ordenador, fuera de Telegram ----------
+// Los botones que mandan algo al bot van al RECEPTOR LOCAL del bot (solo escucha en 127.0.0.1; telegram/receptor_local.py), con el
+// mismo dato que sendData, FIRMADO con la llave del panel (HMAC; la llave no viaja). Si no responde (otro ordenador): aviso claro.
+var RECEPTOR = 'http://127.0.0.1:47830';
+var NO_LLEGO = 'No llego al bot desde aquí. Ábrelo en el portátil o desde el bot.';
+function hex(b){ return Array.prototype.map.call(new Uint8Array(b), function(x){ return ('0' + x.toString(16)).slice(-2); }).join(''); }
+function llaveBytes(){ var s = K.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+function alReceptor(obj){
+  var dato = JSON.stringify(obj), t = Date.now(), n = hex(crypto.getRandomValues(new Uint8Array(12)));
+  return crypto.subtle.importKey('raw', llaveBytes(), {name: 'HMAC', hash: 'SHA-256'}, false, ['sign'])
+    .then(function(k){ return crypto.subtle.sign('HMAC', k, new TextEncoder().encode(t + '.' + n + '.' + dato)); })
+    .then(function(f){ return fetch(RECEPTOR + '/panel', {method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({t: t, n: n, dato: dato, f: hex(f)})}); })
+    .then(function(r){ return r.json().then(function(j){ if (!r.ok || !j.ok) { var e = new Error(j.texto || 'no'); e.delBot = true; throw e; } return j; }); });
+}
+function mandarAlBot(obj){   // tecla del bot (sendData) > receptor local (navegador del portátil). Devuelve una promesa con true/false
+  if (D.orden_senddata && desdeTecla) { try { tg.sendData(JSON.stringify(obj)); return Promise.resolve(true); } catch(e){} }
+  if (!window.crypto || !crypto.subtle) { toast(NO_LLEGO); return Promise.resolve(false); }
+  return alReceptor(obj).then(function(j){ toast('✅ ' + esc(j.texto || 'Enviado al bot')); return true; },
+    function(e){ toast('⚠️ ' + esc(e && e.delBot ? 'El bot no lo aceptó: ' + e.message : NO_LLEGO)); return false; });
+}
+// fuera de Telegram, ningún enlace a t.me (mandaría a descargar Telegram): aviso en su lugar
+document.addEventListener('click', function(ev){
+  if (enTelegram) return;
+  var a = ev.target.closest('a[href]'); if (!a) return;
+  if (/^https?:\/\/(t\.me|telegram\.me)\//i.test(a.getAttribute('href') || '')) {
+    ev.preventDefault(); ev.stopPropagation();
+    toast('Eso se abre en Telegram: ábrelo desde el móvil. Aquí puedes dar órdenes y recapitular, que le llegan solas al bot.');
+  }
+}, true);
 $('velo').onclick = cierra;
 document.addEventListener('click', function(ev){
   var qx = ev.target.closest('[data-eq]'); if (qx) return abreEq(qx.getAttribute('data-eq'));
@@ -596,11 +630,12 @@ document.querySelectorAll('.nav [data-p]').forEach(function(b){ b.onclick = func
 // ---------- dar una orden ----------
 $('ordBtn').onclick = function(){
   var t = $('ord').value.trim(); if (!t || !D) return;
-  if (D.orden_senddata && desdeTecla) {   // abierta desde la tecla del teclado del bot: llega sola (bot.py, web_app_data)
-    try { tg.sendData(JSON.stringify({tipo: 'orden', texto: t.slice(0, 3500)})); return; } catch(e){}
+  if ((D.orden_senddata && desdeTecla) || !enTelegram) {   // tecla del bot (sendData) o navegador del portátil (receptor local)
+    mandarAlBot({tipo: 'orden', texto: t.slice(0, 3500)}).then(function(ok){ if (ok) $('ord').value = ''; });
+    return;
   }
   var abrir = function(){ $('ord').value = ''; toast('📋 Orden copiada. Pégala en el chat del bot que se abre.');
-    setTimeout(function(){ if (tg && tg.openTelegramLink && enTelegram) tg.openTelegramLink(D.enlaces.bot); else window.open(D.enlaces.bot, '_blank'); }, 700); };
+    setTimeout(function(){ if (tg && tg.openTelegramLink) tg.openTelegramLink(D.enlaces.bot); }, 700); };   // 04/12: aquí solo se llega dentro de Telegram
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(abrir, function(){ toast('Cópiala a mano y pégala en el bot.'); });
   else toast('Cópiala a mano y pégala en el bot.');
 };
