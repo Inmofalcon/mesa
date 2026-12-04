@@ -849,7 +849,7 @@ setInterval(function(){ if (D && D.bandeja && !document.hidden) bandeja(); }, 60
 // «apuntar» no escribe nada aquí: deja la orden en «Dar una orden» para que la mande la persona a SU bot.
 var clbTodo = false;
 var CLBS = {v: ['#35d88f', 'al ritmo'], a: ['#ffb43d', 'justo'], r: ['#ff4f62', 'se queda corto']};
-function clbEur(n){ return Number(n || 0).toLocaleString('es-ES') + ' €'; }
+function clbEur(n){ return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €'; }
 function clbObj(o, k){
   var col = (CLBS[o.s] || ['#8b90a3'])[0], pct = Math.min(100, 100 * o.hecho / Math.max(1, o.obj)), esp = Math.min(100, 100 * (k.dia || 0) / (k.dias_mes || 30));
   return '<div class="clbo"><span>' + esc(o.que) + '</span><div class="clbbar"><i style="width:' + Math.max(3, pct) + '%;background:' + col + '"></i>' +
@@ -866,7 +866,7 @@ function clbFila(x, i){
   var k = (D.clientes || {}).cifras || {}, s = CLBS[x.semaforo];
   var objs = (x.objs || []).filter(function(o){ return o.obj; });
   var l = [];
-  if (x.stories && (x.stories.txt || x.stories.mes)) l.push('stories ' + x.stories.mes + ' hechas aquí' + (x.stories.txt ? ' (' + esc(x.stories.txt.split(',')[0]) + ')' : ''));
+  if (x.stories && (x.stories.txt || x.stories.mes)) l.push('stories ' + x.stories.mes + ' hechas aquí' + (x.stories.txt ? ' (' + esc(x.stories.txt.split(/[,(]/)[0].trim()) + ')' : ''));
   var g = clbGrab(x.grab || {}); if (g) l.push(g);
   if (x.marcha && x.marcha.length) l.push('en marcha: ' + esc(x.marcha[0]) + (x.marcha.length > 1 ? ' y ' + (x.marcha.length - 1) + ' más' : ''));
   else if (x.siguiente) l.push('lo siguiente: ' + esc(x.siguiente));
