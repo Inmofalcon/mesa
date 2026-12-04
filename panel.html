@@ -433,6 +433,10 @@ a{color:inherit}
 .ini-sec small{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:600}
 .inec{background:linear-gradient(135deg,#2c2110,#1c1912 70%);border:1px solid #ffb43d55;border-radius:18px;padding:10px 12px;margin-bottom:12px}
 .inec.cero{background:var(--card);border-color:var(--l)}
+/* 04/12: 📌 pizarra de Paloma (post-it) */
+.pzr{background:#f6d860;color:#2a2205;border-radius:6px 18px 6px 18px;padding:12px 14px 10px;margin-bottom:12px;box-shadow:0 6px 18px #0006;transform:rotate(-.4deg)}
+.pzr h3{margin:0 0 6px;font-size:15px;display:flex;justify-content:space-between;align-items:center}.pzr h3 small{background:#2a2205;color:#f6d860;border-radius:9px;padding:1px 8px;font-size:12px}
+.pzr ol{margin:0;padding-left:20px}.pzr li{font-size:13px;line-height:1.35;margin:4px 0}.pzr li i{opacity:.6;font-style:normal;font-size:11px}
 /* 04/12 11:12: ☀️ Buenos días (solo Sergio) */
 .ibd{background:var(--card);border:1px solid var(--l);border-radius:18px;padding:10px 12px;margin-bottom:12px;font-size:13px;color:#c9ccd8}
 .ibd h3{font-size:15px;color:var(--t);margin:0 0 6px;display:flex;justify-content:space-between;align-items:baseline}.ibd h3 small{font-size:11px;color:var(--d);font-weight:600}
@@ -2155,6 +2159,9 @@ function inicio(){
   h += plgHTML('inec', '🙋 Te necesitan', N.length ? '<b>' + N.length + '</b> ' + (N.length > 1 ? 'cosas' : 'cosa') + (nR ? ' · ' + nR + ' urgente' + (nR > 1 ? 's' : '') : '') : 'nada te espera', nR, (N.length ? 'plg-w' : ''), '<div class="inec' + (N.length ? '' : ' cero') + '"><h2><b>' + (N.length || '✓') + '</b>' + (N.length ? 'Te necesita' + (N.length > 1 ? 'n' : '') + (nR ? ' · <span style="color:var(--r)">' + nR + ' urgente' + (nR > 1 ? 's' : '') + '</span>' : '') : 'Nada te espera ahora mismo') + '</h2>' +
     N.slice(0, corte).map(function(x){ return '<div class="ini-it' + (x.rojo ? ' rojo' : '') + '" ' + x.a + '><div class="ic">' + x.ic + '</div><div class="tx"><b>' + esc(x.b) + '</b><span>' + esc(x.s) + '</span></div><div class="ed">' + esc(x.ed) + '</div></div>'; }).join('') +
     (N.length > corte ? '<button class="mas" id="iniMas" style="margin-top:6px">Ver las ' + N.length + '</button>' : (iniTodo && N.length > 4 ? '<button class="mas" id="iniMas" style="margin-top:6px">Recoger</button>' : '')) + '</div>' + (N.length ? '' : '<div class="vacio" style="font-size:12px">Nada te espera ahora mismo.</div>'));
+  var PZ = T.filter(function(t){ return t.id === 'pizarra:paloma'; })[0];   // 04/12: 📌 pizarra de Paloma (Sergio y Paloma)
+  if (PZ && (PZ.detalle || []).length) h += '<div class="pzr"><h3>📌 ' + (pal ? 'Tu pizarra: lo que falta de ti' : 'Pizarra: pendiente de Paloma') + '<small>' + PZ.detalle.length + '</small></h3><ol>' +
+    PZ.detalle.map(function(x){ x = String(x).replace(/^\d+\.\s*/, ''); var m = x.match(/^(.*?)\s*\((desde [^)]*)\)\s*$/); return '<li>' + esc(m ? m[1] : x) + (m ? ' <i>' + esc(m[2]) + '</i>' : '') + '</li>'; }).join('') + '</ol></div>';
   var bdH = iniBD(), BD = D.buenos_dias || {};   // 04/12: ☀️ Buenos días (solo Sergio)
   if (bdH) {   // 04/12 13:09 (Sergio: «que el buenos días se pueda plegar a un toque»): resumen corto; un buenos días nuevo sale abierto otra vez
     var bdLl = BD.llamadas && !BD.llamadas.vistas && !bdAb._vistas, bdFl = BD.falta && !(/llamad/i.test(BD.falta) && BD.llamadas && !bdLl) ? String(BD.falta) : '';
