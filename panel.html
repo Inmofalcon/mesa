@@ -188,6 +188,40 @@ a{color:inherit}
  .linea{max-height:420px}
 }
 .enlaces-ancho{gap:8px;margin-bottom:14px}.enlaces-ancho a{font-size:12px;background:var(--card);border:1px solid var(--l);border-radius:10px;padding:7px 12px;text-decoration:none;color:var(--d)}
+/* 📥 BANDEJA DE CLIENTES (04/12/2026, Sergio 01:42; simulación aprobada 01:40). Solo Sergio */
+.bdj{background:var(--card);border:1px solid var(--l);border-radius:18px;padding:14px;margin-bottom:18px}
+.bdj-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.bdj-h h2{font-size:16px;font-weight:800}
+.bdj-radar{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--d);text-align:right}
+.bdj-pulso{width:10px;height:10px;border-radius:50%;background:var(--ok);flex:none;animation:bpul 2s infinite}
+@keyframes bpul{0%{box-shadow:0 0 0 0 #35d88f99}70%{box-shadow:0 0 0 10px #35d88f00}100%{box-shadow:0 0 0 0 #35d88f00}}
+.bdj-res{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:12px}
+.bdj-res div{background:#1b1f2b;border-radius:12px;padding:8px 9px}.bdj-res b{display:block;font-size:22px;line-height:1.1}.bdj-res span{font-size:10.5px;color:var(--d);line-height:1.2;display:block}
+.bdj-res .r b{color:var(--r)}.bdj-res .a b{color:var(--w)}.bdj-res .v b{color:var(--ok)}
+.bdj-can{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+@media (min-width:980px){.bdj-can{grid-template-columns:repeat(6,1fr)}}
+.bcan{background:#1b1f2b;border:2px solid transparent;border-radius:14px;padding:12px 6px 9px;text-align:center;cursor:pointer;position:relative;transition:.15s}
+.bcan:hover{transform:translateY(-2px);border-color:#3a3f4d}.bcan.sel{border-color:#7aa2ff;background:#232838}
+.bcan .ico{font-size:30px;line-height:1;display:inline-block}.bcan.vivo .ico{animation:bvib 2.6s infinite}
+@keyframes bvib{0%,88%,100%{transform:rotate(0)}90%{transform:rotate(-12deg)}92%{transform:rotate(12deg)}94%{transform:rotate(-8deg)}96%{transform:rotate(6deg)}}
+.bcan .glo{position:absolute;top:6px;right:8px;min-width:22px;height:22px;border-radius:11px;background:var(--r);color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.bcan .glo.amb{background:var(--w);color:#15131b}.bcan .glo.cero{background:#2f6b4c}
+.bcan .n{font-weight:700;margin-top:6px;font-size:12.5px}.bcan .s{font-size:10.5px;color:var(--d);margin-top:2px;line-height:1.25}.bcan .s.sin{color:var(--w)}
+.bit{display:flex;gap:10px;align-items:center;padding:9px 8px;border-radius:10px;cursor:pointer;border-left:4px solid #555;margin-bottom:4px;background:#1b1f2b}
+.bit:hover{background:#232838}.bit.rojo{border-color:var(--r)}.bit.amb{border-color:var(--w)}.bit.ver{border-color:var(--ok)}.bit.gris{border-color:#444;opacity:.62;cursor:default}
+.bit .av2{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;background:#33384a;flex:none}
+.bit .q2{flex:1;min-width:0}.bit .q2 b{font-size:13.5px}.bit .q2 div{font-size:12px;color:var(--d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bit .t2{font-size:11.5px;text-align:right;flex:none;color:var(--d)}.bit.rojo .t2{color:#ff8a8a;font-weight:700}.bit.amb .t2{color:var(--w)}
+.bit .ac2{font-size:10.5px;color:#aeb8ff}
+.bsep{font-size:11px;letter-spacing:1px;color:var(--d);margin:12px 4px 6px;text-transform:uppercase}
+.bburb{background:#2a2f3d;border-radius:12px 12px 12px 2px;padding:10px 12px;font-size:14px;margin:6px 0 10px;max-width:94%;white-space:pre-line;line-height:1.4}
+.bctx{font-size:12.5px;background:#141720;border-radius:10px;padding:9px 11px;margin-bottom:10px;line-height:1.45;color:#c9ccd8}.bctx b{color:#9fb6ff}
+.bprop{background:#13301f;border:1px solid #2f6b4c;border-radius:12px 12px 2px 12px;padding:10px 12px;font-size:14px;margin:0 0 4px auto;max-width:94%;white-space:pre-line;line-height:1.4}
+.bfirma{font-size:11px;color:var(--d);text-align:right;margin-bottom:10px}
+.bbots{display:flex;gap:7px;flex-wrap:wrap}.bbots button{border:0;border-radius:10px;padding:10px 13px;font-weight:800;cursor:pointer;font-size:13.5px;font-family:inherit}
+.bb1{background:var(--ok);color:#0d2417}.bb2{background:#7aa2ff;color:#0e1630}.bb3{background:#3a3f4d;color:#eee}
+.bcambio textarea{width:100%;min-height:70px;background:#0f1117;border:1px solid var(--l);color:var(--t);border-radius:10px;padding:10px;font:inherit;font-size:14px;margin:8px 0}
+.bestado{font-size:12.5px;padding:8px 10px;border-radius:10px;background:#1f2540;color:#c6cdfa;margin-bottom:10px}
+.bvacio{font-size:13px;color:var(--d);padding:14px 6px;text-align:center}
 </style></head><body>
 <div class="toast" id="toast"></div>
 <div class="velo" id="velo"></div>
@@ -205,6 +239,7 @@ a{color:inherit}
     <div class="an" data-f="rojo"><svg viewBox="0 0 70 70"><circle class="f" cx="35" cy="35" r="29"/><circle class="v" id="r2" cx="35" cy="35" r="29" stroke="#ff4f62"/></svg><b id="n2">0</b><span>parados</span></div>
     <div class="an" data-f="listo"><svg viewBox="0 0 70 70"><circle class="f" cx="35" cy="35" r="29"/><circle class="v" id="r3" cx="35" cy="35" r="29" stroke="#8b90a3"/></svg><b id="n3">0</b><span>listos hoy</span></div>
    </div>
+   <div id="bandeja"></div>
    <div class="solo-movil" id="okMovil"></div>
    <div class="tabs" id="tabs"><button class="on" data-f="todo">Todo</button><button data-f="boafe">BOAFE</button><button data-f="inmo">Inmofalcon</button></div>
    <div id="bloques"></div>
@@ -550,7 +585,7 @@ function pintar(antes){
   if (D.fallos && D.fallos.length) $('avisos').innerHTML = '<div class="aviso">⚠️ Una parte no se ha podido leer esta vez (' + esc(D.fallos.join(', ')) + '). El resto está al día.</div>';
   else $('avisos').innerHTML = '';
   $('ocupado').innerHTML = (D.ocupado && D.ocupado.length) ? '<div class="ocupado">🖥 Ordenador ocupado con: ' + D.ocupado.map(esc).join(' · ') + '</div>' : '';
-  enlaces(); bloques(); okeys(); linea(antes); agenda(); vivo();
+  enlaces(); bandeja(); bloques(); okeys(); linea(antes); agenda(); vivo();
 }
 
 // ---------- detalle ----------
@@ -648,6 +683,97 @@ function pantalla(p){
   window.scrollTo(0, 0);
 }
 document.querySelectorAll('.nav [data-p]').forEach(function(b){ b.onclick = function(){ pantalla(b.getAttribute('data-p')); }; });
+
+// ---------- 📥 BANDEJA DE CLIENTES (04/12/2026, Sergio 01:42). Solo Sergio (Paloma no recibe el dato) ----------
+// Lista por urgencia (rojo > 2 h, ámbar > 30 min), canales con su último repaso, «esperando a ellos» en gris. Botones: Enviar / Cambiar /
+// Más tarde / No contestar -> {tipo:'bandeja', id, accion, h, texto} al bot (tecla del bot o receptor local). Enviar nunca sale sin ese toque.
+var bFiltro = null, bEsperaToda = false, bHechos = {};
+function bEdad(min){ return min < 60 ? Math.max(1, Math.round(min)) + ' min' : min < 1440 ? Math.floor(min/60) + ' h' + (Math.round(min % 60) ? ' ' + Math.round(min % 60) + ' min' : '') : Math.floor(min/1440) + ' d'; }
+function bEst(x){ var m = (Date.now()/1000 - (x.desde || 0))/60; return m > 120 ? 'rojo' : m > 30 ? 'amb' : 'ver'; }
+function bPuede(){ return (D.orden_senddata && desdeTecla) || !enTelegram; }
+function bandeja(){
+  var B = D && D.bandeja, el = $('bandeja'); if (!el) return;
+  if (!B) { el.innerHTML = ''; return; }
+  var C = (B.consultas || []).filter(function(x){ return !bHechos[x.id]; }), E = B.esperando || [], CI = (B.citas || []).filter(function(x){ return !bHechos[x.id]; });
+  var nR = C.filter(function(x){ return bEst(x) === 'rojo'; }).length;
+  var r = B.radar || {};
+  var h = '<div class="bdj"><div class="bdj-h"><h2>📥 Bandeja de clientes</h2><div class="bdj-radar"><div class="bdj-pulso"></div><span>' +
+    (r.ultimo ? 'Radar: último repaso <b>' + hhmm(r.ultimo) + '</b>' + (r.proximo ? ' · próximo <b>' + hhmm(r.proximo) + '</b>' : '') : 'El radar aún no ha pasado') + '</span></div></div>';
+  h += '<div class="bdj-res"><div class="r"><b>' + C.length + '</b><span>te toca contestar</span></div><div class="a"><b>' + nR + '</b><span>llevan más de 2 h</span></div>' +
+    '<div class="v"><b>' + E.length + '</b><span>esperando a ellos</span></div><div><b>' + CI.length + '</b><span>citas hoy</span></div></div>';
+  h += '<div class="bdj-can">' + (B.canales || []).map(function(c){
+    var n = c.k === 'pi' ? CI.length : C.filter(function(x){ return x.canal === c.k; }).length, roj = C.some(function(x){ return x.canal === c.k && bEst(x) === 'rojo'; });
+    var sub = c.ok ? (n ? c.s : (c.k === 'll' ? 'ninguna perdida' : 'al día')) + (c.repasado ? ' · ' + hhmm(c.repasado) : '')
+                   : 'sin repasar' + (c.repasado ? ' desde ' + hhmm(c.repasado) : ' hoy');
+    return '<div class="bcan' + (n ? ' vivo' : '') + (bFiltro === c.k ? ' sel' : '') + '" data-bcan="' + c.k + '" title="' + esc(c.nota || '') + '"><div class="glo ' + (n ? (roj ? '' : 'amb') : 'cero') + '">' + (n || '✓') + '</div>' +
+      '<div class="ico">' + c.i + '</div><div class="n">' + esc(c.n) + '</div><div class="s' + (c.ok ? '' : ' sin') + '">' + esc(sub) + '</div></div>';
+  }).join('') + '</div>';
+  var orden = {rojo: 0, amb: 1, ver: 2}, ico = {}; (B.canales || []).forEach(function(c){ ico[c.k] = c.i; });
+  var L = (bFiltro === 'pi' ? [] : C.filter(function(x){ return !bFiltro || x.canal === bFiltro; })).sort(function(a, b){ return orden[bEst(a)] - orden[bEst(b)] || a.desde - b.desde; });
+  var lista = L.map(function(x){ var e = bEst(x);
+    return '<div class="bit ' + e + '" data-bq="' + esc(x.id) + '"><div class="av2">' + esc(x.ini) + '</div><div class="q2"><b>' + (ico[x.canal] || '') + ' ' + esc(x.quien) + '</b><div>' +
+      esc(x.mensaje || '') + '</div>' + (x.accion_txt ? '<div class="ac2">' + esc(x.accion_txt) + '</div>' : '') + '</div><div class="t2">' + bEdad((Date.now()/1000 - x.desde)/60) + '</div></div>'; }).join('');
+  if (!bFiltro || bFiltro === 'pi') lista += CI.map(function(x){ var falta = (x.desde - Date.now()/1000)/60;
+    return '<div class="bit amb" data-bc="' + esc(x.id) + '"><div class="av2">📌</div><div class="q2"><b>' + esc(x.hora) + ' · ' + esc(x.titulo) + '</b><div>' + esc(x.nota || '') + '</div></div><div class="t2">' +
+      (falta > 0 ? 'en ' + bEdad(falta) : 'ahora') + '</div></div>'; }).join('');
+  h += lista || '<div class="bvacio">' + (bFiltro ? 'Nada pendiente en este canal' : 'Nada que contestar ahora mismo 🎉') + '</div>';
+  if (!bFiltro && E.length) {
+    h += '<div class="bsep">Esperando a ellos · no tienes que hacer nada</div>' + E.slice(0, bEsperaToda ? 99 : 4).map(function(x){
+      return '<div class="bit gris"><div class="av2">⏳</div><div class="q2"><b>' + esc(x.quien) + '</b><div>' + esc(x.que || '') + '</div></div><div class="t2">' + (x.desde ? hace(x.desde) : '') + '</div></div>'; }).join('') +
+      (E.length > 4 ? '<button class="mas" id="bEspMas">' + (bEsperaToda ? 'Recoger' : 'Ver los ' + E.length) + '</button>' : '');
+  }
+  el.innerHTML = h + '</div>';
+}
+function bMandar(dato, boton, ok){
+  if (!bPuede()) { toast('Para que los botones manden, abre el panel con la tecla «📊 Cómo va» de abajo del chat del bot (o en el portátil).'); return; }
+  if (boton) { boton.disabled = true; boton.textContent = 'Enviando…'; }
+  mandarAlBot(dato).then(function(r){ if (r) { ok && ok(); } else if (boton) { boton.disabled = false; boton.textContent = 'Reintentar'; } });
+}
+function abreB(id){
+  var x = ((D.bandeja || {}).consultas || []).filter(function(c){ return c.id === id; })[0]; if (!x) return;
+  var ic = {}; ((D.bandeja || {}).canales || []).forEach(function(c){ ic[c.k] = c.i; });
+  $('dh').textContent = (ic[x.canal] || '') + ' ' + x.quien;
+  $('dq').textContent = (x.de || '') + (x.tel ? ' · ' + x.tel : '') + ' · esperando ' + bEdad((Date.now()/1000 - x.desde)/60);
+  $('dlp').innerHTML = '';
+  var p = '<div class="bburb">' + esc(x.mensaje || '') + '</div>' + ((x.contexto || x.nota) ? '<div class="bctx">' + (x.contexto ? '<b>Contexto:</b> ' + esc(x.contexto) : '') + (x.nota ? (x.contexto ? '<br>' : '') + '<b>Ojo:</b> ' + esc(x.nota) : '') + '</div>' : '') +
+    (x.accion_txt ? '<div class="bestado">' + esc(x.accion_txt) + '</div>' : '') +
+    (x.respuesta ? '<div class="prop bprop">' + esc(x.respuesta) + '</div><div class="bfirma">Propuesta del mentor, en tu voz' + (x.dest ? ' · saldría ' + esc(x.dest) : '') + '</div>' : '<div class="bctx">Sin respuesta propuesta: pide una con «Cambiar» (p. ej. «contéstale que el lunes le llamo») o contéstale tú.</div>');
+  $('dp').innerHTML = p;
+  var saliendo = x.accion === 'enviando' || x.accion === 'cambiando';
+  $('db').innerHTML = '<div class="bbots">' + (x.respuesta && !saliendo ? '<button class="bb1" id="bEnv">✅ Enviar</button>' : '') +
+    (!saliendo ? '<button class="bb2" id="bCam">✏️ Cambiar</button>' : '') + '<button class="bb3" id="bTar">⏰ Más tarde</button><button class="bb3" id="bNo">🙈 No contestar</button>' +
+    '<button class="btn no" id="cerrar">Cerrar</button></div><div class="bcambio" id="bCaja" style="display:none"><textarea id="bTxt" placeholder="Qué cambio: «más corto», «dile que el lunes a las 12», «sin precio»…"></textarea><button class="bb2" id="bCamOk" style="border:0;border-radius:10px;padding:10px 13px;font-weight:800">Que el mentor lo rehaga</button></div>';
+  $('det').classList.add('ver'); $('velo').classList.add('ver'); $('cerrar').onclick = cierra;
+  var fuera = function(t){ return function(){ bHechos[x.id] = 1; cierra(); bandeja(); if (t) toast(t); }; };
+  var env = $('bEnv');
+  if (env) env.onclick = function(){
+    if (!env._seguro) { env._seguro = true; env.textContent = '¿Seguro? Toca otra vez'; env.style.background = 'var(--w)';
+      setTimeout(function(){ if (env && !env.disabled) { env._seguro = false; env.textContent = '✅ Enviar'; env.style.background = ''; } }, 5000); return; }
+    bMandar({tipo: 'bandeja', id: x.id, accion: 'enviar', h: x.h}, env, fuera());
+  };
+  var cam = $('bCam'); if (cam) cam.onclick = function(){ $('bCaja').style.display = 'block'; $('bTxt').focus(); };
+  var camOk = $('bCamOk'); if (camOk) camOk.onclick = function(){ var t = $('bTxt').value.trim(); if (!t) return;
+    bMandar({tipo: 'bandeja', id: x.id, accion: 'cambiar', texto: t.slice(0, 900)}, camOk, function(){ cierra(); }); };
+  $('bTar').onclick = function(){ bMandar({tipo: 'bandeja', id: x.id, accion: 'tarde'}, $('bTar'), fuera()); };
+  $('bNo').onclick = function(){ bMandar({tipo: 'bandeja', id: x.id, accion: 'no'}, $('bNo'), fuera()); };
+}
+function abreCita(id){
+  var x = ((D.bandeja || {}).citas || []).filter(function(c){ return c.id === id; })[0]; if (!x) return;
+  $('dh').textContent = '📌 ' + x.hora + ' · ' + x.titulo; $('dq').textContent = 'Cita de hoy (tu agenda)'; $('dlp').innerHTML = '';
+  $('dp').innerHTML = x.nota ? '<div class="bctx">' + esc(x.nota) + '</div>' : '';
+  $('db').innerHTML = '<div class="bbots"><button class="bb1" id="bHecho">✅ Hecho</button><button class="bb3" id="bTar">⏰ Más tarde</button><button class="btn no" id="cerrar">Cerrar</button></div>';
+  $('det').classList.add('ver'); $('velo').classList.add('ver'); $('cerrar').onclick = cierra;
+  var fuera = function(){ bHechos[x.id] = 1; cierra(); bandeja(); };
+  $('bHecho').onclick = function(){ bMandar({tipo: 'orden', texto: 'Pon en gris el aviso de hoy de las ' + x.hora + ' «' + x.titulo + '»: está hecho (desde la bandeja del panel)'}, $('bHecho'), fuera); };
+  $('bTar').onclick = function(){ bMandar({tipo: 'bandeja', id: x.id, accion: 'tarde'}, $('bTar'), fuera); };
+}
+document.addEventListener('click', function(ev){
+  var c = ev.target.closest('[data-bcan]'); if (c) { var k = c.getAttribute('data-bcan'); bFiltro = bFiltro === k ? null : k; return bandeja(); }
+  var q = ev.target.closest('[data-bq]'); if (q) return abreB(q.getAttribute('data-bq'));
+  var ci = ev.target.closest('[data-bc]'); if (ci) return abreCita(ci.getAttribute('data-bc'));
+  if (ev.target.closest('#bEspMas')) { bEsperaToda = !bEsperaToda; return bandeja(); }
+});
+setInterval(function(){ if (D && D.bandeja && !document.hidden) bandeja(); }, 60000);   // la antigüedad cuenta sola
 
 // ---------- dar una orden ----------
 $('ordBtn').onclick = function(){
