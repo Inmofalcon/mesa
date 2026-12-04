@@ -642,7 +642,8 @@ a{color:inherit}
 var tg = window.Telegram && window.Telegram.WebApp;
 var enTelegram = !!(tg && ((tg.platform && tg.platform !== 'unknown') || tg.initData));
 // 04/12/2026: abierta desde la TECLA «📊 Cómo va» del teclado (initData vacío): solo así sendData llega al bot
-var desdeTecla = !!(enTelegram && tg && !tg.initData && tg.sendData);
+// 04/12 13:30: en el iPhone initData NO viene vacío ni desde la tecla: la tecla del bot lleva &t=1 en el enlace (bot.py, teclado_de)
+var desdeTecla = !!(enTelegram && tg && tg.sendData && (/[?&]t=1(&|$)/.test(location.search) || !tg.initData));
 if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor && tg.setHeaderColor('#0d0f15'); } catch(e){} }
 var P = new URLSearchParams(location.search || location.hash.replace(/^#/, '?'));
 var ID = (P.get('d') || '').replace(/[^A-Za-z0-9_-]/g, '');
@@ -706,7 +707,10 @@ function relojDet(t){
   (r.notas || []).forEach(function(n){ h += '<p class="nota">' + esc(n) + '</p>'; });
   return h + '</div>';
 }
-function toast(t){ var e = $('toast'); e.innerHTML = t; e.classList.add('ver'); clearTimeout(e._t); e._t = setTimeout(function(){ e.classList.remove('ver'); }, 3200); }
+// 04/12 13:30: el aviso, siempre arriba de lo que SE VE (en el iPhone, con el teclado abierto, la pantalla se desplaza y lo tapaba)
+function toastSitio(){ var e = $('toast'), vv = window.visualViewport; if (e) e.style.top = ((vv ? vv.offsetTop : 0) + 12) + 'px'; }
+if (window.visualViewport) { visualViewport.addEventListener('resize', toastSitio); visualViewport.addEventListener('scroll', toastSitio); }
+function toast(t){ var e = $('toast'); toastSitio(); e.innerHTML = t; e.classList.add('ver'); clearTimeout(e._t); e._t = setTimeout(function(){ e.classList.remove('ver'); }, /⚠️|Escribe/.test(t) ? 5000 : 3600); }
 $('fecha').textContent = new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
 
 // ---------- datos cifrados ----------
@@ -972,7 +976,7 @@ function abreOk(id){
     manda('a', a);
   };
   var c = $('okC'); if (c) c.onclick = function(){ $('okCaja').style.display = 'block'; $('okTxt').focus(); };
-  var cOk = $('okCOk'); if (cOk) cOk.onclick = function(){ var t = $('okTxt').value.trim(); if (!t) return; manda('c', cOk, t.slice(0, 900)); };
+  var cOk = $('okCOk'); if (cOk) cOk.onclick = function(){ var t = $('okTxt').value.trim(); if (!t) { toast('✏️ Escribe qué quieres cambiar'); $('okTxt').focus(); return; } manda('c', cOk, t.slice(0, 900)); };
   var f = $('okF'); if (f) f.onclick = function(){ manda('f', f); };
 }
 function linea(antes){
@@ -1043,7 +1047,7 @@ function enlaces(){
       setTimeout(function(){ var c = $('cajaOk'); if (c && c.offsetParent) c.scrollIntoView({behavior: 'smooth'}); else window.scrollTo(0, 0); }, 80); };
   }
   var va = $('verAgenda'); if (va) va.onclick = function(ev){ ev.preventDefault(); pantalla(document.getElementById('p-agenda').classList.contains('on') ? 'como' : 'agenda'); };
-  $('ordNota').textContent = (D.orden_senddata && desdeTecla) || !enTelegram ? 'Le llega sola a tu bot, como si la escribieras' + (enTelegram ? '.' : ' (en el portátil).') :
+  $('ordNota').textContent = puedeMandar() ? (desdeTecla || !enTelegram ? 'Le llega sola a tu bot, como si la escribieras' + (enTelegram ? '.' : ' (en el portátil).') : 'Te la dejo escrita en el chat del bot: solo tocas Enviar.') :
     (D.orden_senddata ? 'Se copia y se abre tu bot. Para que vaya sola, abre el panel con la tecla 📊 Cómo va de abajo del chat.' :
     'Se copia y se abre tu bot para que la pegues.');
 }
@@ -1143,7 +1147,7 @@ setInterval(function(){ if (D && D.cola && !document.hidden) { try { colaB(); } 
 // Solo Sergio y solo donde el panel puede hablar con el bot (tecla 📊 o navegador del portátil). Va a cola_pesada/cola_acciones.py
 // por el mismo camino que la bandeja ({tipo:'cola', ...}); cada movimiento queda en cola_registro.log con quién y cuándo.
 var colaArr = null;
-function colaPuede(){ return !!(D && D.persona === 'Sergio' && ((D.orden_senddata && desdeTecla) || !enTelegram)); }
+function colaPuede(){ return !!(D && D.persona === 'Sergio' && (puedeMandar())); }
 document.addEventListener('pointerdown', function(ev){
   var c = ev.target.closest && ev.target.closest('#cola .cajas .caja-q.mov'); if (!c || (ev.button && ev.button !== 0)) return;
   colaArr = {el: c, x0: ev.clientX, pid: ev.pointerId, mov: false};
@@ -1210,7 +1214,7 @@ function abre(id){
     // 04/12/2026 (Sergio 01:23): las del ORDENADOR mandan {tipo:'cerrar_pc', id}; las del bot, {tipo:'cerrar', ventana}
     var dato = t.pc_id ? {tipo: 'cerrar_pc', id: t.pc_id} : {tipo: 'cerrar', ventana: t.ventana};
     if (!t.pc_id && t.de && t.de !== D.persona) dato.persona = t.de;   // 04/12 01:57: Sergio cierra una ventana del bot de Paloma
-    if ((D.orden_senddata && desdeTecla) || !enTelegram) { rc.disabled = true; rc.textContent = 'Enviando…';
+    if (puedeMandar()) { rc.disabled = true; rc.textContent = 'Enviando…';
       mandarAlBot(dato).then(function(ok){ if (ok) { cierra(); t.puede_cerrar = false; t.chip = t.pc_id ? 'En cola para recapitular' : t.chip; bloques(); } else { rc.disabled = false; rc._seguro = false; rc.textContent = '✅ Recapitula y cierra'; rc.style.background = ''; } });
       return; }
     if (deOtra(t)) { toast('Para cerrar una ventana del bot de ' + esc(t.de) + ', abre el panel con la tecla 📊 Cómo va de abajo del chat del bot.'); return; }
@@ -1231,16 +1235,49 @@ var RECEPTOR = 'http://127.0.0.1:47830';
 var NO_LLEGO = 'No llego al bot desde aquí. Ábrelo en el portátil o desde el bot.';
 function hex(b){ return Array.prototype.map.call(new Uint8Array(b), function(x){ return ('0' + x.toString(16)).slice(-2); }).join(''); }
 function llaveBytes(){ var s = K.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+function firmar(t, n, dato){
+  return crypto.subtle.importKey('raw', llaveBytes(), {name: 'HMAC', hash: 'SHA-256'}, false, ['sign'])
+    .then(function(k){ return crypto.subtle.sign('HMAC', k, new TextEncoder().encode(t + '.' + n + '.' + dato)); });
+}
 function alReceptor(obj){
   var dato = JSON.stringify(obj), t = Date.now(), n = hex(crypto.getRandomValues(new Uint8Array(12)));
-  return crypto.subtle.importKey('raw', llaveBytes(), {name: 'HMAC', hash: 'SHA-256'}, false, ['sign'])
-    .then(function(k){ return crypto.subtle.sign('HMAC', k, new TextEncoder().encode(t + '.' + n + '.' + dato)); })
+  return firmar(t, n, dato)
     .then(function(f){ return fetch(RECEPTOR + '/panel', {method: 'POST', headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({t: t, n: n, dato: dato, f: hex(f)})}); })
     .then(function(r){ return r.json().then(function(j){ if (!r.ok || !j.ok) { var e = new Error(j.texto || 'no'); e.delBot = true; throw e; } return j; }); });
 }
-function mandarAlBot(obj){   // tecla del bot (sendData) > receptor local (navegador del portátil). Devuelve una promesa con true/false
+function puedeMandar(){ return !!D; }   // 04/12 13:30: siempre (tecla, chat del bot o portátil)
+// 04/12 13:30 (Sergio: «no pasa nada» desde el móvil): dentro de Telegram sin sendData, la orden se deja ESCRITA en el chat del bot
+// (t.me/<bot>?text=...) y él solo toca Enviar. Va firmada con la llave del panel (la llave no viaja; el bot la comprueba, 15 min,
+// un solo uso). El bot borra esa línea y contesta ✅ o ⚠️: así se ve si ha llegado.
+function b64u(s){ var b = new TextEncoder().encode(s), x = ''; for (var i = 0; i < b.length; i++) x += String.fromCharCode(b[i]); return btoa(x).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function queEs(o){
+  var B = {enviar: '✅ Enviar', cambiar: '✏️ Cambiar', tarde: '⏰ Más tarde', no: '🙈 No contestar', llamadas_vistas: '👀 Ya las he visto'};
+  if (o.tipo === 'bandeja') return (B[o.accion] || o.accion) + (o.texto ? ': «' + o.texto.slice(0, 120) + (o.texto.length > 120 ? '…' : '') + '»' : '');
+  if (o.tipo === 'mesa') return {a: '✅ Aprobar / Enviar', c: '✏️ Cambiar', f: '🙈 Fuera'}[o.d] || 'Okey';
+  if (o.tipo === 'cola') return '🚦 La cola';
+  if (o.tipo === 'cerrar' || o.tipo === 'cerrar_pc') return '✅ Recapitula y cierra';
+  return 'Orden';
+}
+function porChat(obj){
+  var base = (D.enlaces && D.enlaces.bot) || '';
+  if (!/^https:\/\/t\.me\/[A-Za-z0-9_]+$/.test(base) || !tg || !tg.openTelegramLink) { toast('⚠️ ' + NO_LLEGO); return Promise.resolve(false); }
+  var ir = function(txt){
+    bCopiar(txt);
+    toast('Te dejo la orden escrita en el chat del bot: toca <b>Enviar</b> y te contesto ✅');
+    setTimeout(function(){ try { tg.openTelegramLink(base + '?text=' + encodeURIComponent(txt)); } catch (e) {} }, 500);
+    setTimeout(function(){ try { tg.close(); } catch (e) {} }, 1300);
+    return true;
+  };
+  if (obj.tipo === 'orden') return Promise.resolve(ir(obj.texto));   // una orden es lo mismo que escribirla: va tal cual
+  if (!window.crypto || !crypto.subtle) { toast('⚠️ ' + NO_LLEGO); return Promise.resolve(false); }
+  var dato = JSON.stringify(obj), t = Date.now(), n = hex(crypto.getRandomValues(new Uint8Array(12)));
+  return firmar(t, n, dato).then(function(f){ return ir('📊 Panel: ' + queEs(obj) + '\n#panel ' + t + '.' + n + '.' + b64u(dato) + '.' + hex(f)); },
+    function(){ toast('⚠️ ' + NO_LLEGO); return false; });
+}
+function mandarAlBot(obj){   // tecla del bot (sendData) > chat del bot (dentro de Telegram) > receptor local (navegador del portátil). Promesa true/false
   if (D.orden_senddata && desdeTecla) { try { tg.sendData(JSON.stringify(obj)); return Promise.resolve(true); } catch(e){} }
+  if (enTelegram) return porChat(obj);
   if (!window.crypto || !crypto.subtle) { toast(NO_LLEGO); return Promise.resolve(false); }
   // Chrome pide permiso UNA vez para que una web hable con este ordenador («acceso a la red local»): se avisa antes
   var permiso = (navigator.permissions && navigator.permissions.query) ? navigator.permissions.query({name: 'local-network-access'}).then(function(p){ return p.state; }, function(){ return ''; }) : Promise.resolve('');
@@ -1292,7 +1329,7 @@ document.querySelectorAll('.nav [data-p]').forEach(function(b){ b.onclick = func
 var bFiltro = null, bEsperaToda = false, bHechos = {};
 function bEdad(min){ return min < 60 ? Math.max(1, Math.round(min)) + ' min' : min < 1440 ? Math.floor(min/60) + ' h' + (Math.round(min % 60) ? ' ' + Math.round(min % 60) + ' min' : '') : Math.floor(min/1440) + ' d'; }
 function bEst(x){ var m = (Date.now()/1000 - (x.desde || 0))/60; return m > 120 ? 'rojo' : m > 30 ? 'amb' : 'ver'; }
-function bPuede(){ return (D.orden_senddata && desdeTecla) || !enTelegram; }
+function bPuede(){ return puedeMandar(); }
 function bandeja(){
   var B = D && D.bandeja, el = $('bandeja'); if (!el) return;
   if (!B) { el.innerHTML = ''; return; }
@@ -1381,7 +1418,7 @@ function abreB(id){
     try { $('bTxt').focus({preventScroll: true}); } catch (e) { $('bTxt').focus(); }
     setTimeout(function(){ c.scrollIntoView({behavior: 'smooth', block: 'center'}); }, 30); };
   var camNo = $('bCamNo'); if (camNo) camNo.onclick = function(){ var bb = document.querySelector('#db .bbots'); $('bCaja').style.display = 'none'; if (bb) bb.style.display = ''; };
-  var camOk = $('bCamOk'); if (camOk) camOk.onclick = function(){ var t = $('bTxt').value.trim(); if (!t) return;
+  var camOk = $('bCamOk'); if (camOk) camOk.onclick = function(){ var t = $('bTxt').value.trim(); if (!t) { toast('✏️ Escribe qué quieres cambiar'); $('bTxt').focus(); return; }
     bMandar({tipo: 'bandeja', id: x.id, accion: 'cambiar', texto: t.slice(0, 900)}, camOk, function(){   // 04/12 13:15 (Sergio: «no hace nada»): se ve que el mentor la rehace
       x.accion = 'cambiando'; x.accion_txt = 'El mentor la está rehaciendo con tu cambio (desde ' + hhmm(Date.now()/1000) + ')';
       bandeja(); abreB(x.id); toast('Hecho: el mentor la rehace con tu cambio; en un par de minutos la tienes aquí'); }); };
@@ -1788,8 +1825,8 @@ document.addEventListener('click', function(ev){
 
 // ---------- dar una orden ----------
 $('ordBtn').onclick = function(){
-  var t = $('ord').value.trim(); if (!t || !D) return;
-  if ((D.orden_senddata && desdeTecla) || !enTelegram) {   // tecla del bot (sendData) o navegador del portátil (receptor local)
+  var t = $('ord').value.trim(); if (!D) return; if (!t) { toast('✏️ Escribe primero la orden'); $('ord').focus(); return; }
+  if (puedeMandar()) {   // tecla del bot (sendData) o navegador del portátil (receptor local)
     mandarAlBot({tipo: 'orden', texto: t.slice(0, 3500)}).then(function(ok){ if (ok) $('ord').value = ''; });
     return;
   }
