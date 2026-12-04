@@ -889,7 +889,7 @@ function okeys(){
   var nombres = O.slice(0, 3).map(function(o){ return o.quien || o.que; }).join(' · ');
   $('okMovil').innerHTML = '<div class="okeys' + (O.length ? '' : ' cero') + '" id="tiraOk"><div class="num">' + O.length + '</div><div><b>' +
     (O.length ? 'Te espera' + (O.length > 1 ? 'n ' : ' ') + O.length + ' okey' + (O.length > 1 ? 's' : '') : 'Sin okeys pendientes') + '</b><p>' +
-    (O.length ? esc(nombres) : 'APROBACIONES está al día') + '</p></div>' + (O.length ? '<span class="fl">›</span>' : '') + '</div>' +
+    (O.length ? esc(nombres) : 'Nada pendiente de okey') + '</p></div>' + (O.length ? '<span class="fl">›</span>' : '') + '</div>' +
     ((O.length || H.length) ? '<div class="caja" id="listaOkMovil" style="display:none">' + lista + '</div>' : '');
 }
 // Detalle de un okey: captura, lo que llegó, contexto, el texto EXACTO y su destino. Botones: Enviar/Aprobar (dos toques), Cambiar, Fuera;
@@ -901,7 +901,7 @@ function abreOk(id){
   $('dq').textContent = [o.ficha, o.hora, (o.lote || '') + (o.n ? ' · ' + o.n : '')].filter(function(s){ return s; }).join(' · ');
   $('dlp').innerHTML = '';
   if (!o.mio) {
-    $('dp').innerHTML = '<p>' + esc(o.texto || o.lote || '') + '</p>' + (est ? '<div class="bestado">' + esc(est.t) + '</div>' : '') + '<p class="nota">Es de ' + esc(o.de || '') + ': lo decide ' + (o.de === 'Paloma' ? 'ella' : 'él') + ' en su panel o en APROBACIONES.</p>';
+    $('dp').innerHTML = '<p>' + esc(o.texto || o.lote || '') + '</p>' + (est ? '<div class="bestado">' + esc(est.t) + '</div>' : '') + '<p class="nota">Es de ' + esc(o.de || '') + ': lo decide ' + (o.de === 'Paloma' ? 'ella' : 'él') + ' en su panel.</p>';
     $('db').innerHTML = '<a class="btn mini" href="' + esc(o.ver) + '" target="_blank" rel="noopener">ver tarjeta</a><button class="btn no" id="cerrar">Cerrar</button>';
     $('det').classList.add('ver'); $('velo').classList.add('ver'); $('cerrar').onclick = cierra; return;
   }
@@ -917,7 +917,7 @@ function abreOk(id){
   $('db').innerHTML = '<div class="bbots">' + (est ? '' : o.solo_aviso ? '<button class="bb1" id="okA">👍 Entendido</button>' :
       '<button class="bb1" id="okA">' + si + '</button><button class="bb2" id="okC">✏️ Cambiar</button><button class="bb3" id="okF">🙈 Fuera</button>') +
     (est ? '' : '<button class="bb3" data-luego="' + esc(o.id) + '">⏰ Más tarde</button>') +
-    '<a class="btn mini" href="' + esc(o.ver) + '" target="_blank" rel="noopener" style="align-self:center">ver en APROBACIONES</a><button class="btn no" id="cerrar">Cerrar</button></div>' +
+    '<a class="btn mini" href="' + esc(o.ver) + '" target="_blank" rel="noopener" style="align-self:center">ver tarjeta completa</a><button class="btn no" id="cerrar">Cerrar</button></div>' +
     '<div class="bcambio" id="okCaja" style="display:none"><textarea id="okTxt" placeholder="Qué cambio: «más corto», «dile que el lunes a las 12», «sin precio»…"></textarea><button class="bb2" id="okCOk" style="border:0;border-radius:10px;padding:10px 13px;font-weight:800">Que el mentor lo rehaga</button></div>';
   $('det').classList.add('ver'); $('velo').classList.add('ver'); $('cerrar').onclick = cierra;
   var manda = function(d, boton, cambio){
@@ -1913,7 +1913,7 @@ function ofGente(){
   G.push({id:'mentor', z:'inmo', n:'Mentor', rol:'Prepara en tu voz las respuestas a los clientes. Nada sale sin tu okey.', look:'mentor',
     est: Cn.length || okI.length ? (viejas.length ? 'atasco' : 'necesita') : 'libre', lab: viejas.length ? 'Te necesita ya' : '',
     txt: Cn.length ? conR.length + ' respuesta' + (conR.length === 1 ? '' : 's') + ' lista' + (conR.length === 1 ? '' : 's') + ' para tu okey' + (viejas.length ? ' · ' + viejas.length + ' llevan más de 2 h' : '') :
-      okI.length ? okI.length + ' okey' + (okI.length > 1 ? 's' : '') + ' en APROBACIONES' : 'Nada que contestar ahora', items:[], ir:['inmo','bandeja']});
+      okI.length ? okI.length + ' okey' + (okI.length > 1 ? 's' : '') + ' por aprobar' : 'Nada que contestar ahora', items:[], ir:['inmo','bandeja']});
   var env = Cn.filter(function(x){ return x.accion === 'enviando'; }), hoyM = (D.hoy && D.hoy.items || []).filter(function(x){ return x.k === 'mensaje' && x.t >= hoy0.getTime()/1000; });
   G.push({id:'cartero', z:'inmo', n:'Cartero', rol:'Manda lo que apruebas (WhatsApp, Idealista, correo) con su freno de seguridad.', look:'cartero',
     est: env.length ? 'trabaja' : 'libre', txt: env.length ? 'Enviando a ' + env[0].quien : (hoyM.length ? 'Hoy ha mandado ' + hoyM.length + ' mensaje' + (hoyM.length > 1 ? 's' : '') : 'Nada que mandar ahora'), items:[], ir:['inmo','bandeja']});
