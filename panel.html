@@ -84,6 +84,58 @@ a{color:inherit}
 .dreloj .fila.esp{color:#aeb8ff}.dreloj .fila.ahora b{color:var(--t)}
 .dinero{color:var(--inmo);font-weight:700}
 .barra{height:6px;border-radius:3px;background:#252937;overflow:hidden;margin-top:2px}.barra i{display:block;height:100%;border-radius:3px}
+/* EQUIPO: madurez de expertos y flujos (04/12/2026). En revisión = obras (rayas que avanzan); bronce mate; plata limpia con brillo suave; oro con un reflejo que pasa despacio */
+.eqb{margin:6px 0 18px}.eqb .bh small b{color:var(--t);font-weight:700}
+.eqsub{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--d);margin:12px 2px 7px}
+.eqg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.eq{position:relative;border-radius:16px;padding:1.5px;cursor:pointer;overflow:hidden;animation:entra .5s both;background:var(--l)}
+.eq .in{position:relative;background:var(--card);border-radius:14.5px;padding:10px 11px 11px;height:100%;z-index:1}
+.eq.grande{margin-bottom:8px}.eq.grande .in{padding:12px 13px 12px}
+.eqt{display:flex;align-items:center;gap:9px}
+.eqn{flex:1;min-width:0}.eqn b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eqn span{display:block;font-size:10.5px;color:var(--d);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eqc{text-align:right;flex:none}.eqc b{display:block;font-size:17px;font-variant-numeric:tabular-nums}.eqc span{font-size:10px;color:var(--d)}
+.eqp{font-size:11.5px;color:#c3c7d3;line-height:1.35;margin:8px 0 7px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.eq.grande .eqp{font-size:12.5px}
+.eqg .eqn b{white-space:normal;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.eqbar{height:5px;border-radius:3px;background:#262a38;overflow:hidden}.eqbar i{display:block;height:100%;border-radius:3px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.eqbt{font-size:10.5px;color:var(--d);margin-top:5px;line-height:1.3}
+.md{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:15px;position:relative}
+.eq.grande .md{width:36px;height:36px;font-size:18px}
+/* bronce: mate, sin brillo */
+.eq.bronce{background:linear-gradient(140deg,#7a4e33,#3a2a22 55%,#5c3b28)}
+.md-bronce{background:radial-gradient(circle at 35% 30%,#e0a478,#a0623a 55%,#5e3820);box-shadow:inset 0 -2px 3px #0005}
+.bronce .eqbar i{background:linear-gradient(90deg,#9c6038,#d89a6a)}
+/* plata: más limpia, borde de metal y un brillo suave */
+.eq.plata{background:linear-gradient(140deg,#f1f3f8,#8c93a4 40%,#e4e7ee 70%,#7c8394);box-shadow:0 8px 22px -14px #dfe6f5aa}
+.eq.plata .in{background:linear-gradient(170deg,#1d212c,#171a23 60%)}
+.md-plata{background:radial-gradient(circle at 35% 28%,#ffffff,#c9ced9 45%,#7f8697);box-shadow:0 0 10px #dfe6f566,inset 0 -2px 3px #0003}
+.plata .eqbar i{background:linear-gradient(90deg,#9aa2b3,#f3f5fa)}
+/* oro: dorado, con un reflejo que pasa despacio */
+.eq.oro{background:linear-gradient(140deg,#fff0b3,#d6a53a 35%,#fbe08a 60%,#a8781e);box-shadow:0 10px 26px -14px #f2c45a99}
+.eq.oro .in{background:radial-gradient(120% 90% at 0% 0%,#3a2f14,#1b1a18 55%,#171a23)}
+.eq.oro::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:45%;z-index:2;pointer-events:none;
+ background:linear-gradient(100deg,transparent,#fff6d533 45%,#ffffff40 50%,#fff6d533 55%,transparent);transform:translateX(-160%) skewX(-12deg);animation:reflejo 7s ease-in-out infinite}
+@keyframes reflejo{0%,55%{transform:translateX(-160%) skewX(-12deg)}85%,100%{transform:translateX(330%) skewX(-12deg)}}
+.md-oro{background:radial-gradient(circle at 35% 28%,#fff7d1,#f0c24e 45%,#a87a1c);box-shadow:0 0 14px #f5c85a88,inset 0 -2px 3px #0003}
+.oro .eqbar i{background:linear-gradient(90deg,#c8922a,#ffe9a0)}
+.oro .eqn b{color:#fbe7ad}
+/* EN REVISIÓN: obras, rayas en diagonal que avanzan por el borde */
+.eq.rev{padding:2.5px;background:repeating-linear-gradient(-45deg,#ffb43d 0 8px,#26211a 8px 16px);background-size:22.63px 22.63px;animation:entra .5s both,obras 1.2s linear infinite}
+@keyframes obras{to{background-position:22.63px 0}}
+.eq.rev .in{background:linear-gradient(180deg,#221d13,#171a23 70%);border-radius:13.5px}
+.md-rev{background:#3a2c12;border:1.5px dashed #ffb43d}
+.md-rev .llave{display:inline-block;animation:llave 2.4s ease-in-out infinite;transform-origin:50% 60%}
+@keyframes llave{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(16deg)}}
+.rev .eqbar{background:#2b2618}.rev .eqbar i{background:repeating-linear-gradient(-45deg,#ffb43d 0 5px,#e09a28 5px 10px)}
+.eqrev{display:inline-block;margin-top:8px;font-size:11px;font-weight:700;color:#ffcf7a;background:#ffb43d1c;border:1px solid #ffb43d40;border-radius:20px;padding:3px 9px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recien{display:inline-block;margin-top:7px;font-size:10.5px;font-weight:700;color:#bfe9d3;background:#35d88f1a;border-radius:20px;padding:2px 8px}
+.escalera{display:flex;align-items:center;gap:6px;margin:12px 0 10px}.escalera .md{width:34px;height:34px;opacity:.35;filter:saturate(.5)}
+.escalera .md.on{opacity:1;filter:none;transform:scale(1.12)}.escalera i{flex:1;height:2px;background:#2c3140;border-radius:2px}
+.escalera small{display:block;text-align:center;font-size:10px;color:var(--d);margin-top:3px}
+.reglas{font-size:11.5px!important;color:var(--d)!important;background:#141720;border:1px solid var(--l);border-radius:10px;padding:8px 10px;margin-top:10px}
+@media (min-width:980px){.eqg{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){.eq.rev,.eq.oro::after,.md-rev .llave{animation:none!important}}
 /* línea */
 .linea{max-height:340px;overflow:auto}
 .ev{display:flex;gap:10px;font-size:12px;padding:6px 0 6px 12px;border-left:2px solid #252937;margin-left:6px;position:relative;color:var(--d);line-height:1.35}
@@ -147,6 +199,7 @@ a{color:inherit}
    <div class="solo-movil" id="okMovil"></div>
    <div class="tabs" id="tabs"><button class="on" data-f="todo">Todo</button><button data-f="boafe">BOAFE</button><button data-f="inmo">Inmofalcon</button></div>
    <div id="bloques"></div>
+   <div id="equipo"></div>
   </div>
   <div class="pantalla" id="p-agenda"><div class="caja"><h2><span class="pt" style="background:var(--inmo)"></span>Agenda de hoy</h2><div id="agenda"></div></div></div>
  </div>
@@ -329,7 +382,54 @@ function bloques(){
   var a = T2.filter(function(t){ return t.estado === 'mueve'; }).length, b = T2.filter(function(t){ return t.estado === 'rojo'; }).length,
       c = T2.filter(function(t){ return t.estado === 'listo' && t.desde*1000 >= hoy0.getTime(); }).length, mx = Math.max(8, a, b, c);
   $('n1').textContent = a; $('n2').textContent = b; $('n3').textContent = c; anillo('r1', a, mx); anillo('r2', b, mx); anillo('r3', c, mx);
+  equipo();   // 04/12: bloque «Equipo» (madurez), con el mismo filtro de pestañas
 }
+// ---------- EQUIPO: madurez (04/12/2026) ----------
+var NIV = {rev:'En revisión', bronce:'Bronce', plata:'Plata', oro:'Oro'};
+function eqTile(x, grande){
+  var lv = x.nivel, b = x.barra || {pct:0, texto:''};
+  return '<div class="eq ' + esc(lv) + (grande ? ' grande' : '') + '" data-eq="' + esc(x.id) + '"><div class="in">' +
+    '<div class="eqt"><div class="md md-' + esc(lv) + '">' + (lv === 'rev' ? '<span class="llave">🔧</span>' : '') + '</div>' +
+    '<div class="eqn"><b>' + esc(x.nombre) + '</b><span>' + (lv === 'rev' ? 'En revisión · sin la obra, ' + esc(NIV[x.base] || '').toLowerCase() : esc(NIV[lv]) + ' · ' + esc(x.tipo)) + '</span></div>' +
+    (grande && x.cifra ? '<div class="eqc"><b>' + esc(x.cifra) + '</b><span>' + esc(x.cifra_txt) + '</span></div>' : '') + '</div>' +
+    (x.rev ? '<div class="eqrev">' + (x.rev.auto ? '⚠️ ' : '🔧 ') + esc(x.rev.motivo) + (x.rev.desde ? ' · ' + esc(hace(x.rev.desde)) : '') + '</div>' : '') +
+    (x.recien && lv !== 'rev' ? '<div class="recien">✨ Recién afinado</div>' : '') +
+    '<div class="eqp">' + esc(x.por_que) + '</div>' +
+    '<div class="eqbar"><i style="width:' + Math.max(4, b.pct) + '%"></i></div><div class="eqbt">' + esc(b.texto) + '</div></div></div>';
+}
+function equipo(){
+  var el = $('equipo'); if (!el) return;
+  var E = D && D.equipo;
+  if (!E || !E.items || filtroEstado) { el.innerHTML = ''; return; }
+  var L = E.items.filter(function(x){ return filtro === 'todo' || x.empresa === filtro; });
+  if (!L.length) { el.innerHTML = ''; return; }
+  var c = {rev:0, oro:0, plata:0, bronce:0}; L.forEach(function(x){ c[x.nivel]++; });
+  var rev = L.filter(function(x){ return x.nivel === 'rev'; }), resto = L.filter(function(x){ return x.nivel !== 'rev'; });
+  var fl = resto.filter(function(x){ return x.tipo !== 'Experto'; }), ex = resto.filter(function(x){ return x.tipo === 'Experto'; });
+  el.innerHTML = '<div class="eqb"><div class="bh"><span class="pt" style="background:linear-gradient(135deg,#f0c24e,#a87a1c)"></span><h2>Equipo</h2><small>' +
+    (c.rev ? '🔧 <b>' + c.rev + '</b> en obras · ' : '') + '<b>' + c.oro + '</b> oro · <b>' + c.plata + '</b> plata · <b>' + c.bronce + '</b> bronce</small></div>' +
+    rev.map(function(x){ return eqTile(x, true); }).join('') +
+    (fl.length ? '<div class="eqsub">Flujos y tareas</div><div class="eqg">' + fl.map(function(x){ return eqTile(x, false); }).join('') + '</div>' : '') +
+    (ex.length ? '<div class="eqsub">Expertos</div><div class="eqg">' + ex.map(function(x){ return eqTile(x, false); }).join('') + '</div>' : '') + '</div>';
+}
+function abreEq(id){
+  var x = ((D.equipo || {}).items || []).filter(function(y){ return y.id === id; })[0]; if (!x) return;
+  $('dh').textContent = x.nombre;
+  $('dq').textContent = x.tipo + ' · ' + (x.nivel === 'rev' ? 'en revisión (sin la obra: ' + (NIV[x.base] || '').toLowerCase() + ')' : NIV[x.nivel]) + (x.nota && x.nota !== x.id ? ' · ' + x.nota : '');
+  var esc_ = ['rev', 'bronce', 'plata', 'oro'], cur = x.nivel;
+  $('dlp').innerHTML = '<div class="escalera">' + esc_.map(function(n, k){
+    return (k ? '<i></i>' : '') + '<div><div class="md md-' + n + (n === cur || (cur === 'rev' && n === x.base) ? ' on' : '') + '">' + (n === 'rev' ? '<span class="llave">🔧</span>' : '') + '</div><small>' + NIV[n].replace('En revisión', 'Obras') + '</small></div>';
+  }).join('') + '</div>' + (x.rev ? '<p style="color:#ffcf7a"><b>' + (x.rev.auto ? 'En revisión sola: ' : 'En revisión: ') + '</b>' + esc(x.rev.motivo) + (x.rev.desde ? ' (desde ' + esc(cuando(x.rev.desde)) + ')' : '') + '</p>' : '');
+  var regla = x.cifra_txt === 'a la primera' ? 'Plata: la mitad de las 10 últimas a la primera (mínimo 5), sin pasar de la V3 ni fallos ni quejas en 7 días. Oro: 7 de las 10 últimas a la primera, y 14 días limpios.' :
+    'Plata: 7 días seguidos sin fallos ni quejas y al menos 3 trabajos. Oro: 21 días seguidos y al menos 10 trabajos.';
+  $('dp').innerHTML = '<p><b>' + esc(x.por_que) + '</b></p><p>' + esc((x.barra || {}).texto) + '</p>' +
+    (x.detalle || []).map(function(l){ return '<p>' + esc(l) + '</p>'; }).join('') +
+    '<p class="reglas">' + esc(regla) + ' «En revisión» sale solo si ha fallado en los últimos 3 días o si hay un encargo de mejora en marcha; al terminar se quita y vuelve su nivel.</p>';
+  $('db').innerHTML = '<button class="btn no" id="cerrar">Cerrar</button>';
+  $('det').classList.add('ver'); $('velo').classList.add('ver');
+  $('cerrar').onclick = cierra;
+}
+
 function luego(){ try { return JSON.parse(localStorage.getItem('panel_luego') || '{}'); } catch(e){ return {}; } }
 function okeys(){
   var L = luego(), ahora = Date.now();
@@ -456,6 +556,7 @@ function abre(id){
 function cierra(){ $('det').classList.remove('ver'); $('velo').classList.remove('ver'); }
 $('velo').onclick = cierra;
 document.addEventListener('click', function(ev){
+  var qx = ev.target.closest('[data-eq]'); if (qx) return abreEq(qx.getAttribute('data-eq'));
   var t = ev.target.closest('.tj'); if (t) return abre(t.getAttribute('data-id'));
   var m = ev.target.closest('[data-mas]'); if (m) { abiertos[m.getAttribute('data-mas')] = 1; return bloques(); }
   var mn = ev.target.closest('[data-menos]'); if (mn) { abiertos[mn.getAttribute('data-menos')] = 0; return bloques(); }
