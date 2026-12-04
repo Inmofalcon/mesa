@@ -350,6 +350,8 @@ function tarjeta(t, i){
   return '<div class="tj ' + esc(t.estado) + (t.espera ? ' espera' : '') + '" style="animation-delay:' + (i*40) + 'ms" data-id="' + esc(t.id) + '"><div class="av"><div class="c"></div><div class="b" style="background:' + esc(t.color || '#5b8cff') + '"></div></div>' +
     '<div class="cuerpo"><div class="tt"><b>' + esc(t.titulo) + '</b><span class="chip c-' + esc(t.chip_tipo || 'd') + '">' + esc(t.chip) + '</span></div>' +
     '<div class="sub">' + (t.pasos ? esc(t.quien) + ' · ' : '') + esc(t.sub) + '</div>' + ps + relojHTML(t) +
+    (t.ventana && t.puede_cerrar ? '<div style="margin:8px 0 2px"><span class="btn si" style="display:inline-block;padding:6px 12px;font-size:13px">' +   // 04/12 01:20 Sergio: el botón, A LA VISTA (antes solo en el detalle)
+      (t.trabajando ? '⏳ Trabajando: se cierra al acabar' : '✅ Recapitula y cierra') + '</span></div>' : '') +
     '<div class="hora"><span>' + pie + '</span><span>' + desde + '</span></div></div></div>';
 }
 function arriba(t){ return t.estado === 'rojo' || t.estado === 'mueve' || !!t.espera || !!t.destaca; }
