@@ -301,15 +301,28 @@ $('fecha').textContent = new Date().toLocaleDateString('es-ES',{weekday:'long',d
 
 // ---------- datos cifrados ----------
 function b64(s){ s = s.replace(/-/g,'+').replace(/_/g,'/'); while (s.length % 4) s += '='; return Uint8Array.from(atob(s), function(c){ return c.charCodeAt(0); }); }
+// 04/12/2026 (al segundo): además de la web (GitHub Pages, que tarda en publicar de 30 s a varios minutos), la copia directa del
+// repositorio (raw), que suele estar al momento tras cada subida. Se queda con la que traiga los datos más nuevos (campo generado).
+var RAW = 'https://raw.githubusercontent.com/Inmofalcon/mesa/main/';
+function bajar(url){
+  return fetch(url + '?t=' + Date.now(), {cache: 'no-store'}).then(function(r){ if (!r.ok) throw new Error('nodata'); return r.arrayBuffer(); })
+    .then(function(buf){
+      var u = new Uint8Array(buf);
+      return clave.then(function(k){ return crypto.subtle.decrypt({name:'AES-GCM', iv: u.slice(0, 12)}, k, u.slice(12)); })
+        .then(function(dat){ return JSON.parse(new TextDecoder().decode(dat)); });
+    });
+}
 function cargar(){
   if (!clave) clave = crypto.subtle.importKey('raw', b64(K), 'AES-GCM', false, ['decrypt']);
-  return fetch('panel/' + ID + '.bin?t=' + Date.now(), {cache: 'no-store'}).then(function(r){ if (!r.ok) throw new Error('nodata'); return r.arrayBuffer(); })
-    .then(function(buf){
-      var u = new Uint8Array(buf), iv = Array.prototype.join.call(u.slice(0, 12), ',');
-      if (iv === ultimoIV) return null;   // no ha cambiado nada
-      return clave.then(function(k){ return crypto.subtle.decrypt({name:'AES-GCM', iv: u.slice(0, 12)}, k, u.slice(12)); })
-        .then(function(dat){ ultimoIV = iv; return JSON.parse(new TextDecoder().decode(dat)); });
-    });
+  var ok = function(d){ return {d: d}; }, mal = function(e){ return {e: e}; };
+  return Promise.all([bajar('panel/' + ID + '.bin').then(ok, mal), bajar(RAW + 'panel/' + ID + '.bin').then(ok, mal)]).then(function(rs){
+    var buenos = rs.filter(function(r){ return r.d; }).map(function(r){ return r.d; });
+    if (!buenos.length) throw rs[0].e;
+    var d = buenos.sort(function(a, b){ return (b.generado || 0) - (a.generado || 0); })[0];
+    if (D && d.generado === D.generado) return null;   // no ha cambiado nada
+    if (D && d.generado < D.generado) return null;     // nunca volver atrás a unos datos más viejos
+    return d;
+  });
 }
 function refrescar(primera){
   cargar().then(function(d){
@@ -593,6 +606,15 @@ function alReceptor(obj){
 function mandarAlBot(obj){   // tecla del bot (sendData) > receptor local (navegador del portátil). Devuelve una promesa con true/false
   if (D.orden_senddata && desdeTecla) { try { tg.sendData(JSON.stringify(obj)); return Promise.resolve(true); } catch(e){} }
   if (!window.crypto || !crypto.subtle) { toast(NO_LLEGO); return Promise.resolve(false); }
+  // Chrome pide permiso UNA vez para que una web hable con este ordenador («acceso a la red local»): se avisa antes
+  var permiso = (navigator.permissions && navigator.permissions.query) ? navigator.permissions.query({name: 'local-network-access'}).then(function(p){ return p.state; }, function(){ return ''; }) : Promise.resolve('');
+  return permiso.then(function(st){
+    if (st === 'denied') { toast('⚠️ Chrome tiene bloqueado que el panel hable con el bot de este ordenador. Pulsa el candado de la barra de direcciones > «Red local» > Permitir.'); return false; }
+    if (st === 'prompt') toast('Chrome te va a preguntar si el panel puede conectarse con este ordenador: pulsa «Permitir» (solo la primera vez).');
+    return mandarLocal(obj);
+  });
+}
+function mandarLocal(obj){
   return alReceptor(obj).then(function(j){ toast('✅ ' + esc(j.texto || 'Enviado al bot')); return true; },
     function(e){ toast('⚠️ ' + esc(e && e.delBot ? 'El bot no lo aceptó: ' + e.message : NO_LLEGO)); return false; });
 }
