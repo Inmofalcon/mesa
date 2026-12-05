@@ -2160,7 +2160,7 @@ function ofFicha(g){
   $('dlp').innerHTML = '<div style="width:130px;margin:0 auto 6px" class="of-' + g.est + '">' + ofSvg(OF_LOOK[g.look], g.est) + '</div>';
   // 05/12/2026 (Sergio: «pincho en el mentor y veo qué necesita; en el editor, qué está haciendo, qué está acabado y qué no»)
   var GR = [['rojo', '⛔ Te necesita o está parado'], ['espera', '👀 Esperando'], ['mueve', '⚙️ Haciendo ahora'], ['listo', '✅ Terminado'], ['quieto', '💤 Quieto']];
-  var grupo = function(t){ return t.estado === 'rojo' ? 'rojo' : (t.espera || t.estado === 'espera') ? 'espera' : t.estado === 'mueve' || t.trabajando ? 'mueve' : t.estado === 'listo' ? 'listo' : 'quieto'; };
+  var grupo = function(t){ return t.espera ? 'espera' : t.estado === 'rojo' ? 'rojo' : t.estado === 'espera' ? 'espera' : t.estado === 'mueve' || t.trabajando ? 'mueve' : t.estado === 'listo' ? 'listo' : 'quieto'; };
   var its = (g.items || []).slice().sort(function(a, b){ return (b.desde || 0) - (a.desde || 0); });
   var fila = function(t){ var at = t._bq ? 'data-ibq="' + esc(t._bq) + '"' : t._ok ? 'data-iok="' + esc(t._ok) + '"' : t.id ? 'data-ofid="' + esc(t.id) + '"' : '';
     return '<div class="dofi" ' + at + (at ? '' : ' style="cursor:default"') + '><b>' + esc(t.titulo) + '</b><span>' + esc(t.chip || '') + (t.sub ? ' · ' + esc(t.sub) : '') + (t.espera ? ' · esperando a ' + esc(t.espera) : '') + '</span></div>'; };
