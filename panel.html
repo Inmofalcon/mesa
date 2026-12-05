@@ -432,6 +432,12 @@ a{color:inherit}
 /* 05/12/2026 (Sergio): lo común en Inicio y lo de cada empresa dentro de su logo (solo su vista) */
 .yo .f-inmo [data-plg="semanaB"],.yo .f-inmo [data-plg="clientesB"],.yo .f-inmo [data-plg="dineroB"],.yo .f-boafe [data-plg="cartera"],.yo .f-boafe [data-plg="bandeja"]{display:none}
 .yo #p-como:not(.f-boafe) #pizB,.yo #p-como:not(.f-inmo) #probB{display:none}
+.pdg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}@media(max-width:600px){.pdg{grid-template-columns:minmax(0,1fr)}}
+.pdc{border-left:3px solid var(--c);padding-left:10px}.pdc h4{margin:0 0 6px;font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}.pdc h4 small{font-weight:400;opacity:.7;font-size:11px}
+.pdi{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.06)}.pdi i{flex:none;width:16px;height:16px;border-radius:5px;border:1.5px solid var(--c);font-style:normal;font-size:11px;line-height:13px;text-align:center;margin-top:2px}
+.pdi span{display:flex;flex-direction:column}.pdi b{font-weight:600;font-size:13px}.pdi small{font-size:11px;opacity:.65}
+.pdi.tch b{text-decoration:line-through;opacity:.5}.pdi.tch i{background:var(--c);color:#000;border-color:var(--c)}.pdi.tch small{opacity:.4}
+.ofdet{margin:8px 0 12px}.ofdet>summary{cursor:pointer;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.05);font-weight:600;font-size:13px;list-style:none}.ofdet>summary::-webkit-details-marker{display:none}.ofdet>summary:before{content:'▸ ';}.ofdet[open]>summary:before{content:'▾ ';}
 #pizB,#probB{margin-bottom:12px}
 .iemp .ih h3 .ilogo{display:inline-flex;align-items:center;gap:9px}.iemp .ih h3 .ilogo img{height:30px;width:auto;display:block}
 .ini-sec{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--d);font-weight:800;margin:16px 2px 8px;display:flex;align-items:center;gap:8px}
@@ -1052,7 +1058,8 @@ function agenda(){
     html += '<div class="agsig" style="--c:' + (COL[siguiente.color]||'#039be5') + '"><small>LO SIGUIENTE · en ' + ft + '</small><b>' + esc(siguiente.hora) + ' · ' + esc(siguiente.texto) + '</b>' + (siguiente.nota ? '<span>' + esc(siguiente.nota) + '</span>' : '') + '</div>';
   }
   var dias = {}; (A.items || []).forEach(function(x){ (dias[x.dia] = dias[x.dia] || []).push(x); });
-  Object.keys(dias).sort().forEach(function(d){
+  var manL = new Date(ahora.getTime() - ahora.getTimezoneOffset()*60000 + 86400000).toISOString().slice(0,10);   // 05/12: la agenda trae la semana; aquí solo hoy y mañana
+  Object.keys(dias).sort().filter(function(d){ return d == hoyL || d == manL; }).forEach(function(d){
     var nom = d == hoyL ? 'Hoy' : 'Mañana';
     var L = dias[d], hechos = L.filter(function(x){ return x.color == '8'; }).length;
     html += '<div class="agdia"><h3>' + nom + '</h3><small>' + L.length + ' en agenda · ' + hechos + ' hechos</small></div>';
@@ -1363,7 +1370,7 @@ document.addEventListener('click', function(ev){
 document.querySelectorAll('.tabs button').forEach(function(b){ b.onclick = function(){
   document.querySelectorAll('.tabs button').forEach(function(x){ x.classList.remove('on'); }); b.classList.add('on'); filtro = b.getAttribute('data-f'); bloques(); }; });
 function pantalla(p){
-  if (p === 'inicio' && D && D.persona !== 'Paloma' && filtro !== 'todo') { filtro = 'todo'; try { bloques(); } catch (e) {} try { hoyB(); } catch (e) {} try { equipo(); } catch (e) {} }   // 05/12: lo común de Inicio, de las dos
+  if (p === 'inicio' && D && D.persona !== 'Paloma' && filtro !== 'todo') { filtro = 'todo'; try { bloques(); } catch (e) {} try { equipo(); } catch (e) {} }   // 05/12: lo común de Inicio, de las dos
   document.querySelectorAll('.pantalla').forEach(function(x){ x.classList.toggle('on', x.id === 'p-' + p); });
   document.querySelectorAll('.nav [data-p]').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-p') === p); });
   window.scrollTo(0, 0);
@@ -2112,7 +2119,8 @@ function oficina(){
       (r.esperando ? '<span class="e"><b>' + r.esperando + '</b>esperando</span>' : '') + (r.mudos ? '<span><b>' + r.mudos + '</b>sin señales</span>' : '') +
       (r.hechos ? '<span><b>' + r.hechos + '</b>terminado' + (r.hechos > 1 ? 's' : '') + ' hace poco</span>' : '') + '</div>';
     var cv = ofConvs(), vs = ofVentanas('Sergio') + ofVentanas('Paloma');
-    if (cv || vs) h += '<div class="ofz ofz-pc"><div class="ofzh"><h3>Abierto ahora · ordenador y bots</h3><small>cada mesa es una conversación o una ventana</small></div>' + cv + vs + '</div>';
+    if (cv || vs) h += '<details class="ofdet" id="ofDet"' + (ofDetAb ? ' open' : '') + '><summary>🖥 Conversaciones y ventanas abiertas · ' + r.convs + ' · para ver si hay que recapitular y cerrar alguna</summary>' +   // 05/12 (Sergio): plegado
+      '<div class="ofz ofz-pc"><div class="ofzh"><h3>Abierto ahora · ordenador y bots</h3><small>cada mesa es una conversación o una ventana</small></div>' + cv + vs + '</div></details>';
   }
   if (!pal) h += '<div class="ofz ofz-inmo" id="ofzInmo"><div class="ofzh"><h3>Inmofalcon · oficina</h3><small>' + cuenta('inmo') + '</small></div><div class="ofg">' +
     G.filter(function(g){ return g.z === 'inmo'; }).map(ofPuesto).join('') + '</div></div>';
@@ -2123,7 +2131,8 @@ function oficina(){
   OFG = G;
   ofPausa();
 }
-var OFG = [], ofObs = null;
+var OFG = [], ofObs = null, ofDetAb = false;
+document.addEventListener('toggle', function(ev){ if (ev.target && ev.target.id === 'ofDet') ofDetAb = ev.target.open; }, true);
 function ofPausa(){   // sin animar lo que no se ve (va fluido en el móvil)
   if (!('IntersectionObserver' in window)) return;
   if (!ofObs) ofObs = new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('pausa', !e.isIntersecting); }); });
@@ -2199,11 +2208,40 @@ function sergioOrden(){   // 05/12/2026 (Sergio): Inicio = lo común; Inmofalcon
   if (sergioOrden._ya || !D || D.persona === 'Paloma') return; sergioOrden._ya = 1;
   document.body.classList.add('yo');
   var pi = $('p-inicio'), pc = $('p-como'), tabs = $('tabs');
-  ['hoyB', 'cola', 'equipo'].forEach(function(k){ var x = pc.querySelector('section[data-plg="' + k + '"]'); if (x) pi.appendChild(x); });
+  var ps = document.createElement('div'); ps.id = 'pendS'; pi.appendChild(ps);   // 05/12 (Sergio): 📋 pendiente de la semana, en lugar de «Hoy hemos hecho»
+  var cq = pc.querySelector('section[data-plg="cola"]'); if (cq) pi.appendChild(cq);
+  var eq = pc.querySelector('section[data-plg="equipo"]'), ofp = $('oficina'); if (eq && ofp) ofp.parentNode.appendChild(eq);   // Equipo, dentro de La oficina
+  var hb = pc.querySelector('section[data-plg="hoyB"]'); if (hb) hb.style.display = 'none';
   var pz = document.createElement('div'); pz.id = 'pizB'; pc.insertBefore(pz, tabs);
   var sem = pc.querySelector('section[data-plg="semanaB"]'); if (sem) pc.insertBefore(sem, tabs);
   var pb = document.createElement('div'); pb.id = 'probB'; pc.appendChild(pb);
 }
+function pendHTML(){   // 05/12/2026 (Sergio): lo pendiente de cada empresa esta semana; lo hecho se tacha solo
+  var ahora = new Date(), loc = function(d){ return new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,10); };
+  var hoyL = loc(ahora), nowM = ahora.getHours()*60 + ahora.getMinutes(), lun = new Date(ahora); lun.setDate(ahora.getDate() - ((ahora.getDay() + 6) % 7));
+  var finS = new Date(ahora); finS.setDate(ahora.getDate() + 7); var desde = loc(lun), hasta = loc(finS);
+  var DS = ['dom','lun','mar','mié','jue','vie','sáb'], dtx = function(f){ var d = new Date(f + 'T12:00:00'); return f === hoyL ? 'hoy' : DS[d.getDay()] + ' ' + d.getDate(); };
+  var mins = function(hh){ var q = (hh || '').split(':'); return q.length == 2 ? (+q[0])*60 + (+q[1]) : -1; };
+  // Inmofalcon: tu agenda de la semana (sin los avisos de robot 🤖). Hecho = gris o ya pasado
+  var A = ((D.agenda || {}).items || []).filter(function(x){ return x.dia && x.dia >= desde && x.dia <= hasta && !/^\s*🤖/.test(x.texto || ''); });
+  var I = A.map(function(x){ var pas = x.dia < hoyL || (x.dia === hoyL && !x.todo && mins(x.fin || x.hora) >= 0 && mins(x.fin || x.hora) < nowM);
+    return {h: x.color == '8' || pas, a: dtx(x.dia) + (x.todo ? '' : ' · ' + x.hora), t: x.texto, o: x.dia + (x.hora || '')}; });
+  // BOAFE: las piezas de la semana del Notion (grabar, editar, okey, programar); lo programado o publicado, tachado
+  var CJ = (D.semana || {}).cajas || {}, EST = {grabar:'por grabar', editar:'por editar', okey:'falta okey', programar:'por programar'}, B = [];
+  ['okey','grabar','editar','programar'].forEach(function(k){ (CJ[k] || []).forEach(function(x){ B.push({h: false, a: (x.cn || '') + ' · ' + EST[k], t: x.t}); }); });
+  (CJ.hecho || []).forEach(function(x){ B.push({h: true, a: (x.cn || '') + ' · ' + (x.s || 'hecho'), t: x.t}); });
+  I.sort(function(x, y){ return (x.h - y.h) || (x.o < y.o ? -1 : 1); });
+  var col = function(L, nom, c, vacio){ var pend = L.filter(function(x){ return !x.h; }).length, ab = pendAb[nom], corte = ab ? L.length : 7;
+    return '<div class="pdc" style="--c:' + c + '"><h4>' + nom + '<small>' + pend + ' por hacer · ' + (L.length - pend) + ' hecho' + (L.length - pend === 1 ? '' : 's') + '</small></h4>' +
+      (L.length ? L.slice(0, corte).map(function(x){ return '<div class="pdi' + (x.h ? ' tch' : '') + '"><i>' + (x.h ? '✓' : '') + '</i><span><b>' + esc(x.t) + '</b><small>' + esc(x.a) + '</small></span></div>'; }).join('') +
+        (L.length > 7 ? '<button class="mas" data-pdmas="' + nom + '" style="margin-top:6px">' + (ab ? 'Recoger' : 'Ver las ' + L.length) + '</button>' : '') : '<div class="vacio" style="font-size:12px">' + vacio + '</div>') + '</div>'; };
+  var nI = I.filter(function(x){ return !x.h; }).length, nB = B.filter(function(x){ return !x.h; }).length;
+  return plgHTML('pendS', '📋 Pendiente de la semana', '<b>' + (nI + nB) + '</b> por hacer · Inmofalcon ' + nI + ' · BOAFE ' + nB, 0, '',
+    '<div class="pdg">' + col(I, 'Inmofalcon', 'var(--inmo)', D.agenda ? 'Nada en la agenda esta semana.' : 'La agenda aún no ha llegado.') + col(B, 'BOAFE', 'var(--boafe)', D.semana ? 'Nada pendiente en el Notion esta semana.' : 'El Notion aún no se ha leído.') + '</div>' +
+    '<div class="bctx" style="margin-top:8px">Se tacha solo: en Inmofalcon, lo que pones en gris en la agenda o ya ha pasado; en BOAFE, lo programado o publicado en el Notion.</div>');
+}
+var pendAb = {};
+document.addEventListener('click', function(ev){ var x = ev.target.closest('[data-pdmas]'); if (!x) return; var k = x.getAttribute('data-pdmas'); pendAb[k] = !pendAb[k]; try { inicio(); } catch (e) {} });
 function probHTML(){   // 💶 lo más probable de cobrar (Inmofalcon), como bloque dentro de Inmofalcon
   var kk = CXD && CXD.cifras || {}, P = kk.probables_items || [];
   if (!CXD) return '';
@@ -2227,6 +2265,7 @@ function inicio(){
     PZ.detalle.map(function(x){ x = String(x).replace(/^\d+\.\s*/, ''); var m = x.match(/^(.*?)\s*\((desde [^)]*)\)\s*$/); return '<li>' + esc(m ? m[1] : x) + (m ? ' <i>' + esc(m[2]) + '</i>' : '') + '</li>'; }).join('') + '</ol></div>';
   if (pal) h += pzH; else if ($('pizB')) $('pizB').innerHTML = pzH;   // 05/12 (Sergio): su pizarra de Paloma va dentro de BOAFE
   if (!pal && $('probB')) $('probB').innerHTML = probHTML();
+  if (!pal && $('pendS')) $('pendS').innerHTML = pendHTML();
   if (pal && D.semana) h += plgHTML('isem', '🗓 Semana BOAFE', semRes(), (D.semana.cifras || {}).okey || 0, '', semanaHTML());   // 05/12: debajo de la pizarra (Sergio la ve dentro de BOAFE)
   var bdH = iniBD(), BD = D.buenos_dias || {};   // 04/12: ☀️ Buenos días (solo Sergio)
   if (bdH) {   // 04/12 13:09 (Sergio: «que el buenos días se pueda plegar a un toque»): resumen corto; un buenos días nuevo sale abierto otra vez
@@ -2475,7 +2514,7 @@ function plgDef(k){
   if (!D) return true;
   if (k === 'bandeja') return ((D.bandeja || {}).consultas || []).some(function(x){ return !bHechos[x.id]; });
   if (k === 'bloques') return (D.tarjetas || []).some(function(t){ return visible(t) && t.empresa !== 'bots' && (t.estado === 'rojo' || t.estado === 'mueve' || !!t.espera); });
-  return !!{inec:1, ibd:1, hoyIni:1, hoyB:1, linea:1}[k];
+  return !!{inec:1, ibd:1, hoyIni:1, hoyB:1, linea:1, pendS:1, oficina:1}[k];   // 05/12: oficina y pendiente de la semana, abiertos (Sergio)
 }
 function plgOn(k){ var kk = plgK(k); if (kk in plgMem) return !!plgMem[kk]; if (!(kk in plgSes)) plgSes[kk] = plgDef(k); return plgSes[kk]; }
 function plgGuarda(k, on){ var kk = plgK(k); if (k === 'ibd') Object.keys(plgMem).forEach(function(x){ if (/\|ibd\|/.test(x) && x !== kk) delete plgMem[x]; }); plgMem[kk] = on ? 1 : 0; try { localStorage.setItem(PLG_LS, JSON.stringify(plgMem)); } catch (e) {} }
