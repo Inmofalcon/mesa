@@ -38,6 +38,9 @@ jobs:
         uses: actions/deploy-pages@v4
       - if: steps.intento1.outcome == 'failure' && steps.intento2.outcome == 'failure'
         run: sleep 90
+      # Sergio 05/12: «que no me envíen nada de eso más». El 3.er intento tampoco marca la ejecución como fallida
+      # (no sale correo); la siguiente actualización del panel, a los pocos minutos, publica lo último de main igual.
       - id: deployment
         if: steps.intento1.outcome == 'failure' && steps.intento2.outcome == 'failure'
+        continue-on-error: true
         uses: actions/deploy-pages@v4
