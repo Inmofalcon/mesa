@@ -1376,13 +1376,13 @@ function abre(id){
   $('db').innerHTML = (t.enlaces || []).map(function(e){ return '<a class="btn si" href="' + esc(e.u) + '" target="_blank" rel="noopener">' + esc(e.t) + '</a>'; }).join('') +
     ((t.ventana || t.pc_id) && t.puede_cerrar ? '<button class="btn si" id="recap"' + (t.trabajando && !t.pc_id && !deOtra(t) ? ' disabled style="opacity:.45;cursor:default"' : '') + '>' +
       (t.trabajando && !t.pc_id ? (deOtra(t) ? '✅ Recapitula y cierra (se cierra al acabar)' : 'Trabajando: luego se cierra') : '✅ Recapitula y cierra') + '</button>' : '') +
-    (D.persona === 'Sergio' && /^b[vp]:/.test(t.id) && !t.gestionada ? '<button class="btn si" id="pzHecha">✓ Gestionado</button>' : '') +   // 04/12 (Sergio)
+    (/^b[vp]:/.test(t.id) && !t.gestionada ? '<button class="btn si" id="pzHecha">✓ Dar por acabado</button>' : '') +   // 04/12 (Sergio); 06/12: también Paloma, y se llama «Dar por acabado»
     '<button class="btn no" id="cerrar">Cerrar</button>';
   $('det').classList.add('ver'); $('velo').classList.add('ver');
   $('cerrar').onclick = cierra;
   var ph = $('pzHecha');
   if (ph) ph.onclick = function(){ if (!ph._seguro) { ph._seguro = 1; ph.textContent = '¿Seguro? Toca otra vez'; return; }
-    bMandar({tipo: 'bandeja', id: t.id, accion: 'pieza_hecha'}, ph, function(){ t.estado = 'listo'; t.espera = null; t.chip = 'Gestionado ✓'; t.gestionada = true; cierra(); try { inicio(); } catch (e) {} toast('Hecho: dada por gestionada'); }); };
+    bMandar({tipo: 'plan', id: t.id, accion: 'acabada'}, ph, function(){ t.estado = 'listo'; t.espera = null; t.chip = 'Acabado ✓'; t.gestionada = true; cierra(); try { inicio(); bloques(); } catch (e) {} toast('Hecho: dado por acabado'); }); };
   var rc = $('recap');
   if (rc && (!t.trabajando || t.pc_id || deOtra(t))) rc.onclick = function(){   // 04/12: las del ordenador, aunque trabajen (el bot la deja en cola)
      // 04/12/2026: cerrar una ventana SUYA del bot; segundo toque = confirmar
