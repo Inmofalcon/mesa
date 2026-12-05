@@ -1828,7 +1828,7 @@ function dineroB(){
     '<div class="st ' + est(1) + '"><i></i><b>20 ' + esc(Z.mes.slice(0, 3)) + '</b>se facturan las ' + C.length + '</div>' +
     '<div class="st ' + est(2) + '"><i></i><b>28-' + Z.dias_mes + ' ' + esc(Z.mes.slice(0, 3)) + '</b>se cobra</div></div></div>';
   if (P.length) h += '<div class="fdmal">⚠️ <b>Nos deben ' + dnE(P.reduce(function(a, p){ return a + (p.base || 0); }, 0)) + ':</b> ' + P.map(function(p){ return '<span data-dnp="' + p.n + '">' + esc(p.cliente) + ' (factura ' + p.n + (p.vencida ? ', fuera de plazo' : '') + ')</span>'; }).join(', ') + '</div>';
-  else { var E = Z.entrado || {}, EF = E.facturas || [], ant = (Z.meses || []).filter(function(m){ return m.fact; }).slice(-2)[0];
+  else { var E = Z.entrado || {}, EF = E.facturas || [], ant = (Z.meses || []).filter(function(m){ return m.fact; }).slice(-1)[0];
     h += '<div class="fdok">✓ <b>Nadie nos debe nada.</b>' + (ant && ant.cob != null && ant.cob >= ant.fact ? ' ' + esc(BC_MES[ant.m - 1] || ant.mes).replace(/^./, function(c){ return c.toUpperCase(); }) + ' cobrado entero (' + dnE(ant.fact) + ').' : '') +
       (EF.length ? ' Lo último entró el ' + esc(EF[EF.length - 1].cobrada) + ' (' + esc(dnY(EF.map(function(f){ return f.cliente; }).filter(function(v, i, a){ return a.indexOf(v) === i; }))) + ').' : '') + '</div>'; }
   h += '<table class="fdtab"><thead><tr><th>Cliente</th><th>Cómo paga</th><th>Factura</th><th class="n">Cuota</th></tr></thead><tbody>' + C.map(function(c, i){
