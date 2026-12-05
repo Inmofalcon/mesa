@@ -528,6 +528,11 @@ a{color:inherit}
 .fdlab{display:flex;gap:8px;padding:6px 4px 0}.fdlab div{flex:1;text-align:center;font-size:12px;font-weight:700}.fdlab small{display:block;font-weight:400;font-size:10.5px;color:var(--d)}.fdlab small.v{color:var(--ok)}.fdlab small.w{color:var(--w)}
 .f-boafe section[data-plg="semanaB"]>.plg-h .plg-f{display:none}
 @media (max-width:640px){.cfcab{display:none}.cff{grid-template-columns:1fr 1fr}.cf2 .cfkp b{font-size:17px}.cfley2{margin-left:0}.fdtab{font-size:12px}.fdlg{display:none}}
+.cfacc{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.cfacc .cffi{margin-top:0}
+.cfb,.fdcob{background:#ff7eb31f;border:1px solid #ff7eb355;color:#ffd1e3;border-radius:10px;padding:6px 11px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.cfb.si{background:var(--ok);border-color:var(--ok);color:#0d0f15}.cfb.seguro,.fdcob.seguro{background:var(--w);border-color:var(--w);color:#0d0f15}.cfb:disabled,.fdcob:disabled{opacity:.6}
+.cfgf{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.cfgf[hidden]{display:none}.cfgf input{background:#ffffff10;border:1px solid var(--l);color:var(--t);border-radius:10px;padding:6px 8px;font:inherit;font-size:13px;color-scheme:dark}.cfgf small{color:var(--d);font-size:11px}
+.fdcob{display:block;margin-top:5px;padding:4px 9px;font-size:11.5px;background:#35d88f1a;border-color:#35d88f66;color:#9ff0c8}.fdmal .fdcob{display:inline-block;margin:0 0 0 4px}
 </style>
 <style id="inicio-css">
 /* ===== 🏠 INICIO y 🏢 LA OFICINA (04/12/2026 02:15, Sergio: «una vista principal más general... y al meternos en cada empresa, el detalle») ===== */
@@ -1226,7 +1231,7 @@ function pintar(antes){
   $('ocupado').innerHTML = (D.ocupado && D.ocupado.length) ? '<div class="ocupado">🖥 Ordenador ocupado con: ' + D.ocupado.map(esc).join(' · ') + '</div>' : '';
   enlaces(); bandeja(); bloques(); okeys(); linea(antes); agenda(); vivo();
   try { colaB(); } catch (e) {}   // 04/12: «🚦 La cola»
-  try { inicio(); if (!inicio._ya) { inicio._ya = 1; pantalla('inicio'); } } catch (e) { console.error(e); }   // 04/12 02:15: 🏠 portada + 🏢 oficina (la primera vez que llegan datos, se abre en Inicio)
+  try { inicio(); if (!inicio._ya) { inicio._ya = 1; if (D.persona === 'Paloma') { palomaOrden(); irEmpresa('boafe'); } else pantalla('inicio'); } } catch (e) { console.error(e); }   // 06/12 (Sergio): Paloma entra directa en BOAFE   // 04/12 02:15: 🏠 portada + 🏢 oficina (la primera vez que llegan datos, se abre en Inicio)
 }
 // ---------- 🚦 La cola (04/12/2026, modulos/cola.py; solo Sergio). Los minutos los cuenta la página ----------
 var COLA_COL = {RIZIA:'#ff7eb3', VELUTO:'#b48cff', NABI:'#5fd3e6', INMOFALCON:'#d9b15c'}, COLA_PAL = ['#5b8cff','#ffb43d','#4fd1c5','#f08a5d','#9ad04f','#e879f9'];
@@ -1688,7 +1693,9 @@ function clientesB(){
     var det = '<b>Cuota:</b> ' + esc(it.precio || 'sin dato') + '<br><b>Lo pactado:</b> ' + (obj ? esc(obj.obj + ' ' + obj.que) + ' al mes' : 'sin número escrito en el contrato') +
       '<br><b>' + esc(k.mes || 'Este mes') + ' en el calendario:</b> ' + tot + ' publicaciones · ' + m.subida + ' subidas, ' + m.programada + ' programadas, ' + m.hecha + ' hechas, ' + m.sin + ' sin hacer' +
       (g.material ? '<br><b>Último material:</b> ' + esc(g.material) : '') + (it.siguiente ? '<br><b>Lo siguiente:</b> ' + esc(it.siguiente) : '') +
-      (it.id ? '<br><button class="cffi" data-clb="' + esc(it.id) + '">Ficha completa ›</button>' : '');
+      '<div class="cfacc"><button class="cfb" data-cfidea="' + esc(n) + '">🎬 Preparar la grabación</button><button class="cfb" data-cfgrab="' + esc(n) + '">📅 Apuntar grabación</button>' +
+      (it.id ? '<button class="cffi" data-clb="' + esc(it.id) + '">Ficha completa ›</button>' : '') + '</div>' +
+      '<div class="cfgf" data-cfgf="' + esc(n) + '" hidden><input type="date" min="' + hoy + '"><input type="time" step="1800"><button class="cfb si" data-cfgok="' + esc(n) + '">Guardar</button><small>la hora, si se sabe</small></div>';
     var urg = (c.n7 - c.l7) * 10 + av.length, on = !!cfAb[n];
     return {u: urg, h: '<div class="cff' + (on ? ' on' : '') + '" data-cfn="' + esc(n) + '" style="--cc:' + c.col + '"><div class="cfnm">' +
       (LG[n] ? '<img class="cflg" src="' + LG[n] + '" alt="">' : '<span class="cflg cfin">' + esc(n.slice(0, 1)) + '</span>') + '<div><b>' + esc(n) + '</b><span class="cftag" style="background:' + (c.q === 'Tere' ? '#5ec8e5' : '#ff8fc7') + '">' + esc(c.q || '') + '</span>' +
@@ -1710,8 +1717,35 @@ function clientesB(){
     '<div class="cfcab"><div>Cliente</div><div>' + esc(k.mes || 'Este mes') + '</div><div>Próx. 7 días</div><div>Grabación</div></div>' +
     filas.map(function(f){ return f.h; }).join('') + (o.length ? '<div class="cfotros">' + o.join(' · ') + '</div>' : '') + '</div>';
 }
+document.addEventListener('click', function(ev){   // 06/12 (Sergio): los tres botones de BOAFE, por el mismo camino que «Guardar» del calendario
+  var b = ev.target.closest('[data-cfidea],[data-cfgrab],[data-cfgok],[data-fdcob]'); if (!b) return;
+  ev.stopPropagation(); ev.preventDefault();
+  var dos = function(txt){ if (b._listo) return true; b._listo = 1; b._txt = b.textContent; b.textContent = txt; b.classList.add('seguro'); setTimeout(function(){ b._listo = 0; b.textContent = b._txt; b.classList.remove('seguro'); }, 4000); return false; };
+  var fin = function(ok, bien){ b.disabled = false; if (ok) { toast(bien); b.textContent = '✓ Hecho'; } else { b.textContent = b._txt || b.textContent; } };
+  var n;
+  if ((n = b.getAttribute('data-cfidea'))) {
+    if (!dos('¿Se lo pido al bot? Toca otra vez')) return;
+    b.disabled = true;
+    mandarAlBot({tipo: 'orden', texto: 'Ventana ' + n + ': prepárame ideas y guiones para la próxima grabación de ' + n + ' (botón «Preparar la grabación» del panel). Con el guionista: lo que mejor le ha funcionado en sus redes, las fechas del mes que viene y lo que tiene pactado en su contrato. Entrégalo en un .txt listo para WhatsApp.'})
+      .then(function(ok){ fin(ok, '🎬 Pedido: te llega en el bot, en la ventana de ' + n); });
+    return;
+  }
+  if ((n = b.getAttribute('data-cfgrab'))) { var f = document.querySelector('[data-cfgf="' + n.replace(/"/g, '') + '"]'); if (f) { f.hidden = !f.hidden; if (!f.hidden) f.querySelector('input').focus(); } return; }
+  if ((n = b.getAttribute('data-cfgok'))) {
+    var fm = b.closest('.cfgf'), fe = fm.querySelector('input[type=date]').value, ho = fm.querySelector('input[type=time]').value;
+    if (!fe) { toast('Pon el día de la grabación'); return; }
+    b.disabled = true; b._txt = 'Guardar';
+    mandarAlBot({tipo: 'plan', accion: 'grabacion', id: n + '|' + fe + (ho ? '|' + ho : '')}).then(function(ok){ fin(ok, '📅 Grabación apuntada: sale en el calendario en un momento'); if (ok) fm.hidden = true; });
+    return;
+  }
+  if ((n = b.getAttribute('data-fdcob'))) {
+    if (!dos('¿Cobrada? Toca otra vez')) return;
+    b.disabled = true;
+    mandarAlBot({tipo: 'plan', accion: 'cobrado', id: n}).then(function(ok){ fin(ok, '✓ Apuntada como cobrada la factura ' + n); });
+  }
+}, true);
 document.addEventListener('click', function(ev){
-  if (ev.target.closest('.cffi')) return;
+  if (ev.target.closest('.cffi,.cfacc,.cfgf')) return;
   var x = ev.target.closest('[data-cfn]'); if (!x) return;
   var n = x.getAttribute('data-cfn'); cfAb[n] = !cfAb[n]; x.classList.toggle('on', cfAb[n]);
 });
@@ -1827,12 +1861,13 @@ function dineroB(){
     '<div class="st ' + (facturado ? 'hecho' : 'ahora') + '"><i></i><b>Hoy, ' + Z.dia + '</b>' + (facturado ? 'facturado' : 'trabajando') + '</div>' +
     '<div class="st ' + est(1) + '"><i></i><b>20 ' + esc(Z.mes.slice(0, 3)) + '</b>se facturan las ' + C.length + '</div>' +
     '<div class="st ' + est(2) + '"><i></i><b>28-' + Z.dias_mes + ' ' + esc(Z.mes.slice(0, 3)) + '</b>se cobra</div></div></div>';
-  if (P.length) h += '<div class="fdmal">⚠️ <b>Nos deben ' + dnE(P.reduce(function(a, p){ return a + (p.base || 0); }, 0)) + ':</b> ' + P.map(function(p){ return '<span data-dnp="' + p.n + '">' + esc(p.cliente) + ' (factura ' + p.n + (p.vencida ? ', fuera de plazo' : '') + ')</span>'; }).join(', ') + '</div>';
+  if (P.length) h += '<div class="fdmal">⚠️ <b>Nos deben ' + dnE(P.reduce(function(a, p){ return a + (p.base || 0); }, 0)) + ':</b> ' + P.map(function(p){ return '<span data-dnp="' + p.n + '">' + esc(p.cliente) + ' (factura ' + p.n + (p.vencida ? ', fuera de plazo' : '') + ')</span> <button class="fdcob" data-fdcob="' + p.n + '">✓ Cobrado</button>'; }).join(', ') + '</div>';
   else { var E = Z.entrado || {}, EF = E.facturas || [], ant = (Z.meses || []).filter(function(m){ return m.fact; }).slice(-1)[0];
     h += '<div class="fdok">✓ <b>Nadie nos debe nada.</b>' + (ant && ant.cob != null && ant.cob >= ant.fact ? ' ' + esc(BC_MES[ant.m - 1] || ant.mes).replace(/^./, function(c){ return c.toUpperCase(); }) + ' cobrado entero (' + dnE(ant.fact) + ').' : '') +
       (EF.length ? ' Lo último entró el ' + esc(EF[EF.length - 1].cobrada) + ' (' + esc(dnY(EF.map(function(f){ return f.cliente; }).filter(function(v, i, a){ return a.indexOf(v) === i; }))) + ').' : '') + '</div>'; }
   h += '<table class="fdtab"><thead><tr><th>Cliente</th><th>Cómo paga</th><th>Factura</th><th class="n">Cuota</th></tr></thead><tbody>' + C.map(function(c, i){
-    var fa = (c.facturas || []).length ? c.facturas.map(function(f){ return 'nº ' + f.n; }).join(', ') + '<small class="' + (c.estado === 'cobrado' ? 'v' : c.vencido ? 'r' : '') + '">' + (c.estado === 'cobrado' ? '✓ cobrada' : c.vencido ? 'fuera de plazo' : 'sin cobrar') + '</small>' : '<span class="fdd">el 20</span>';
+    var fa = (c.facturas || []).length ? c.facturas.map(function(f){ return 'nº ' + f.n; }).join(', ') + '<small class="' + (c.estado === 'cobrado' ? 'v' : c.vencido ? 'r' : '') + '">' + (c.estado === 'cobrado' ? '✓ cobrada' : c.vencido ? 'fuera de plazo' : 'sin cobrar') + '</small>' +
+      (c.estado !== 'cobrado' ? c.facturas.filter(function(f){ return !f.cobrada; }).map(function(f){ return '<button class="fdcob" data-fdcob="' + f.n + '">✓ Cobrado' + (c.facturas.length > 1 ? ' ' + f.n : '') + '</button>'; }).join('') : '') : '<span class="fdd">el 20</span>';
     return '<tr data-dnc="' + i + '"><td>' + (LG[c.cliente] ? '<img class="fdlg" src="' + LG[c.cliente] + '" alt="">' : '') + '<b>' + esc(c.cliente) + '</b>' + (c.aviso ? '<small class="w">⚠ ' + esc(c.aviso) + '</small>' : '') + '</td>' +
       '<td>' + esc(String(c.forma || '').replace('de momento, ', '')) + '<small>' + esc(c.que === 'cargo' ? 'cargo el ' : 'vence el ') + esc(c.cuando || '') + '</small></td><td>' + fa + '</td><td class="n">' + (c.base != null ? dnE(c.base) : 'sin dato') + '</td></tr>'; }).join('') +
     '<tr class="tot"><td colspan="3">Total BOAFE</td><td class="n">' + dnE(prev) + '</td></tr></tbody></table>';
@@ -2360,6 +2395,10 @@ function ofFichaConv(c, aid){
   var b = $('ofConv'); if (b) b.onclick = function(){ abre(c.tarjeta); };
 }
 // ---- la portada ----
+function palomaOrden(){   // 06/12/2026 (Sergio): a Paloma, como en la vista BOAFE de Sergio: el calendario arriba del todo y fijo
+  if (palomaOrden._ya) return; palomaOrden._ya = 1;
+  var sem = document.querySelector('#p-como section[data-plg="semanaB"]'), enav = $('empNav'); if (sem && enav) enav.parentNode.insertBefore(sem, enav.nextSibling);
+}
 function irEmpresa(f, ancla){
   if (D && D.persona === 'Paloma') f = 'boafe';
   filtro = f || 'todo'; filtroEstado = null;
@@ -2503,7 +2542,9 @@ function inicio(){
   var pzH = '';
   if (PZ && (PZ.detalle || []).length) pzH = '<div class="pzr"><h3>📌 ' + (pal ? 'Tu pizarra: lo que falta de ti' : 'Pizarra: pendiente de Paloma') + '<small>' + PZ.detalle.length + '</small></h3><ol>' +
     PZ.detalle.map(function(x){ x = String(x).replace(/^\d+\.\s*/, ''); var m = x.match(/^(.*?)\s*\((desde [^)]*)\)\s*$/); return '<li>' + esc(m ? m[1] : x) + (m ? ' <i>' + esc(m[2]) + '</i>' : '') + '</li>'; }).join('') + '</ol></div>';
-  if (pal) h += pzH; else if ($('pizB')) $('pizB').innerHTML = pzH;   // 05/12 (Sergio): su pizarra de Paloma va dentro de BOAFE
+  // 06/12 (Sergio): la pizarra es cosa suya: a Paloma ya no le sale
+  else { if ($('pizB')) $('pizB').innerHTML = '';   // 06/12 (Sergio): «la pizarra es cosa mía de la oficina para ir haciendo»: fuera de BOAFE, a su Inicio (plegable)
+    if (pzH) h += plgHTML('ipiz', '📌 Pizarra de Paloma', '<b>' + PZ.detalle.length + '</b> pendientes', 0, '', pzH); }
   if (!pal && $('probB')) $('probB').innerHTML = probHTML();
   if (!pal && $('pendS')) $('pendS').innerHTML = pendHTML();
   if (pal && D.semana) h += plgHTML('isem', '🗓 Semana BOAFE', semRes(), (D.semana.cifras || {}).okey || 0, '', semanaHTML());
@@ -2748,7 +2789,7 @@ document.addEventListener('click', function(ev){
 // Cada bloque: cabecera (icono, título, resumen, punto rojo si hay algo urgente, flecha). Abiertos de serie solo los de acción o de hoy.
 // Lo que abre y cierra Sergio (o Paloma) se recuerda en este aparato, por vista y por persona (localStorage «panel_plegables»).
 // Los datos nuevos NO cambian lo abierto: lo de serie se decide la primera vez que sale el bloque y se queda así hasta que lo toque.
-var PLG_LS = 'panel_plegables', PLG_INI = {inec:1, ibd:1, hoyIni:1, oficina:1};
+var PLG_LS = 'panel_plegables', PLG_INI = {inec:1, ibd:1, hoyIni:1, oficina:1, ipiz:1};
 var plgMem = (function(){ try { return JSON.parse(localStorage.getItem(PLG_LS) || '{}') || {}; } catch (e) { return {}; } })(), plgSes = {};
 function plgVista(k){ return PLG_INI[k] ? 'inicio' : k === 'linea' ? 'lado' : 'como:' + (D && D.persona === 'Paloma' ? 'boafe' : filtro); }
 function plgK(k){ var B = k === 'ibd' && D && D.buenos_dias; return ((D && D.persona) || '?') + '|' + plgVista(k) + '|' + k + (B ? '|' + (B.hecho ? new Date(B.hecho * 1000).toDateString() : new Date().toDateString()) : ''); }
