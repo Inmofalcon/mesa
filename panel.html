@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0d0f15">
-<title>Cómo va todo</title>
+<title>Mi oficina</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{--bg:#0d0f15;--card:#171a23;--l:#252937;--t:#eef0f5;--d:#8b90a3;--ok:#35d88f;--w:#ffb43d;--r:#ff4f62;--boafe:#ff7eb3;--inmo:#d9b15c;--eq:#5b8cff}
@@ -630,7 +630,7 @@ a{color:inherit}
 <div class="det" id="det"><div class="agarre"></div><h3 id="dh"></h3><div class="q" id="dq"></div><div id="dlp"></div><div id="dp"></div><div style="margin-top:12px" id="db"></div></div>
 <div class="wrap" id="wrap">
  <div class="principal">
-  <div class="saludo"><div><p id="fecha"></p><h1 id="titulo">Cómo va todo</h1></div><div class="vivo" id="vivo"><i></i><span id="vivot">cargando…</span></div></div>
+  <div class="saludo"><div><p id="fecha"></p><h1 id="titulo">Mi oficina</h1></div><div class="vivo" id="vivo"><i></i><span id="vivot">cargando…</span></div></div>
   <div class="act" id="act"><i></i><span id="actt">Cargando…</span><small id="acts"></small></div>
   <div id="ocupado"></div>
   <div class="enlaces-ancho solo-ancho" id="enlacesAncho"></div>
@@ -1064,7 +1064,7 @@ function agenda(){
 function enlaces(){
   var E = D.enlaces || {};
   $('navOk').href = E.mesa || '#'; $('navBot').href = E.bot || '#';
-  $('enlacesAncho').innerHTML = '<a href="' + esc(E.mesa) + '" target="_blank" rel="noopener">✅ APROBACIONES</a><a href="' + esc(E.bot) + '" target="_blank" rel="noopener">💬 Bot</a>' +
+  $('enlacesAncho').innerHTML = (E.mesa ? '<a href="' + esc(E.mesa) + '" target="_blank" rel="noopener">✅ APROBACIONES</a>' : '') +   // 05/12 (Sergio): fuera «💬 Bot» (no lleva a ningún sitio)
     (D.agenda ? '<a href="#" id="verAgenda">📅 Agenda</a>' : '');
   // 03/12 23:55 (Sergio: «el botón del bot no hace nada dentro de la app»): dentro de Telegram un enlace normal no abre nada.
   // «Bot» cierra el panel y te deja en el chat del bot (ya estás en él); «Okeys/APROBACIONES» abre el chat de la mesa con openTelegramLink.
