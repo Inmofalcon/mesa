@@ -424,53 +424,57 @@ a{color:inherit}
 .hoyl .m{flex:1;min-width:0}.hoyl .m b{font-size:13px}.hoyl .m small{display:block;color:var(--d);font-size:11px;margin-top:2px}
 .hoyl .r{text-align:right;flex:none;font-size:11px;color:var(--d)}
 .hoyst{display:inline-block;font-size:10px;font-weight:800;padding:2px 7px;border-radius:8px;color:#0d0f15;background:var(--c);margin-bottom:3px;white-space:nowrap}
-/* 05/12/2026: «🗓 La semana de BOAFE» (plan fijo + casillas) */
-.pl{margin:0 0 16px}
-.pl h3{font-size:15px;margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.pl .plsw{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}
-.pl .plsw button{background:#ffffff0d;border:1px solid var(--l);color:var(--t);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer}
-.pl .plsw button.on{background:#c9ccd8;color:#0d0f15;border-color:#c9ccd8}
-.pl .plsw .sep{flex:1}
-.plhoy{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
-.plp{border-radius:14px;padding:9px 11px;background:#ffffff08;border:1px solid var(--l);border-left:5px solid var(--pc)}
-.plp b{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:4px}
-.plp b small{font-size:12px;color:var(--d)}
-.plp div{font-size:12px;color:#c9ccd8;line-height:1.45}
-.plp .ok{color:var(--ok);font-weight:800}
+/* 05/12/2026 v2: «🗓 Las publicaciones de BOAFE» (mes con zoom a la semana, cuatro estados) */
+.pl2{margin:0 0 16px}
 .plav{border-radius:12px;padding:8px 10px;font-size:12.5px;margin:0 0 8px;line-height:1.45}
 .plav.rojo{background:#3a1d22;border:1px solid #ff4f6255;color:#ffb3bd}
-.plav.amb{background:#3a2e14;border:1px solid #ffb43d55;color:#ffd99a}
-.plt{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed}
-.plt th{font-size:11px;color:var(--d);font-weight:700;padding:2px 0 4px;text-align:center}
-.plt th.hoy{color:#0d0f15;background:#c9ccd8;border-radius:8px}
-.plt th:first-child{width:84px;text-align:left}
-.plt td{vertical-align:top;text-align:center;padding:0}
-.plt td.cn{font-size:12px;font-weight:700;text-align:left;line-height:1.2;padding:3px 0 0;overflow:hidden}
-.plt td.cn i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cc);margin-right:4px}
-.plt td.cn small{display:block;font-weight:400;font-size:10px;color:var(--d)}
-.plt td.d{background:#ffffff06;border-radius:8px;padding:3px 2px;height:46px}
-.plt td.d.hoy{background:#ffffff14;box-shadow:inset 0 0 0 1px #c9ccd855}
-.plt tr.gr td.d{height:auto}
-.pk{display:block;width:100%;max-width:40px;margin:0 auto 3px;border-radius:7px;font-size:11px;font-weight:800;line-height:15px;height:19px;cursor:pointer;
-  border:2px solid var(--pc);color:var(--pc);background:transparent;padding:0;font-family:inherit}
-.pk.hoy{box-shadow:0 0 0 2px #ffffff30}
-.pk.hecho{background:var(--pc);color:#0d0f15}
-.pk.atrasado{background:var(--r);border-color:var(--r);color:#fff}
-.pk.antes{opacity:.25}
-.pk.cambia{outline:2px dashed #fff;outline-offset:1px}
-.pl.filtro .pk.otra{opacity:.15}
-.plg1{display:block;font-size:10px;line-height:1.25;border-radius:6px;padding:2px 3px;margin:0 0 2px;background:#ffd16622;color:#ffd166;font-weight:700;text-align:left;overflow:hidden}
-.plg1 .ct{display:none}
-@media (max-width:640px){.plg1 .lg{display:none}.plg1 .ct{display:inline}.plg1{font-size:9.5px;padding:2px 2px}}
-.plg1.falta{background:#ffb43d33;color:#ffb43d}
-.plley{font-size:11px;color:var(--d);margin:6px 0 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.plley span{display:inline-flex;align-items:center;gap:4px}
-.plley .pk{display:inline-block;width:26px;margin:0;cursor:default}
-.plsave{position:sticky;bottom:70px;z-index:5;display:flex;gap:8px;align-items:center;background:#20242f;border:1px solid #c9ccd8;border-radius:14px;padding:8px 10px;margin:8px 0 0;box-shadow:0 6px 24px #0008}
+.plbar{display:flex;align-items:center;gap:10px;margin:0 0 10px;flex-wrap:wrap}
+.plsw2{display:flex;background:#ffffff0d;border:1px solid var(--l);border-radius:999px;padding:3px}
+.plsw2 button{border:0;background:transparent;color:var(--d);font-weight:800;font-size:13px;padding:6px 14px;border-radius:999px;cursor:pointer}
+.plsw2 button.on{background:#c9ccd8;color:#0d0f15}
+.plnav{display:flex;align-items:center;gap:6px;flex:1;justify-content:center}
+.plnav b{font-size:16px;min-width:130px;text-align:center}
+.plnav button,.plhoyb{border:1px solid var(--l);background:#ffffff0d;color:var(--t);border-radius:10px;font-size:16px;font-weight:800;width:34px;height:32px;cursor:pointer}
+.plnav button:disabled{opacity:.25;cursor:default}
+.plhoyb{width:auto;font-size:12.5px;padding:0 12px}
+.plley2{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:0 0 10px;font-size:12.5px;color:var(--d)}
+.plley2 .plt2{color:var(--t);margin-right:4px}
+.plst{display:inline-flex;align-items:center;gap:5px}
+.plst i{width:10px;height:10px;border-radius:3px;background:var(--sc)}
+.plst b{color:var(--t)}
+.plmes{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed}
+.plmes th{font-size:11px;color:var(--d);font-weight:700;text-transform:uppercase}
+.plmes tr{cursor:pointer}
+.plmes tbody tr:hover td{background:#ffffff12}
+.plmes td{background:#ffffff08;border-radius:10px;height:62px;vertical-align:top;padding:5px;transition:background .15s}
+.plmes td.fuera{opacity:.35}
+.plmes td.hoy{box-shadow:inset 0 0 0 2px #c9ccd8}
+.pln{display:block;font-size:12px;font-weight:800;margin-bottom:4px}
+.pldots{display:flex;flex-wrap:wrap;gap:3px}
+.pldots i{width:9px;height:9px;border-radius:3px}
+.plsemana{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.pld{background:#ffffff08;border:1px solid var(--l);border-radius:14px;padding:8px}
+.pld.hoy{border-color:#c9ccd8;background:#ffffff10}
+.pld.vac{opacity:.5}
+.pld h6{margin:0 0 6px;font-size:14px;text-transform:capitalize;display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.pld h6 small{font-size:11px;color:var(--d);font-weight:400;text-transform:none}
+.pld h6 small b{color:var(--w)}
+.plpub{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 9px;border-radius:10px;background:#ffffff08;margin:0 0 5px;border-left:4px solid var(--cc)}
+.plq{flex:1;min-width:0}
+.plq b{display:block;font-size:13px}
+.plq small{display:block;font-size:10.5px;color:var(--d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plst2{border:2px solid var(--sc);color:var(--sc);background:transparent;border-radius:999px;font-weight:800;font-size:11.5px;padding:4px 9px;cursor:pointer;white-space:nowrap;font-family:inherit}
+.pld:not(.pas) .plst2[style*="#8b90a3"]{border-style:dashed}
+.plst2.cambia{background:var(--sc);color:#0d0f15}
+.plcita{font-size:12px;border-radius:10px;padding:6px 8px;margin:0 0 5px;background:#ffd16618;color:#ffe2a0}
+.plcita.falta{background:#ffb43d26}
+.plcita small{display:block;color:var(--w);font-weight:700;margin-top:2px}
+.plpie{font-size:11px;color:var(--d);margin:8px 0 0;line-height:1.45}
+.plsave{position:sticky;bottom:70px;z-index:5;display:flex;gap:8px;align-items:center;background:#20242f;border:1px solid #c9ccd8;border-radius:14px;padding:8px 10px;margin:10px 0 0;box-shadow:0 6px 24px #0008}
 .plsave span{flex:1;font-size:13px;font-weight:700}
 .plsave button{border:0;border-radius:10px;padding:8px 12px;font-weight:800;font-size:13px;cursor:pointer}
 .plsave .si{background:var(--ok);color:#0d0f15}.plsave .no{background:#ffffff14;color:var(--t)}
-@media (max-width:420px){.plt th:first-child{width:62px}.plt td.cn{font-size:11px}.plhoy{grid-template-columns:1fr}}
+@media (max-width:480px){.plmes td{height:52px;padding:4px}.pldots i{width:7px;height:7px}.plnav b{min-width:100px;font-size:15px}}
 </style>
 <style id="inicio-css">
 /* ===== 🏠 INICIO y 🏢 LA OFICINA (04/12/2026 02:15, Sergio: «una vista principal más general... y al meternos en cada empresa, el detalle») ===== */
@@ -2386,7 +2390,8 @@ function inicio(){
   if (pal) h += pzH; else if ($('pizB')) $('pizB').innerHTML = pzH;   // 05/12 (Sergio): su pizarra de Paloma va dentro de BOAFE
   if (!pal && $('probB')) $('probB').innerHTML = probHTML();
   if (!pal && $('pendS')) $('pendS').innerHTML = pendHTML();
-  if (pal && D.semana) h += plgHTML('isem', '🗓 Semana BOAFE', semRes(), (D.semana.cifras || {}).okey || 0, '', semanaHTML());   // 05/12: debajo de la pizarra (Sergio la ve dentro de BOAFE)
+  if (pal && D.semana) h += plgHTML('isem', '🗓 Semana BOAFE', semRes(), (D.semana.cifras || {}).okey || 0, '', semanaHTML());
+  if (!pal && D.semana && D.semana.plan) h += plgHTML('ipub', '🗓 Publicaciones BOAFE', plRes(), 0, '', planHTML());   // 05/12 23:30 (Sergio: «no me sale en mi oficina»): también en SU Inicio   // 05/12: debajo de la pizarra (Sergio la ve dentro de BOAFE)
   var bdH = iniBD(), BD = D.buenos_dias || {};   // 04/12: ☀️ Buenos días (solo Sergio)
   if (bdH) {   // 04/12 13:09 (Sergio: «que el buenos días se pueda plegar a un toque»): resumen corto; un buenos días nuevo sale abierto otra vez
     var bdLl = BD.llamadas && !BD.llamadas.vistas && !bdAb._vistas, bdFl = BD.falta && !(/llamad/i.test(BD.falta) && BD.llamadas && !bdLl) ? String(BD.falta) : '';
@@ -2644,98 +2649,103 @@ function plgCab(t, r, a){
     '<span class="plg-r">' + String(r || '').split(/(<b>[^<]*<\/b>)/).map(function(x){ return /^<b>[^<]*<\/b>$/.test(x) ? x : esc(x); }).join('') + '</span><span class="plg-f">›</span>';
 }
 // ---------- 🗓 SEMANA BOAFE (05/12/2026; datos de modulos/semana_boafe.py). Sergio y Paloma ----------
-// ---------- 🗓 LA SEMANA DE BOAFE (05/12/2026, Sergio y Paloma: «la piedra filosofal de la organización de BOAFE») ----------
-// Plan fijo (plan_fijo_boafe.md) armado por plan_boafe.py: fila por cliente, columna por día; P = publicación, S = stories, en el color
-// de quien lo lleva (Tere / Paloma). Tocar = marcar hecho (o quitarlo); los toques se juntan y se mandan con «Guardar» de una vez
-// ({tipo:'plan', ids:'id=hecho;...'} al bot -> plan_acciones.py), porque desde la tecla del bot cada envío cierra el panel.
-var plSem = 0, plQuien = '', plCambio = {}, plGuardado = {};
-function plHoyISO(){ var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
-function plBase(x){ var f = x.id.slice(0, 10), h = plHoyISO(); return f < h ? 'atrasado' : f === h ? 'hoy' : 'luego'; }
-function plNotion(x){ return x.e === 'hecho' && /^Notion/.test(x.f || ''); }
-function plEst(x){
-  var c = plCambio[x.id] || plGuardado[x.id];
-  if (c) return c.a === 'hecho' ? 'hecho' : (plNotion(x) ? 'hecho' : (x.e === 'hecho' ? plBase(x) : x.e));
-  return x.e;
+// ---------- 🗓 LAS PUBLICACIONES DE BOAFE (v2, 05/12/2026 23:20, Sergio: «me lía mucho»: solo publicaciones, mes con zoom a la semana,
+// cuatro estados). Lo arma plan_boafe.py (plan fijo + Notion + lo marcado). Tocar el estado = pasa al siguiente; los cambios se juntan
+// y se mandan con «Guardar» de una vez ({tipo:'plan', ids:'id=estado;...'} al bot -> plan_acciones.py).
+var PL_ST = {sin: {t: 'Sin hacer', c: '#8b90a3'}, hecha: {t: 'Hecha', c: '#ffb43d'}, programada: {t: 'Programada', c: '#5b8cff'}, subida: {t: 'Subida', c: '#35d88f'}};
+var PL_ORD = ['sin', 'hecha', 'programada', 'subida'];
+var PL_MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+var PL_DS = ['lun','mar','mié','jue','vie','sáb','dom'];
+var plVista = 'semana', plRef = null, plCambio = {}, plGuardado = {};
+function plD(iso){ var p = iso.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+function plIso(d){ return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+function plMas(iso, n){ var d = plD(iso); d.setDate(d.getDate() + n); return plIso(d); }
+function plLunes(iso){ var d = plD(iso), w = (d.getDay() + 6) % 7; d.setDate(d.getDate() - w); return plIso(d); }
+function plEst(x){ var c = plCambio[x.id] || plGuardado[x.id]; return c ? c.a : x.e; }
+function plMapa(){ var P = D && D.semana && D.semana.plan, m = {}; ((P && P.dias) || []).forEach(function(d){ m[d.f] = d; }); return m; }
+function plLimpia(){
+  var M = plMapa(), por = {}; Object.keys(M).forEach(function(f){ M[f].p.forEach(function(x){ por[x.id] = x; }); });
+  Object.keys(plGuardado).forEach(function(k){ var g = plGuardado[k], x = por[k]; if (Date.now() - g.t > 15 * 60000 || !x || x.e === g.a) delete plGuardado[k]; });
 }
-function plLimpia(){   // lo guardado que ya trae el dato nuevo (o de hace más de 15 min) deja de hacer falta
-  var P = D && D.semana && D.semana.plan, vistos = {}; if (!P || !P.semanas) return;
-  P.semanas.forEach(function(s){ s.filas.forEach(function(f){ f.cel.forEach(function(c){ c.forEach(function(x){ vistos[x.id] = x; }); }); }); });
-  Object.keys(plGuardado).forEach(function(k){ var g = plGuardado[k], x = vistos[k];
-    if (Date.now() - g.t > 15 * 60000 || !x || (g.a === 'hecho') === (x.e === 'hecho')) delete plGuardado[k]; });
+function plCuenta(L){ var n = {sin: 0, hecha: 0, programada: 0, subida: 0}; L.forEach(function(x){ n[plEst(x)]++; }); return n; }
+function plLeyenda(L, titulo){
+  var n = plCuenta(L);
+  return '<div class="plley2"><span class="plt2">' + esc(titulo) + ': <b>' + L.length + '</b></span>' + PL_ORD.map(function(k){
+    return '<span class="plst" style="--sc:' + PL_ST[k].c + '"><i></i>' + PL_ST[k].t + ' <b>' + n[k] + '</b></span>'; }).join('') + '</div>';
 }
-function plTodas(S){ var L = []; (S.filas || []).forEach(function(f){ f.cel.forEach(function(c, i){ c.forEach(function(x){ L.push({x: x, f: f, i: i}); }); }); }); return L; }
+function plRes(){   // resumen de la cabecera plegada
+  var P = D && D.semana && D.semana.plan; if (!P || !P.dias) return '';
+  var M = plMapa(), h = M[P.hoy], L = [], lu = plLunes(P.hoy);
+  for (var i = 0; i < 7; i++) { var d = M[plMas(lu, i)]; if (d) L = L.concat(d.p); }
+  var n = plCuenta(L.filter(function(x){ return x.id.slice(0, 10) >= P.hoy; }));
+  return (h && h.p.length ? 'hoy ' + h.p.length + ' publicaci' + (h.p.length > 1 ? 'ones' : 'ón') + ' · ' : '') + (n.sin ? '<b>' + n.sin + ' sin hacer</b> esta semana' : 'semana al día');
+}
 function planHTML(){
   var P = D && D.semana && D.semana.plan; if (!P) return '';
-  if (P.error) return '<div class="plav rojo">La semana de BOAFE no se ha podido montar: ' + esc(P.error) + '</div>';
+  if (P.error) return '<div class="plav rojo">Las publicaciones de BOAFE no se han podido montar: ' + esc(P.error) + '</div>';
+  if (!P.dias) return '';
   plLimpia();
-  var SS = P.semanas || [], S = SS[plSem] || SS[0] || {}, PC = P.personas || {}, h = '<div class="pl' + (plQuien ? ' filtro' : '') + '">';
-  h += '<div class="plsw"><button type="button" data-plsem="0" class="' + (plSem === 0 ? 'on' : '') + '">Esta semana</button>' +
-    '<button type="button" data-plsem="1" class="' + (plSem === 1 ? 'on' : '') + '">La que viene</button><span class="sep"></span>' +
-    [['', 'Las dos'], ['Tere', 'Tere'], ['Paloma', 'Paloma']].map(function(q){ return '<button type="button" data-plq="' + q[0] + '" class="' + (plQuien === q[0] ? 'on' : '') + '"' +
-      (q[0] ? ' style="' + (plQuien === q[0] ? 'background:' + PC[q[0]] + ';border-color:' + PC[q[0]] : 'border-color:' + PC[q[0]]) + '"' : '') + '>' + q[1] + '</button>'; }).join('') + '</div>';
-  var T0 = plTodas(SS[0] || {});
-  // 1. HOY, por persona
-  if (plSem === 0) {
-    var hoyI = (SS[0].dias || []).map(function(d){ return d.hoy; }).indexOf(true);
-    if (hoyI >= 0) {
-      var porQ = {};
-      T0.filter(function(o){ return o.i === hoyI; }).forEach(function(o){ var q = o.x.q || '¿?'; (porQ[q] = porQ[q] || {p: [], s: [], n: 0, h: 0});
-        var hecho = plEst(o.x) === 'hecho'; porQ[q][o.x.k].push((hecho ? '✓ ' : '') + o.f.cn); porQ[q].n++; if (hecho) porQ[q].h++; });
-      var Q = Object.keys(porQ).filter(function(q){ return !plQuien || q === plQuien; });
-      h += '<div class="plhoy">' + (Q.length ? Q.map(function(q){ var o = porQ[q];
-        return '<div class="plp" style="--pc:' + (PC[q] || '#bbb') + '"><b>' + esc(q) + ' · hoy<small class="' + (o.h === o.n ? 'ok' : '') + '">' + o.h + ' de ' + o.n + ' hechas</small></b>' +
-          (o.p.length ? '<div>📤 Publicar: ' + esc(o.p.join(', ')) + '</div>' : '') + (o.s.length ? '<div>⭕ Stories: ' + esc(o.s.join(', ')) + '</div>' : '') + '</div>'; }).join('') :
-        '<div class="plp" style="--pc:#555"><b>Hoy</b><div>Hoy no toca nada' + (plQuien ? ' a ' + esc(plQuien) : '') + '.</div></div>') + '</div>';
+  if (!plRef) plRef = P.hoy;
+  var M = plMapa(), primero = P.dias[0].f, ultimo = P.dias[P.dias.length - 1].f, h = '<div class="pl2">';
+  var citas = {}; (P.citas || []).forEach(function(c){ (citas[c.f] = citas[c.f] || []).push(c); });
+  h += '<div class="plbar"><div class="plsw2"><button type="button" data-plv="mes" class="' + (plVista === 'mes' ? 'on' : '') + '">Mes</button><button type="button" data-plv="semana" class="' + (plVista === 'semana' ? 'on' : '') + '">Semana</button></div>';
+  var L = [], titulo, ant, sig;
+  if (plVista === 'mes') {
+    var r = plD(plRef), m0 = new Date(r.getFullYear(), r.getMonth(), 1), m1 = new Date(r.getFullYear(), r.getMonth() + 1, 0);
+    titulo = PL_MES[m0.getMonth()].charAt(0).toUpperCase() + PL_MES[m0.getMonth()].slice(1) + ' ' + m0.getFullYear();
+    ant = plIso(new Date(r.getFullYear(), r.getMonth() - 1, 1)); sig = plIso(new Date(r.getFullYear(), r.getMonth() + 1, 1));
+    if (plIso(new Date(r.getFullYear(), r.getMonth(), 0)) < primero) ant = ''; if (sig > ultimo) sig = '';
+    h += '<div class="plnav"><button type="button" ' + (ant ? 'data-plir="' + ant + '"' : 'disabled') + '>‹</button><b>' + esc(titulo) + '</b><button type="button" ' + (sig ? 'data-plir="' + sig + '"' : 'disabled') + '>›</button></div>';
+    h += '<button type="button" class="plhoyb" data-plir="' + P.hoy + '">Hoy</button></div>';
+    var cuerpo = '', ini = plLunes(plIso(m0)), f = ini;
+    for (var s = 0; s < 6 && f <= plIso(m1); s++) {
+      var fila = '';
+      for (var i = 0; i < 7; i++) {
+        var dd = M[f], fuera = plD(f).getMonth() !== m0.getMonth(), Lp = dd ? dd.p : [];
+        if (!fuera) L = L.concat(Lp);
+        fila += '<td class="' + (fuera ? 'fuera' : '') + (f === P.hoy ? ' hoy' : '') + '"><span class="pln">' + plD(f).getDate() + ((citas[f] || []).length ? ' 🎬' : '') + '</span><span class="pldots">' +
+          Lp.map(function(x){ return '<i style="background:' + PL_ST[plEst(x)].c + '" title="' + esc(x.cn + ' · ' + PL_ST[plEst(x)].t) + '"></i>'; }).join('') + '</span></td>';
+        f = plMas(f, 1);
+      }
+      cuerpo += '<tr data-plsem="' + plMas(f, -7) + '">' + fila + '</tr>';
     }
+    h += plLeyenda(L, 'Publicaciones del mes');
+    h += '<table class="plmes"><thead><tr>' + PL_DS.map(function(x){ return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>' + cuerpo + '</tbody></table>';
+    h += '<div class="plpie">Toca una semana para verla de cerca.</div>';
+  } else {
+    var lu = plLunes(plRef), dom = plMas(lu, 6), a = plD(lu), b = plD(dom);
+    titulo = a.getDate() + (a.getMonth() !== b.getMonth() ? ' ' + PL_MES[a.getMonth()].slice(0, 3) : '') + ' al ' + b.getDate() + ' ' + PL_MES[b.getMonth()].slice(0, 3);
+    ant = plMas(lu, -7) >= plLunes(primero) ? plMas(lu, -7) : ''; sig = plMas(lu, 7) <= ultimo ? plMas(lu, 7) : '';
+    h += '<div class="plnav"><button type="button" ' + (ant ? 'data-plir="' + ant + '"' : 'disabled') + '>‹</button><b>' + esc(titulo) + '</b><button type="button" ' + (sig ? 'data-plir="' + sig + '"' : 'disabled') + '>›</button></div>';
+    h += '<button type="button" class="plhoyb" data-plir="' + P.hoy + '">Hoy</button></div>';
+    var dias = '';
+    for (var j = 0; j < 7; j++) {
+      var fj = plMas(lu, j), dj = M[fj], Pj = dj ? dj.p : [], Cj = citas[fj] || [], dt = plD(fj);
+      L = L.concat(Pj);
+      var nsin = Pj.filter(function(x){ return plEst(x) === 'sin'; }).length;
+      dias += '<div class="pld' + (fj === P.hoy ? ' hoy' : '') + (fj < P.hoy ? ' pas' : '') + (Pj.length || Cj.length ? '' : ' vac') + '"><h6>' + (fj === P.hoy ? 'Hoy · ' : '') + PL_DS[j] + ' ' + dt.getDate() +
+        '<small>' + (Pj.length ? Pj.length + ' publicaci' + (Pj.length > 1 ? 'ones' : 'ón') + (nsin && fj >= P.hoy ? ' · <b>' + nsin + ' sin hacer</b>' : '') : 'nada sale') + '</small></h6>' +
+        Cj.map(function(c){ return '<div class="plcita' + (c.falta ? ' falta' : '') + '">🎬 ' + (c.hora ? esc(c.hora) + ' · ' : '') + '<b>' + esc(c.cn) + '</b> ' + esc(c.que) + (c.falta ? '<small>Falta confirmar: ' + esc(c.falta) + '</small>' : '') + '</div>'; }).join('') +
+        Pj.map(function(x){ var e = plEst(x);
+          return '<div class="plpub" style="--cc:' + esc(x.col) + '"><div class="plq"><b>' + esc(x.cn) + '</b><small>' + esc(x.q ? 'programa ' + x.q : '') + (x.t ? ' · ' + esc(x.t) : '') + '</small></div>' +
+            '<button type="button" class="plst2' + (plCambio[x.id] ? ' cambia' : '') + '" style="--sc:' + PL_ST[e].c + '" data-pk="' + esc(x.id) + '" title="Toca para pasar al siguiente estado">' + PL_ST[e].t + '</button></div>'; }).join('') + '</div>';
+    }
+    h += plLeyenda(L, 'Publicaciones de la semana');
+    h += '<div class="plsemana">' + dias + '</div>';
+    h += '<div class="plpie">Toca el estado de una publicación para cambiarlo: sin hacer → hecha → programada → subida. Lo que ya pasó sale como subida; lo que Tere marca en el Notion se ve solo.</div>';
   }
-  // 2. Lo que se quedó sin marcar de días pasados
-  var AT = T0.filter(function(o){ return plEst(o.x) === 'atrasado' && (!plQuien || o.x.q === plQuien); });
-  if (AT.length) h += '<div class="plav rojo">🔴 <b>Sin marcar de días pasados (' + AT.length + '):</b> ' + AT.slice(0, 8).map(function(o){
-    return esc(o.f.cn) + ' ' + (o.x.k === 'p' ? 'publicación' : 'stories') + ' (' + esc((SS[0].dias[o.i] || {}).txt || '') + ')'; }).join(' · ') + (AT.length > 8 ? ' · y ' + (AT.length - 8) + ' más' : '') +
-    '. Si ya está hecho, toca la casilla roja.</div>';
-  // 3. Falta confirmar
-  var FA = (P.faltan || []);
-  if (FA.length) h += '<div class="plav amb">❓ <b>Falta confirmar:</b> ' + FA.map(function(x){ var d = x.f.split('-');
-    return esc(x.cn) + ' (' + d[2] + '/' + d[1] + '): ' + esc(x.falta); }).join(' · ') + '</div>';
-  // 4. El tablero
-  var dias = S.dias || [];
-  h += '<table class="plt"><thead><tr><th>' + esc(S.txt || '') + '</th>' + dias.map(function(d){ return '<th class="' + (d.hoy ? 'hoy' : '') + '">' + esc(d.txt) + '</th>'; }).join('') + '</tr></thead><tbody>';
-  if ((S.citas || []).length) {
-    h += '<tr class="gr"><td class="cn">🎬 Grabar<small>van las dos</small></td>' + dias.map(function(d, i){
-      return '<td class="d' + (d.hoy ? ' hoy' : '') + '">' + S.citas.filter(function(c){ return c.d === i; }).map(function(c){
-        return '<span class="plg1' + (c.falta ? ' falta' : '') + '" style="' + (c.falta ? '' : 'color:' + esc(c.col) + ';background:' + esc(c.col) + '22') + '" title="' + esc(c.que + (c.falta ? ' · falta: ' + c.falta : '')) + '">' +
-          (c.hora ? esc(c.hora) + ' ' : '') + '<span class="lg">' + esc(c.cn) + '</span><span class="ct">' + esc(String(c.cn).split(/[ ·]/)[0].slice(0, 8)) + '</span>' + (c.falta ? ' ¿?' : '') + '</span>'; }).join('') + '</td>'; }).join('') + '</tr>';
-  }
-  (S.filas || []).forEach(function(f){
-    h += '<tr><td class="cn" style="--cc:' + esc(f.col) + '"><i></i>' + esc(f.cn) + (f.edita ? '<small>edita ' + esc(f.edita) + '</small>' : '') + '</td>' +
-      f.cel.map(function(c, i){ return '<td class="d' + (dias[i] && dias[i].hoy ? ' hoy' : '') + '">' + c.map(function(x){ var e = plEst(x), ch = !!plCambio[x.id];
-        return '<button type="button" class="pk ' + e + (ch ? ' cambia' : '') + (plQuien && x.q !== plQuien ? ' otra' : '') + '" style="--pc:' + (PC[x.q] || '#bbb') + '" data-pk="' + esc(x.id) + '" title="' +
-          esc(f.cn + ' · ' + (x.k === 'p' ? 'publicación' : 'stories') + ' · ' + (x.q || '¿quién?') + (x.f ? ' · ' + x.f : '') + (x.nota ? ' · ' + x.nota : '')) + '">' +
-          (x.k === 'p' ? 'P' : 'S') + (e === 'hecho' ? '✓' : e === 'atrasado' ? '!' : '') + '</button>'; }).join('') + '</td>'; }).join('') + '</tr>';
-  });
-  h += '</tbody></table>';
-  h += '<div class="plley"><span><button type="button" class="pk" style="--pc:' + PC.Tere + '">P</button>Tere</span><span><button type="button" class="pk" style="--pc:' + PC.Paloma + '">P</button>Paloma</span>' +
-    '<span>P publicación · S stories</span><span><button type="button" class="pk hecho" style="--pc:#c9ccd8">✓</button>hecho</span><span><button type="button" class="pk atrasado">!</button>pasó y sin marcar</span>' +
-    '<span>Toca una casilla para marcarla. Las publicaciones que Tere tiene programadas en el Notion salen hechas solas.</span></div>';
   var nC = Object.keys(plCambio).length;
   if (nC) h += '<div class="plsave"><span>' + nC + ' cambio' + (nC > 1 ? 's' : '') + ' sin guardar</span><button type="button" class="no" id="plNo">Deshacer</button><button type="button" class="si" id="plSi">Guardar</button></div>';
   return h + '</div>';
 }
-function plRes(){   // resumen para la cabecera plegada: lo de hoy
-  var P = D && D.semana && D.semana.plan; if (!P || !P.semanas || !P.semanas[0]) return '';
-  var S = P.semanas[0], hi = (S.dias || []).map(function(d){ return d.hoy; }).indexOf(true); if (hi < 0) return '';
-  var L = plTodas(S).filter(function(o){ return o.i === hi; }), n = L.filter(function(o){ return plEst(o.x) === 'hecho'; }).length;
-  var at = plTodas(S).filter(function(o){ return plEst(o.x) === 'atrasado'; }).length;
-  return L.length ? '<b>hoy ' + n + ' de ' + L.length + '</b>' + (at ? ' · ' + at + ' sin marcar' : '') : '';
-}
 function plPinta(){ try { semanaB(); } catch (e) {} try { inicio(); } catch (e) {} }
-function plBusca(id){ var P = D && D.semana && D.semana.plan, r = null; if (!P) return null;
-  (P.semanas || []).forEach(function(s){ plTodas(s).forEach(function(o){ if (o.x.id === id) r = o.x; }); }); return r; }
+function plBusca(id){ var d = plMapa()[id.slice(0, 10)]; return d ? d.p.filter(function(x){ return x.id === id; })[0] : null; }
 document.addEventListener('click', function(ev){
-  var b = ev.target.closest('[data-plsem],[data-plq],[data-pk],#plNo,#plSi'); if (!b) return;
+  var b = ev.target.closest('[data-plv],[data-plir],[data-plsem],[data-pk],#plNo,#plSi'); if (!b || !b.closest('.pl2')) return;
   ev.stopPropagation(); ev.preventDefault();
-  if (b.hasAttribute('data-plsem')) { plSem = +b.getAttribute('data-plsem'); return plPinta(); }
-  if (b.hasAttribute('data-plq')) { plQuien = b.getAttribute('data-plq'); return plPinta(); }
+  if (b.hasAttribute('data-plv')) { plVista = b.getAttribute('data-plv'); return plPinta(); }
+  if (b.hasAttribute('data-plir')) { plRef = b.getAttribute('data-plir'); return plPinta(); }
+  if (b.hasAttribute('data-plsem')) { plRef = b.getAttribute('data-plsem'); plVista = 'semana'; return plPinta(); }
   if (b.id === 'plNo') { plCambio = {}; return plPinta(); }
   if (b.id === 'plSi') {
     var ids = Object.keys(plCambio).map(function(k){ return k + '=' + plCambio[k].a; }).join(';'), copia = plCambio;
@@ -2745,11 +2755,9 @@ document.addEventListener('click', function(ev){
       plPinta(); });
   }
   var x = plBusca(b.getAttribute('data-pk')); if (!x) return;
-  if (x.e === 'antes') return;
-  if (plNotion(x)) { toast('Esta sale hecha sola: Tere la tiene programada en el Notion (' + esc(x.f.replace(/^Notion:\s*/, '')) + ')'); return; }
-  var quiero = plEst(x) === 'hecho' ? 'quitar' : 'hecho', servidor = x.e === 'hecho' ? 'hecho' : 'quitar';
-  var g = plGuardado[x.id]; delete plGuardado[x.id];
-  if (quiero === servidor && !g) delete plCambio[x.id]; else plCambio[x.id] = {a: quiero};
+  var sig = PL_ORD[(PL_ORD.indexOf(plEst(x)) + 1) % PL_ORD.length];
+  delete plGuardado[x.id];
+  if (sig === x.e) delete plCambio[x.id]; else plCambio[x.id] = {a: sig};
   plPinta();
 }, true);
 var SEM_K = [['grabar','💡','Por grabar'],['editar','✂️','Por editar'],['okey','👀','Esperan tu okey'],['programar','📅','Por programar'],['hecho','✅','Hecho esta semana']];
