@@ -476,6 +476,58 @@ a{color:inherit}
 .plsave button{border:0;border-radius:10px;padding:8px 12px;font-weight:800;font-size:13px;cursor:pointer}
 .plsave .si{background:var(--ok);color:#0d0f15}.plsave .no{background:#ffffff14;color:var(--t)}
 @media (max-width:480px){.plmes td{height:52px;padding:4px}.pldots i{width:7px;height:7px}.plnav b{min-width:100px;font-size:15px}}
+/* 06/12/2026 v2: Clientes y Facturación BOAFE (logos, una fila por cliente, hucha de impuestos) */
+.cf2 .cfkp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 10px}
+.cf2 .cfkp>div{background:#ffffff08;border-radius:14px;padding:10px 12px}.cf2 .cfkp b{display:block;font-size:21px}.cf2 .cfkp span{font-size:11.5px;color:var(--d)}
+.cf2 .cfkp .w b{color:var(--w)}.cf2 .cfkp .v b{color:var(--ok)}
+.cfley{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11.5px;color:var(--d);margin:0 0 8px}.cfley i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}.cfley2{margin-left:auto}
+.cfcab,.cff{display:grid;grid-template-columns:minmax(150px,1.1fr) 1.3fr 104px 140px;gap:10px;align-items:center}
+.cfcab{padding:0 12px 4px 16px;font-size:10.5px;color:var(--d);text-transform:uppercase;letter-spacing:.4px}
+.cff{padding:10px 12px;border-radius:14px;background:#ffffff06;margin-bottom:6px;border-left:4px solid var(--cc);cursor:pointer}
+.cff:hover{background:#ffffff0d}
+.cfnm{display:flex;gap:10px;align-items:center;min-width:0}.cfnm b{font-size:14px}
+.cflg{width:40px;height:40px;border-radius:50%;flex:none;object-fit:cover;border:2px solid var(--cc);background:#fff}
+.cfin{display:grid;place-items:center;background:var(--cc);color:#0d0f15;font-weight:900}
+.cftag{display:inline-block;font-size:10px;font-weight:800;color:#0d0f15;border-radius:6px;padding:1px 6px;margin-left:5px;vertical-align:1px}
+.cfic{display:inline-block;font-size:10.5px;font-weight:700;border-radius:8px;padding:2px 7px;margin:3px 4px 0 0}.cfic.r{background:#ff4f6222;color:#ff9aa6}.cfic.a{background:#ffb43d22;color:#ffd08a}
+.cfbar{display:flex;height:10px;border-radius:6px;overflow:hidden;background:#ffffff10}.cfbar i{display:block;height:100%}
+.cfbt{font-size:11.5px;color:var(--d);margin-top:4px}.cfbt b{color:var(--t)}
+.cfp7{font-size:13px;font-weight:700}.cfp7 small{display:block;font-weight:400;font-size:11px;color:var(--d)}.cfp7.r{color:#ff8a96}.cfp7.v{color:var(--ok)}
+.cfgr{font-size:12.5px;line-height:1.35}.cfgr small{display:block;color:var(--d);font-size:11px}.cfam{color:var(--w)!important}
+.cfdet{display:none;grid-column:1/-1;font-size:12.5px;color:#c9ccd8;line-height:1.6;border-top:1px solid var(--l);padding-top:8px;margin-top:2px}.cff.on .cfdet{display:block}.cfdet b{color:var(--t)}
+.cffi{margin-top:6px;background:#ffffff10;border:1px solid var(--l);color:var(--t);border-radius:10px;padding:5px 11px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.cfotros{font-size:12px;color:var(--d);margin-top:10px;line-height:1.6}.cfotros b{color:var(--t)}
+.fd2 .fdci{background:linear-gradient(135deg,#2a1b26,#171a23);border:1px solid #ff7eb340;border-radius:18px;padding:16px;margin-bottom:12px}
+.fdci h3{margin:0 0 2px;font-size:13px;color:var(--boafe);letter-spacing:.6px;text-transform:uppercase}.fdbig{font-size:30px;font-weight:800;margin:4px 0}.fdci p{margin:0;color:#c9ccd8;font-size:13px}
+.fdtl{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin:18px 4px 4px}
+.fdtl:before{content:"";position:absolute;left:12%;right:12%;top:9px;height:3px;background:#ffffff1a;border-radius:3px}
+.fdtl .st{text-align:center;position:relative;font-size:11.5px;color:var(--d)}.fdtl .st i{display:block;width:21px;height:21px;border-radius:50%;margin:0 auto 6px;background:#2b2f3c;border:3px solid #1d1a22;position:relative}
+.fdtl .st.hecho i{background:var(--ok)}.fdtl .st.ahora i{background:var(--boafe);box-shadow:0 0 0 4px #ff7eb340}.fdtl .st b{display:block;color:var(--t);font-size:12.5px}
+.fdok{background:#123224;border:1px solid #35d88f40;color:#9ff0c8;border-radius:12px;padding:9px 12px;font-size:13px;margin-bottom:12px}
+.fdmal{background:#3a1d22;border:1px solid #ff4f6255;color:#ffb3bd;border-radius:12px;padding:9px 12px;font-size:13px;margin-bottom:12px}.fdmal span{cursor:pointer;text-decoration:underline}
+.fdtab,.fdtq{width:100%;border-collapse:collapse;font-size:13px}
+.fdtab th,.fdtq th{font-size:10.5px;color:var(--d);text-transform:uppercase;letter-spacing:.4px;text-align:left;padding:4px 6px;font-weight:700}
+.fdtab td{padding:9px 6px;border-top:1px solid #ffffff0c;vertical-align:middle}.fdtab tr[data-dnc]{cursor:pointer}.fdtab tr[data-dnc]:hover td{background:#ffffff08}
+.fdtab .n{text-align:right;font-weight:700;white-space:nowrap}.fdtab small{display:block;color:var(--d);font-size:11px}.fdtab small.w{color:var(--w)}.fdtab small.v{color:var(--ok)}.fdtab small.r{color:#ff8a96}
+.fdtab tr.tot td{font-weight:800;border-top:2px solid var(--l)}.fdd{color:var(--d)}
+.fdlg{width:24px;height:24px;border-radius:50%;vertical-align:middle;margin-right:7px;object-fit:cover;background:#fff}
+.fdimp{background:#ffffff06;border:1px solid var(--l);border-radius:16px;padding:14px;margin:12px 0}
+.fdimp h3{margin:0 0 8px;font-size:14px}.fdimp .r{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:7px 0;border-top:1px solid #ffffff0a}
+.fdimp .r small{display:block;color:var(--d);font-size:11px;margin-top:1px}.fdimp .r>b{white-space:nowrap}.fdimp .r.m>b{color:#ff9aa6}
+.fdimp .r.fin{border-top:2px solid var(--l);padding-top:9px}.fdimp .r.fin>b{color:var(--ok);font-size:18px}.fdq{color:var(--t);font-size:14px}
+.fdhu{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.fdhu div{background:#2a2414;border:1px solid #ffb43d44;border-radius:12px;padding:10px}.fdhu b{display:block;font-size:19px;color:var(--w)}.fdhu span{font-size:11.5px;color:#d9c9a3}
+.fdtq td{padding:7px 6px;border-top:1px solid #ffffff0c;text-align:right;white-space:nowrap}.fdtq td:first-child,.fdtq th:first-child{text-align:left;white-space:normal}.fdtq th{text-align:right}
+.fdtq td small{display:block;color:var(--d);font-size:10.5px;white-space:normal}.fdtq tr.ya td{background:#ffb43d12}
+.fdgh{display:flex;justify-content:space-between;align-items:center;margin:16px 0 4px}
+.fdsw{display:inline-flex;background:#ffffff0d;border:1px solid var(--l);border-radius:999px;padding:3px}.fdsw button{border:0;background:transparent;color:var(--d);font-weight:800;font-size:12px;padding:5px 12px;border-radius:999px;cursor:pointer;font-family:inherit}.fdsw button.on{background:#c9ccd8;color:#0d0f15}
+.fdch{position:relative;display:flex;align-items:flex-end;gap:8px;height:180px;padding:20px 4px 0;border-bottom:1px solid var(--l)}
+.fdch .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}.fdch .col[data-dnm]{cursor:pointer}
+.fdch .v{font-size:11px;font-weight:800;margin-bottom:4px}.fdch .b{width:66%;max-width:54px;border-radius:7px 7px 2px 2px;background:#ff7eb3}
+.fdch .b.prev{background:repeating-linear-gradient(45deg,#ff7eb366 0 6px,#ff7eb322 6px 12px);border:1px dashed #ff7eb3;border-radius:7px 7px 0 0}
+.fdch .b.prev+.b{border-radius:0 0 2px 2px}
+.fdlab{display:flex;gap:8px;padding:6px 4px 0}.fdlab div{flex:1;text-align:center;font-size:12px;font-weight:700}.fdlab small{display:block;font-weight:400;font-size:10.5px;color:var(--d)}.fdlab small.v{color:var(--ok)}.fdlab small.w{color:var(--w)}
+.f-boafe section[data-plg="semanaB"]>.plg-h .plg-f{display:none}
+@media (max-width:640px){.cfcab{display:none}.cff{grid-template-columns:1fr 1fr}.cf2 .cfkp b{font-size:17px}.cfley2{margin-left:0}.fdtab{font-size:12px}.fdlg{display:none}}
 </style>
 <style id="inicio-css">
 /* ===== 🏠 INICIO y 🏢 LA OFICINA (04/12/2026 02:15, Sergio: «una vista principal más general... y al meternos en cada empresa, el detalle») ===== */
@@ -1599,26 +1651,70 @@ function clbFila(x, i){
     (l.length ? '<div class="clbl">' + l.join(' · ') + '</div>' : '') +
     (x.avisos || []).map(function(a){ return '<div class="clbx">' + esc(a) + '</div>'; }).join('') + '</div>';
 }
+// ---------- 🎯 CLIENTES BOAFE v2 (06/12/2026, Sergio: «mejor estructurado y organizado», con logos). Una fila por cliente, lo más urgente
+// arriba: cómo va el mes en el calendario de publicaciones (mismos colores), cuántas de los próximos 7 días están listas y la próxima
+// grabación; papeles (contrato, SEPA) en la misma fila. Tocar = se despliega el detalle; «Ficha completa» abre la de siempre (clbAbre).
+var CF_ST = {subida: '#35d88f', programada: '#5b8cff', hecha: '#ffb43d'};
+function cfLoc(d){ return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
+function cfDia(iso){ var p = iso.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]); return ['dom','lun','mar','mié','jue','vie','sáb'][d.getDay()] + ' ' + d.getDate() + '/' + (d.getMonth() + 1); }
+function cfDatos(){   // por cliente: estados del mes, próximos 7 días y la primera sin hacer, sacado del calendario de publicaciones
+  var P = ((D.semana || {}).plan) || {}, hoy = cfLoc(new Date()), mes = hoy.slice(0, 7), h7 = new Date(); h7.setDate(h7.getDate() + 6); h7 = cfLoc(h7);
+  var R = {};
+  (P.dias || []).forEach(function(d){ (d.p || []).forEach(function(x){
+    var r = R[x.cn] || (R[x.cn] = {cn: x.cn, col: x.col, q: x.q, mes: {sin: 0, hecha: 0, programada: 0, subida: 0}, n7: 0, l7: 0, prox: ''});
+    var e = 'sin'; try { e = plEst(x); } catch (er) { e = x.e; } if (!PL_ST[e]) e = 'sin';
+    if (d.f.slice(0, 7) === mes) r.mes[e]++;
+    if (d.f >= hoy && d.f <= h7) { r.n7++; if (e !== 'sin') r.l7++; else if (!r.prox) r.prox = d.f; }
+  }); });
+  return {R: R, citas: P.citas || [], hoy: hoy};
+}
+var cfAb = {};
 function clientesB(){
   var el = $('clientesB'); if (!el) return;
   var X = D && D.clientes;
   if (!X || !X.items || filtroEstado || (filtro !== 'todo' && filtro !== 'boafe')) { el.innerHTML = ''; return; }
-  var k = X.cifras || {}, I = X.items;
-  var act = I.filter(function(x){ return x.grupo === 'activo'; }), resto = I.filter(function(x){ return x.grupo !== 'activo'; });
-  var cob = k.cobros || [], cobSum = cob.reduce(function(a, c){ return a + (parseInt(String(c.total).replace(/\./g, ''), 10) || 0); }, 0);
-  var h = '<div class="clb"><div class="bh"><span class="pt" style="background:var(--boafe)"></span><h2>🎯 Clientes BOAFE</h2><small>' + esc(k.mes) + ' · día ' + k.dia + ' de ' + k.dias_mes + '</small></div>' +
-    '<div class="clbk"><div><b>' + k.activos + '</b><span>clientes activos</span></div>' +
-    '<div class="din"><b>' + clbEur(k.fijo_mes) + '</b><span>al mes comprometido' + (k.tere_mes ? ' (+' + clbEur(k.tere_mes) + ' que cobra Tere)' : '') + (k.variables && k.variables.length ? ' · ' + esc(k.variables.join(', ')) + ' por show' : '') + '</span></div>' +
-    '<div class="' + (k.faltan ? '' : 'bien') + '"><b>' + k.faltan + '</b><span>piezas que faltan este mes</span></div>' +
-    '<div class="' + (cob.length ? 'mal' : 'bien') + '"><b>' + (cob.length ? clbEur(cobSum) : '0') + '</b><span>' + (cob.length ? 'sin cobrar: ' + esc(cob.map(function(c){ return c.cliente; }).join(', ')) : 'todo cobrado') + '</span></div></div>' +
-    ((k.sepa && k.sepa.length) || (k.sin_contrato && k.sin_contrato.length) ? '<div class="clbav">' +
-      (k.sepa && k.sepa.length ? '🏦 SEPA firmada por ' + esc(k.sepa.join(' y ')) + ', pero sin el identificador de acreedor del banco no se puede cargar.' : '') +
-      (k.sin_contrato && k.sin_contrato.length ? (k.sepa && k.sepa.length ? '<br>' : '') + '📄 Sin contrato firmado que conste: ' + esc(k.sin_contrato.join(', ')) + '.' : '') + '</div>' : '') +
-    act.map(clbFila).join('');
-  if (resto.length) h += clbTodo ? resto.map(clbFila).join('') + '<button class="mas" id="clbMenos">Recoger</button>' :
-    '<button class="mas" id="clbMas">Ver ' + resto.length + ' más (propuestas y trabajos puntuales)</button>';
-  el.innerHTML = h + '</div>';
+  var k = X.cifras || {}, LG = X.logos || {}, Q = cfDatos(), R = Q.R, hoy = Q.hoy;
+  var byN = {}; X.items.forEach(function(x){ byN[x.nombre] = x; });
+  var nombres = Object.keys(R), tot7 = 0, list7 = 0, nPap = 0;
+  var filas = nombres.map(function(n){
+    var c = R[n], it = byN[n] || {}, m = c.mes, tot = m.sin + m.hecha + m.programada + m.subida;
+    tot7 += c.n7; list7 += c.l7;
+    var av = (it.avisos || []).filter(function(a){ return /SEPA|contrato/i.test(a); }).map(function(a){ return /SEPA/.test(a) ? ['a', '🏦 SEPA sin poder cargar'] : ['r', '📄 Sin contrato firmado']; });
+    nPap += av.length;
+    var cita = Q.citas.filter(function(x){ return x.cn === n && x.f >= hoy; }).sort(function(a, b){ return a.f < b.f ? -1 : 1; })[0], g = it.grab || {};
+    var grab = cita ? '<b>' + cfDia(cita.f) + (cita.hora ? ' · ' + esc(cita.hora) : '') + '</b>' + (cita.falta ? '<small class="cfam">' + esc(cita.falta) + '</small>' : '<small>' + esc(cita.que || '') + '</small>') :
+      (g.ult ? '<span>última ' + esc(g.ult) + '</span>' + (+hoy.slice(8) >= 15 ? '<small class="cfam">la del mes que viene, sin fecha</small>' : '<small>la siguiente, la penúltima semana</small>') : '<span class="cfam">sin grabación apuntada</span>');
+    var obj = (it.objs || []).filter(function(o){ return o.obj; })[0];
+    var det = '<b>Cuota:</b> ' + esc(it.precio || 'sin dato') + '<br><b>Lo pactado:</b> ' + (obj ? esc(obj.obj + ' ' + obj.que) + ' al mes' : 'sin número escrito en el contrato') +
+      '<br><b>' + esc(k.mes || 'Este mes') + ' en el calendario:</b> ' + tot + ' publicaciones · ' + m.subida + ' subidas, ' + m.programada + ' programadas, ' + m.hecha + ' hechas, ' + m.sin + ' sin hacer' +
+      (g.material ? '<br><b>Último material:</b> ' + esc(g.material) : '') + (it.siguiente ? '<br><b>Lo siguiente:</b> ' + esc(it.siguiente) : '') +
+      (it.id ? '<br><button class="cffi" data-clb="' + esc(it.id) + '">Ficha completa ›</button>' : '');
+    var urg = (c.n7 - c.l7) * 10 + av.length, on = !!cfAb[n];
+    return {u: urg, h: '<div class="cff' + (on ? ' on' : '') + '" data-cfn="' + esc(n) + '" style="--cc:' + c.col + '"><div class="cfnm">' +
+      (LG[n] ? '<img class="cflg" src="' + LG[n] + '" alt="">' : '<span class="cflg cfin">' + esc(n.slice(0, 1)) + '</span>') + '<div><b>' + esc(n) + '</b><span class="cftag" style="background:' + (c.q === 'Tere' ? '#5ec8e5' : '#ff8fc7') + '">' + esc(c.q || '') + '</span>' +
+      (av.length ? '<div>' + av.map(function(a){ return '<span class="cfic ' + a[0] + '">' + a[1] + '</span>'; }).join('') + '</div>' : '') + '</div></div>' +
+      '<div class="cfmes"><div class="cfbar">' + ['subida', 'programada', 'hecha'].map(function(s){ return '<i style="width:' + (tot ? 100 * m[s] / tot : 0) + '%;background:' + CF_ST[s] + '"></i>'; }).join('') + '</div>' +
+      '<div class="cfbt"><b>' + m.subida + '</b> de ' + tot + ' subidas' + (obj ? ' · contrato: ' + obj.obj + ' al mes' + (tot > obj.obj ? ' · <span class="cfam">el calendario tiene ' + (tot - obj.obj) + ' más</span>' : '') : '') + '</div></div>' +
+      '<div class="cfp7 ' + (c.n7 && !c.l7 ? 'r' : c.l7 === c.n7 ? 'v' : '') + '">' + (c.n7 ? c.l7 + ' de ' + c.n7 + ' listas' : 'nada en 7 días') + '<small>' + (c.prox ? 'la 1.ª sin hacer: ' + cfDia(c.prox) : c.n7 ? 'todo listo' : '') + '</small></div>' +
+      '<div class="cfgr">' + grab + '</div><div class="cfdet">' + det + '</div></div>'};
+  }).sort(function(a, b){ return b.u - a.u; });
+  var otros = X.items.filter(function(x){ return !R[x.nombre]; }), grp = function(g){ return otros.filter(function(x){ return x.grupo === g; }).map(function(x){ return esc(x.nombre); }); };
+  var o = [], pa = grp('activo'), ot = grp('otro'), pr = grp('propuesta');
+  if (pa.length) o.push('<b>Sin publicaciones en el calendario:</b> ' + pa.join(', '));
+  if (ot.length) o.push('<b>Puntuales o de favor:</b> ' + ot.join(', '));
+  if (pr.length) o.push('<b>Propuestas:</b> ' + pr.join(', '));
+  el.innerHTML = '<div class="clb cf2"><div class="cfkp"><div><b>' + nombres.length + '</b><span>clientes publicando</span></div>' +
+    '<div class="' + (list7 < tot7 ? 'w' : 'v') + '"><b>' + list7 + ' de ' + tot7 + '</b><span>publicaciones de los próximos 7 días ya listas</span></div>' +
+    '<div class="' + (nPap ? 'w' : 'v') + '"><b>' + nPap + '</b><span>papeles por resolver (contratos, SEPA)</span></div></div>' +
+    '<div class="cfley"><span><i style="background:#35d88f"></i>subida</span><span><i style="background:#5b8cff"></i>programada</span><span><i style="background:#ffb43d"></i>hecha</span><span><i style="background:#ffffff22"></i>sin hacer</span><span class="cfley2">lo más urgente arriba · toca un cliente para ver más</span></div>' +
+    '<div class="cfcab"><div>Cliente</div><div>' + esc(k.mes || 'Este mes') + '</div><div>Próx. 7 días</div><div>Grabación</div></div>' +
+    filas.map(function(f){ return f.h; }).join('') + (o.length ? '<div class="cfotros">' + o.join(' · ') + '</div>' : '') + '</div>';
 }
+document.addEventListener('click', function(ev){
+  if (ev.target.closest('.cffi')) return;
+  var x = ev.target.closest('[data-cfn]'); if (!x) return;
+  var n = x.getAttribute('data-cfn'); cfAb[n] = !cfAb[n]; x.classList.toggle('on', cfAb[n]);
+});
 function clbAbre(id){
   var X = (D && D.clientes) || {}, k = X.cifras || {}, x = (X.items || []).filter(function(y){ return y.id === id; })[0]; if (!x) return;
   var s = CLBS[x.semaforo];
@@ -1712,59 +1808,77 @@ function dnChart(M){
   return '<div class="dnlg"><span><i style="background:' + DN_F + '"></i>Facturado</span><span><i style="background:' + DN_C + '"></i>Cobrado (de lo facturado ese mes)</span></div>' +
     '<div class="dnch" id="dnch">' + s + '<div class="dntip" id="dntip"></div></div>';
 }
+// ---------- 💶 FACTURACIÓN BOAFE v2 (06/12/2026, Sergio: «mejor estructurado», restar el IRPF y decirle a Paloma lo que tiene que
+// apartar por mes y por trimestre). De arriba abajo: el mes en una línea de tiempo · ¿nos deben algo? · tabla por cliente · lo que entra,
+// lo que hay que apartar (IVA e IRPF) y lo que queda · lo que se paga cada trimestre · gráfica por trimestre o por mes.
+// Datos: modulos/boafe_dinero.py (CONTABILIDAD.md, «Hucha de impuestos» incluida). Es una guía para apartar: lo que vale es lo de Asserpyme.
+var fdVista = 'trim';
+function fdRet(I){ if (!I) return 7; var p = (I.ret_desde || '').split('/'); return p.length === 3 && new Date() >= new Date(+p[2], +p[1] - 1, +p[0]) && I.ret_nueva ? I.ret_nueva : (I.ret || 7); }
 function dineroB(){
   var el = $('dineroB'); if (!el) return;
   var Z = D && D.dinero;
   if (!Z || filtroEstado || (filtro !== 'todo' && filtro !== 'boafe')) { el.innerHTML = ''; return; }
-  var cab = '<div class="dn"><div class="bh"><span class="pt" style="background:var(--boafe)"></span><h2>💶 Facturación BOAFE</h2><small>' +
-    (Z.mes ? esc(Z.mes) + ' · día ' + Z.dia + ' de ' + Z.dias_mes + ' · sin IVA' : '') + '</small></div>';
-  if (Z.error) { el.innerHTML = cab + '<div class="vacio">' + esc(Z.error) + '</div></div>'; return; }
-  var prev = Z.previsto || 0, pc = prev ? Math.min(100, 100 * (Z.cobrado || 0) / prev) : 0, pf = prev ? Math.min(100, 100 * (Z.facturado || 0) / prev) : 0;
-  var P = Z.pendientes || [], pSum = P.reduce(function(a, p){ return a + (p.base || 0); }, 0), venc = P.filter(function(p){ return p.vencida; }).length;
-  var E = Z.entrado || {}, EF = E.facturas || [], C = Z.clientes || [], G = Z.gastos;
-  var h = cab + '<div class="dnh"><div class="dnh1"><div><span class="dnl">Cobrado de ' + esc(Z.mes) + '</span><b class="dnbig">' + dnE(Z.cobrado) + '</b>' +
-    '<span class="dnde">de ' + dnE(prev) + ' que toca cobrar este mes' + ((Z.variables || []).length ? ' (+ ' + esc(dnY(Z.variables)) + ')' : '') + '</span></div>' +
-    '<div class="dnpct">' + Math.round(pc) + ' %</div></div>' +
-    '<div class="dnbar"><i class="f" style="width:' + pf + '%"></i><i class="c" style="width:' + pc + '%"></i></div>' +
-    '<div class="dnley"><span><i class="c"></i>cobrado</span><span><i class="f"></i>facturado sin cobrar</span><span><i class="p"></i>falta por facturar</span></div>' +
-    '<div class="dnk"><div><b>' + dnE(prev) + '</b><span>a cobrar este mes (cuotas de contrato)</span></div>' +
-    '<div><b>' + dnE(Z.facturado) + '</b><span>facturado este mes</span></div>' +
-    '<div class="' + (venc ? 'mal' : P.length ? 'w' : '') + '"><b>' + dnE(pSum) + '</b><span>' + (P.length ? P.length + ' factura' + (P.length > 1 ? 's' : '') + ' sin cobrar' + (venc ? ' · fuera de plazo' : '') : 'pendiente: nada sin cobrar') + '</span></div></div>' +
-    (EF.length ? '<div class="dnent">Entró este mes: <b>' + dnE(E.base) + '</b> de las facturas de ' + esc(dnY(EF.map(function(f){ return f.de; }).filter(function(v, i, a){ return a.indexOf(v) === i; }))) +
-      ' (' + esc(dnY(EF.map(function(f){ return f.cliente; }))) + '), ' + dnE(E.total) + ' en cuenta.</div>' : '') + '</div>';
-  if (P.length) h += '<div class="dnsec">Sin cobrar</div>' + P.map(function(p){
-    return '<div class="dnc ' + (p.vencida ? 'r' : 'w') + '" data-dnp="' + p.n + '"><i class="pt"></i><div class="tx"><b>' + esc(p.cliente) + '</b><span>factura ' + p.n + ' del ' + esc(p.fecha) + ' · vence ' + esc(p.vence) + '</span></div>' +
-      '<div class="im"><b>' + dnE(p.base) + '</b><small class="' + (p.vencida ? 'r' : '') + '">' + (p.vencida ? 'fuera de plazo' : 'por cobrar') + (p.total != null ? ' · ' + dnE(p.total) + ' en cuenta' : '') + '</small></div></div>'; }).join('');
-  if (C.length) {
-    var falta = C.filter(function(c){ return c.estado !== 'cobrado'; }).length;
-    h += '<div class="dnsec">Cobros de ' + esc(Z.mes) + '<small>' + (falta ? falta + ' por cobrar' : 'todo cobrado') + '</small></div>' + C.map(function(c, i){
-      var cls = c.estado === 'cobrado' ? 'ok' : c.vencido ? 'r' : c.aviso ? 'w' : '';
-      return '<div class="dnc ' + cls + '" data-dnc="' + i + '" style="animation-delay:' + (i * 35) + 'ms"><i class="pt"></i><div class="tx"><b>' + esc(c.cliente) + '</b>' +
-        '<span>' + esc(c.que) + ' ' + esc(c.cuando) + ' · ' + esc(c.forma) + '</span>' + (c.aviso ? '<em>⚠ ' + esc(c.aviso) + '</em>' : '') + '</div>' +
-        '<div class="im"><b>' + (c.base != null ? dnE(c.base) : 'sin dato') + '</b><small class="' + (c.vencido ? 'r' : '') + '">' + dnEst(c) + '</small></div></div>'; }).join('');
-    var nota = [];
-    if ((Z.variables || []).length) nota.push(esc(dnY(Z.variables)) + ' va por espectáculo: suma cuando se le facture.');
-    if ((Z.tere || []).length) nota.push(esc(dnY(Z.tere.map(function(t){ return t.cliente + (t.base ? ' (' + dnE(t.base) + ')' : ''); }))) + ' los cobra Tere directamente: no entran aquí.');
-    if (nota.length) h += '<p class="dnnota">' + nota.join(' ') + '</p>';
+  if (Z.error) { el.innerHTML = '<div class="dn"><div class="vacio">' + esc(Z.error) + '</div></div>'; return; }
+  var C = Z.clientes || [], prev = Z.previsto || 0, P = Z.pendientes || [], LG = (D.clientes || {}).logos || {}, I = Z.impuestos, h = '<div class="dn fd2">';
+  var facturado = C.length && C.every(function(c){ return c.estado !== 'por facturar'; }), cobrado = C.length && C.every(function(c){ return c.estado === 'cobrado'; });
+  var est = function(n){ return n === 0 ? 'hecho' : n === 1 ? (facturado ? 'hecho' : Z.dia >= 20 ? 'ahora' : '') : n === 2 ? (cobrado ? 'hecho' : facturado ? 'ahora' : '') : ''; };
+  h += '<div class="fdci"><h3>' + esc(Z.mes) + '</h3><div class="fdbig">' + dnE(prev) + '</div><p>a cobrar este mes de ' + C.length + ' clientes' + ((Z.variables || []).length ? ' (+ ' + esc(dnY(Z.variables)) + ' si hay espectáculo)' : '') + ' · cobrado ' + dnE(Z.cobrado || 0) + '</p>' +
+    '<div class="fdtl"><div class="st hecho"><i></i><b>1 ' + esc(Z.mes.slice(0, 3)) + '</b>empieza el mes</div>' +
+    '<div class="st ' + (facturado ? 'hecho' : 'ahora') + '"><i></i><b>Hoy, ' + Z.dia + '</b>' + (facturado ? 'facturado' : 'trabajando') + '</div>' +
+    '<div class="st ' + est(1) + '"><i></i><b>20 ' + esc(Z.mes.slice(0, 3)) + '</b>se facturan las ' + C.length + '</div>' +
+    '<div class="st ' + est(2) + '"><i></i><b>28-' + Z.dias_mes + ' ' + esc(Z.mes.slice(0, 3)) + '</b>se cobra</div></div></div>';
+  if (P.length) h += '<div class="fdmal">⚠️ <b>Nos deben ' + dnE(P.reduce(function(a, p){ return a + (p.base || 0); }, 0)) + ':</b> ' + P.map(function(p){ return '<span data-dnp="' + p.n + '">' + esc(p.cliente) + ' (factura ' + p.n + (p.vencida ? ', fuera de plazo' : '') + ')</span>'; }).join(', ') + '</div>';
+  else { var E = Z.entrado || {}, EF = E.facturas || [], ant = (Z.meses || []).filter(function(m){ return m.fact; }).slice(-2)[0];
+    h += '<div class="fdok">✓ <b>Nadie nos debe nada.</b>' + (ant && ant.cob != null && ant.cob >= ant.fact ? ' ' + esc(BC_MES[ant.m - 1] || ant.mes).replace(/^./, function(c){ return c.toUpperCase(); }) + ' cobrado entero (' + dnE(ant.fact) + ').' : '') +
+      (EF.length ? ' Lo último entró el ' + esc(EF[EF.length - 1].cobrada) + ' (' + esc(dnY(EF.map(function(f){ return f.cliente; }).filter(function(v, i, a){ return a.indexOf(v) === i; }))) + ').' : '') + '</div>'; }
+  h += '<table class="fdtab"><thead><tr><th>Cliente</th><th>Cómo paga</th><th>Factura</th><th class="n">Cuota</th></tr></thead><tbody>' + C.map(function(c, i){
+    var fa = (c.facturas || []).length ? c.facturas.map(function(f){ return 'nº ' + f.n; }).join(', ') + '<small class="' + (c.estado === 'cobrado' ? 'v' : c.vencido ? 'r' : '') + '">' + (c.estado === 'cobrado' ? '✓ cobrada' : c.vencido ? 'fuera de plazo' : 'sin cobrar') + '</small>' : '<span class="fdd">el 20</span>';
+    return '<tr data-dnc="' + i + '"><td>' + (LG[c.cliente] ? '<img class="fdlg" src="' + LG[c.cliente] + '" alt="">' : '') + '<b>' + esc(c.cliente) + '</b>' + (c.aviso ? '<small class="w">⚠ ' + esc(c.aviso) + '</small>' : '') + '</td>' +
+      '<td>' + esc(String(c.forma || '').replace('de momento, ', '')) + '<small>' + esc(c.que === 'cargo' ? 'cargo el ' : 'vence el ') + esc(c.cuando || '') + '</small></td><td>' + fa + '</td><td class="n">' + (c.base != null ? dnE(c.base) : 'sin dato') + '</td></tr>'; }).join('') +
+    '<tr class="tot"><td colspan="3">Total BOAFE</td><td class="n">' + dnE(prev) + '</td></tr></tbody></table>';
+  var nota = []; if ((Z.tere || []).length) nota.push(esc(dnY(Z.tere.map(function(t){ return t.cliente + (t.base ? ' (' + dnE(t.base) + ')' : ''); }))) + ' los cobra Tere directamente: no entran aquí.');
+  if ((Z.variables || []).length) nota.push(esc(dnY(Z.variables)) + ' va por espectáculo.');
+  if (nota.length) h += '<p class="dnnota">' + nota.join(' ') + '</p>';
+  if (I && (I.gastos || []).length) {   // 🧾 lo que entra, lo que hay que apartar y lo que queda
+    var rp = fdRet(I), conIva = C.filter(function(c){ return !/sin IVA/i.test(c.precio_txt || ''); }), bI = conIva.reduce(function(a, c){ return a + (c.base || 0); }, 0);
+    var iva = bI * 0.21, ret = bI * rp / 100, gB = I.gastos.reduce(function(a, g){ return a + g.base; }, 0), gI = I.gastos.reduce(function(a, g){ return a + g.iva; }, 0);
+    var entra = prev + iva - ret, aIva = Math.max(0, iva - gI), aIrpf = Math.max(0, (prev - gB) * 0.2 - ret), queda = entra - aIva - aIrpf - gB - gI;
+    var sinIva = C.filter(function(c){ return /sin IVA/i.test(c.precio_txt || ''); }).map(function(c){ return c.cliente; });
+    var R = function(a, s, b, cl){ return '<div class="r' + (cl || '') + '"><span>' + a + '<small>' + s + '</small></span><b>' + b + '</b></div>'; };
+    var hoyT = new Date(); hoyT.setHours(0, 0, 0, 0);
+    var tq = (I.trims || []).filter(function(t){ var p = t.paga.split('/'); return new Date(+p[2], +p[1] - 1, +p[0]) >= hoyT; })[0];
+    h += '<div class="fdimp"><h3>🧾 ' + esc(Z.mes).replace(/^./, function(c){ return c.toUpperCase(); }) + ': lo que entra, lo que se gasta y lo que hay que apartar</h3>' +
+      R('Entra en la cuenta', dnE(prev) + ' de cuotas + ' + dnE(iva) + ' de IVA' + (sinIva.length ? ' (' + esc(dnY(sinIva)) + ' no lleva)' : '') + ' − ' + dnE(ret) + ' que retienen los clientes (' + rp + ' %)', dnE(entra)) +
+      R('Gastos del mes que se desgrava', esc(I.gastos.map(function(g){ return g.n + ' ' + dnE(g.base + g.iva).replace(' €', ''); }).join(' · ')) + '. Jorge y los anuncios de Meta, cuando los hay.', '− ' + dnE(gB + gI), ' m') +
+      R('Apartar para el IVA (303)', 'el IVA cobrado no es de BOAFE: ' + dnE(iva) + ' menos ' + dnE(gI) + ' del IVA de los gastos', '− ' + dnE(aIva), ' m') +
+      R('Apartar para el IRPF (130 o renta)', '20 % de lo que se gana (' + dnE(prev) + ' − ' + dnE(gB) + ' de gastos) menos lo ya retenido', '− ' + dnE(aIrpf), ' m') +
+      '<div class="r fin"><span><b class="fdq">Le queda de verdad a Paloma</b><small>si se cobra todo</small></span><b>' + dnE(queda) + '</b></div>' +
+      '<div class="fdhu"><div><b>≈ ' + dnE(aIva + aIrpf) + '</b><span>a la hucha de impuestos este mes</span></div>' +
+      (tq ? '<div><b>≈ ' + dnE(tq.iva + tq.irpf) + '</b><span>a pagar el ' + esc(tq.paga) + ' por el ' + esc(tq.q) + ' (IVA ' + dnE(tq.iva) + ' + IRPF ' + dnE(tq.irpf) + ')</span></div>' : '') + '</div>' +
+      '<table class="fdtq"><thead><tr><th>Trimestre</th><th>IVA (303)</th><th>IRPF (130)</th><th>Total</th></tr></thead><tbody>' + (I.trims || []).map(function(t){
+        return '<tr' + (t === tq ? ' class="ya"' : '') + '><td>' + esc(t.q) + '<small>' + esc(t.paga) + ' · ' + esc(t.fuente) + '</small></td><td>' + dnE(t.iva) + '</td><td>' + dnE(t.irpf) + '</td><td><b>' + dnE(t.iva + t.irpf) + '</b></td></tr>'; }).join('') + '</tbody></table>' +
+      '<p class="dnnota">Es una guía para apartar; lo que vale es lo que presente Asserpyme. ' + (I.ret_nueva && rp !== I.ret_nueva ? 'Desde el ' + esc(I.ret_desde) + ' los clientes retienen el ' + I.ret_nueva + ' % en vez del ' + rp + ' %: hay que avisarles. ' : '') + 'Las cifras salen de ' + esc(I.fuente) + '.</p></div>';
   }
-  h += '<div class="dnsec">Gastos fijos y lo que queda</div><div class="dng">';
-  if (G && G.fijos != null) {
-    h += '<div class="dngr"><span>A cobrar este mes</span><b>' + dnE(prev) + '</b></div><div class="dngr m"><span>Gastos fijos al mes</span><b>− ' + dnE(G.fijos) + '</b></div>' +
-      '<div class="dngr t"><span>Queda limpio si se cobra todo</span><b>' + dnE(prev - G.fijos) + '</b></div>' +
-      '<p class="dnnota">Antes de la renta. El IVA no cuenta: es de Hacienda. Gastos fijos: ' + esc((G.partes || []).join(' · ')) + '.' +
-      ((G.fuera || []).length ? ' Aún sin sumar: ' + esc(dnY(G.fuera)) + '.' : '') + '</p>';
-  } else h += '<div class="vacio">Gastos fijos: sin dato.</div>';
-  h += '</div>';
-  if ((Z.meses || []).length) {
-    h += '<div class="dnsec">' + Z.anio + ' mes a mes<small>toca una barra para ver sus facturas</small></div>' + dnChart(Z.meses);
-    var nt = [];
-    if ((Z.trimestres || []).length) nt.push('Enero a junio solo por trimestre (cifras de la gestoría): ' + Z.trimestres.map(function(q){ return q.q + ' ' + dnE(q.ingresos); }).join(' · ') + '.');
-    if (Z.meses.some(function(m){ return m.fact && m.cob == null; })) nt.push('«s/d» = cobrado sin dato: esos meses los cobros no se apuntaban.');
-    if (nt.length) h += '<p class="dnnota">' + nt.join(' ') + '</p>';
-  }
-  if (Z.act) h += '<p class="dnnota">Sale de CONTABILIDAD.md (cambiado ' + esc(cuando(Z.act)) + ') y del contrato de cada cliente. Se pone al día solo en cuanto cambia.</p>';
+  var M = Z.meses || [], cols;
+  if (fdVista === 'trim') {
+    var T = {}; (Z.trimestres || []).forEach(function(t){ T[t.q] = t.ingresos; });
+    var sumQ = function(a, b){ return M.filter(function(m){ return m.m >= a && m.m <= b; }).reduce(function(s, m){ return s + (m.fact || 0); }, 0); };
+    var mesN = new Date().getMonth() + 1, qa = Math.ceil(mesN / 3);
+    cols = [1, 2, 3, 4].map(function(q){ var v = T[q + 'T'] != null && !M.some(function(m){ return m.m > 3 * q - 3 && m.m <= 3 * q && m.fact; }) ? T[q + 'T'] : sumQ(3 * q - 2, 3 * q);
+      var pv = q === qa && !(C.length && C.every(function(c){ return c.estado !== 'por facturar'; })) ? prev : 0;
+      return {t: q + 'T', v: v, p: pv, s: T[q + 'T'] != null && v === T[q + 'T'] ? 'gestoría' : q === qa ? 'con ' + Z.mes + ' previsto' : 'facturas'}; }).filter(function(c){ return c.v || c.p; });
+  } else cols = M.map(function(m, i){ var cur = i === M.length - 1 && !m.fact; return {t: m.mes, v: m.fact || 0, p: cur ? prev : 0, i: i, s: cur ? 'previsto' : m.cob == null ? 'cobro sin apuntar' : m.cob >= m.fact ? 'cobrado ✓' : 'cobrado ' + dnE(m.cob), c: cur ? '' : m.cob == null ? 'w' : 'v'}; });
+  var mx = Math.max.apply(null, cols.map(function(c){ return c.v + c.p; }).concat([1])), anio = cols.reduce(function(s, c){ return s + c.v; }, 0);
+  h += '<div class="fdgh"><b>' + Z.anio + '</b><div class="fdsw"><button data-fdv="trim" class="' + (fdVista === 'trim' ? 'on' : '') + '">Por trimestre</button><button data-fdv="mes" class="' + (fdVista === 'mes' ? 'on' : '') + '">Por mes</button></div></div>' +
+    '<div class="fdch"' + (fdVista === 'mes' ? ' id="dnch"' : '') + '>' + cols.map(function(c){
+      return '<div class="col"' + (c.i != null && c.v ? ' data-dnm="' + c.i + '"' : '') + '><div class="v">' + dnE(c.v + c.p).replace(' €', '') + '</div>' + (c.p ? '<div class="b prev" style="height:' + (100 * c.p / mx) + '%"></div>' : '') + (c.v ? '<div class="b" style="height:' + (100 * c.v / mx) + '%"></div>' : '') + '</div>'; }).join('') +
+    (fdVista === 'mes' ? '<div class="dntip" id="dntip"></div>' : '') + '</div>' +
+    '<div class="fdlab">' + cols.map(function(c){ return '<div>' + esc(c.t) + '<small class="' + (c.c || '') + '">' + esc(c.s) + '</small></div>'; }).join('') + '</div>' +
+    '<p class="dnnota">Facturado en ' + Z.anio + ': <b>' + dnE(anio) + '</b>' + (prev && !facturado ? ' (+ ' + dnE(prev) + ' previstos este mes, rayado)' : '') + '. De enero a junio solo hay el total de cada trimestre (la gestoría). ' +
+    (fdVista === 'mes' ? 'Toca un mes para ver sus facturas.' : '') + (Z.act ? ' Sale de CONTABILIDAD.md (cambiado ' + esc(cuando(Z.act)) + ').' : '') + '</p>';
   el.innerHTML = h + '</div>';
 }
+document.addEventListener('click', function(ev){ var b = ev.target.closest('[data-fdv]'); if (!b) return; fdVista = b.getAttribute('data-fdv'); dineroB(); });
 function dnTabla(F){
   return '<table class="dnt"><tr><th>Nº</th><th>Cliente</th><th>Sin IVA</th><th>En cuenta</th><th>Cobrada</th></tr>' + F.map(function(f){
     return '<tr><td>' + f.n + '</td><td>' + esc(f.cliente || '') + '</td><td>' + dnE(f.base) + '</td><td>' + (f.total != null ? dnE(f.total) : 'sin dato') + '</td><td>' + (f.cobrada ? esc(f.cobrada) : '<span style="color:var(--d)">' + (f.sd ? 's/d' : 'no') + '</span>') + '</td></tr>'; }).join('') + '</table>';
@@ -2337,7 +2451,7 @@ function sergioOrden(){   // 05/12/2026 (Sergio): Inicio = lo común; Inmofalcon
   var eq = pc.querySelector('section[data-plg="equipo"]'), ofp = $('oficina'); if (eq && ofp) ofp.parentNode.appendChild(eq);   // Equipo, dentro de La oficina
   var hb = pc.querySelector('section[data-plg="hoyB"]'); if (hb) hb.style.display = 'none';
   var pz = document.createElement('div'); pz.id = 'pizB'; pc.insertBefore(pz, tabs);
-  var sem = pc.querySelector('section[data-plg="semanaB"]'); if (sem) pc.insertBefore(sem, tabs);
+  var sem = pc.querySelector('section[data-plg="semanaB"]'), enav = $('empNav'); if (sem && enav) enav.parentNode.insertBefore(sem, enav.nextSibling);   // 06/12 (Sergio): el calendario, arriba del todo
   var pb = document.createElement('div'); pb.id = 'probB'; pc.appendChild(pb);
 }
 function pendHTML(){   // 05/12/2026 (Sergio): lo pendiente de cada empresa esta semana; lo hecho se tacha solo
@@ -2644,7 +2758,8 @@ function plgDef(k){
   if (k === 'bloques') return (D.tarjetas || []).some(function(t){ return visible(t) && t.empresa !== 'bots' && (t.estado === 'rojo' || t.estado === 'mueve' || !!t.espera); });
   return !!{inec:1, ibd:1, hoyIni:1, hoyB:1, linea:1, pendS:1, oficina:1}[k];   // 05/12: oficina y pendiente de la semana, abiertos (Sergio)
 }
-function plgOn(k){ var kk = plgK(k); if (kk in plgMem) return !!plgMem[kk]; if (!(kk in plgSes)) plgSes[kk] = plgDef(k); return plgSes[kk]; }
+function plgOn(k){ if (k === 'semanaB' && filtro === 'boafe') return true;   // 06/12 (Sergio): el calendario, arriba y fijo
+  var kk = plgK(k); if (kk in plgMem) return !!plgMem[kk]; if (!(kk in plgSes)) plgSes[kk] = plgDef(k); return plgSes[kk]; }
 function plgGuarda(k, on){ var kk = plgK(k); if (k === 'ibd') Object.keys(plgMem).forEach(function(x){ if (/\|ibd\|/.test(x) && x !== kk) delete plgMem[x]; }); plgMem[kk] = on ? 1 : 0; try { localStorage.setItem(PLG_LS, JSON.stringify(plgMem)); } catch (e) {} }
 function plgCab(t, r, a){
   return '<span class="plg-t">' + esc(t) + '</span>' + (a ? '<span class="plg-al" title="Hay algo urgente dentro">' + esc(a) + '</span>' : '') +
@@ -2838,12 +2953,14 @@ function plgRes(k){   // título, resumen y urgentes de los bloques fijos (se ve
   }
   if (k === 'semanaB') return {t: '🗓 Semana BOAFE', r: semRes() || '', a: ((D.semana || {}).cifras || {}).okey || 0};
   if (k === 'clientesB') {
-    var kc = (D.clientes || {}).cifras || {}, cb = kc.cobros || [];
-    return {t: '🎯 Clientes BOAFE', r: (kc.activos != null ? kc.activos + ' activos · ' : '') + (kc.faltan ? plgN(kc.faltan, 'pieza falta', 'piezas faltan') + ' este mes' : 'piezas del mes al día') + (cb.length ? ' · ' + cb.length + ' sin cobrar' : '')};
+    var Qc = {R: {}}; try { Qc = cfDatos(); } catch (e) {}
+    var nC = Object.keys(Qc.R), t7 = 0, l7 = 0; nC.forEach(function(n){ t7 += Qc.R[n].n7; l7 += Qc.R[n].l7; });
+    var pap = ((D.clientes || {}).items || []).reduce(function(a, x){ return a + (x.avisos || []).filter(function(v){ return /SEPA|contrato/i.test(v); }).length; }, 0);
+    return {t: '🎯 Clientes BOAFE', r: nC.length + ' publicando · <b>' + l7 + ' de ' + t7 + '</b> listas para 7 días' + (pap ? ' · ' + pap + ' papeles' : ''), a: 0};
   }
   if (k === 'dineroB') {
     var Z = D.dinero || {}, P = Z.pendientes || [], venc = P.filter(function(p){ return p.vencida; }).length;
-    return {t: '💶 Facturación BOAFE', r: Z.error ? 'no se ha podido leer' : '<b>' + dnE(Z.cobrado || 0) + '</b> de ' + dnE(Z.previsto || 0) + ' cobrado' + (P.length ? ' · ' + P.length + ' sin cobrar' : ''), a: venc};
+    return {t: '💶 Facturación BOAFE', r: Z.error ? 'no se ha podido leer' : '<b>' + dnE(Z.previsto || 0) + '</b> este mes · ' + (P.length ? P.length + ' sin cobrar' : 'nadie debe nada'), a: venc};
   }
   if (k === 'equipo') {
     var c = {rev: 0, oro: 0, plata: 0, bronce: 0};
@@ -2912,6 +3029,7 @@ function plgBoton(){
 }
 document.addEventListener('click', function(ev){
   var h = ev.target.closest('.plg-h');
+  if (h && h.parentNode.getAttribute('data-plg') === 'semanaB' && filtro === 'boafe') { ev.preventDefault(); return; }   // 06/12: fijo
   if (h) { var s = h.parentNode; ev.preventDefault(); plgPon(s, !s.classList.contains('on')); plgBoton(); return; }
   if (ev.target.closest('#plgTodo')) { var L = plgVisibles(), abrir = L.some(function(s){ return !s.classList.contains('on'); }); L.forEach(function(s){ plgPon(s, abrir); }); plgBoton(); }
 });
