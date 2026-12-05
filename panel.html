@@ -434,6 +434,7 @@ a{color:inherit}
 .yo #p-como:not(.f-boafe) #pizB,.yo #p-como:not(.f-inmo) #probB{display:none}
 .iemp .elogo{height:30px;width:auto;display:block}
 .yo .iemp .icf{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:600px){.yo .iemp .icf{gap:6px}.et{padding:7px 6px}.et b{font-size:17px}.et span{font-size:10.5px}.et em{right:4px;top:3px}.er .ef{width:32px;height:32px}.edesp{max-height:300px}}
 .et{position:relative;cursor:pointer;border-radius:10px;padding:8px 8px 8px 9px;background:rgba(255,255,255,.04);border:1px solid transparent}.et.on{border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.08)}
 .et b{display:block;font-size:20px;line-height:1.1}.et span{font-size:11px;opacity:.85;line-height:1.3;display:block}.et span i{font-style:normal;opacity:.7}.et em{position:absolute;right:7px;top:6px;font-style:normal;opacity:.6;font-size:11px}
 .et.r b{color:var(--r)}.et.w b{color:var(--w)}.et.v b{color:var(--ok)}.et.o b{color:var(--inmo)}
@@ -443,6 +444,7 @@ a{color:inherit}
 .er .et2{flex:1;min-width:0;display:flex;flex-direction:column}.er .et2 b{font-size:13px;font-weight:600}.er .et2 small{font-size:11px;opacity:.7;line-height:1.35}
 .er .ec{flex:none;font-size:12px;font-weight:700;white-space:nowrap}.er .efa{flex:none;font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px;background:rgba(255,255,255,.1);margin-top:2px}
 .ebar{height:5px;border-radius:3px;background:rgba(255,255,255,.1);margin-top:4px;overflow:hidden}.ebar i{display:block;height:100%}
+.yo #cajaOk{display:none!important}
 .pdg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}@media(max-width:600px){.pdg{grid-template-columns:minmax(0,1fr)}}
 .pdc{border-left:3px solid var(--c);padding-left:10px}.pdc h4{margin:0 0 6px;font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}.pdc h4 small{font-weight:400;opacity:.7;font-size:11px}
 .pdi{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.06)}.pdi i{flex:none;width:16px;height:16px;border-radius:5px;border:1.5px solid var(--c);font-style:normal;font-size:11px;line-height:13px;text-align:center;margin-top:2px}
@@ -2249,19 +2251,22 @@ function empInmo(){
 }
 function empBoafe(){
   var S = D.semana || {}, CJ = S.cajas || {}, ok = CJ.okey || [], ed = CJ.editar || [], Cl = D.clientes || {}, kc = Cl.cifras || {}, Z = D.dinero && !D.dinero.error ? D.dinero : null, ab = empAb.boafe, d = '';
+  var hoyT = new Date(); hoyT.setHours(0, 0, 0, 0);   // 05/12: gris = aún no toca; rojo = toca mandarla (3 días antes) o se pasó; verde = facturada
+  var fEst = function(c){ if (c.estado !== 'por facturar') return 'v'; var f = new Date((c.cuando_t || '') + 'T00:00:00'); return isNaN(f) || (f - hoyT) / 86400000 <= 3 ? 'r' : 'g'; };
+  var FCOL = {v: 'var(--ok)', r: 'var(--r)', g: 'var(--d)'}, nRojas = Z ? (Z.clientes || []).filter(function(c){ return fEst(c) === 'r'; }).length : 0;
   var fila = function(x, st){ return '<div class="er"><i class="ed" style="background:' + (x.col || 'var(--boafe)') + '"></i><div class="et2"><b>' + esc(x.t) + '</b><small>' + esc((x.cn || '') + (x.s ? ' · ' + x.s : '')) + '</small></div><span class="ec">' + st + '</span></div>'; };
   if (ab === 'okey') d = eDesp(ok.map(function(x){ return fila(x, 'falta okey'); }).join('') + ed.map(function(x){ return fila(x, 'en edición'); }).join(''), 'Nada esperando.');
   if (ab === 'faltan') d = eDesp((Cl.items || []).filter(function(x){ return x.grupo === 'activo'; }).sort(function(a, b){ return (b.faltan || 0) - (a.faltan || 0); }).map(function(x){
     var o = (x.objs || []).filter(function(y){ return y.obj; })[0], pc = o ? Math.min(100, Math.round(100 * (o.hecho || 0) / o.obj)) : 0;
     return '<div class="er"><div class="et2"><b>' + esc(x.nombre) + '</b><small>' + (o ? (o.hecho || 0) + ' de ' + o.obj + ' ' + esc(o.que) + ' este mes' : 'sin objetivo escrito en el contrato') + '</small>' +
       (o ? '<div class="ebar"><i style="width:' + pc + '%;background:' + (x.faltan ? 'var(--w)' : 'var(--ok)') + '"></i></div>' : '') + '</div><span class="ec">' + (x.faltan ? 'faltan ' + x.faltan : (o ? '✓ al día' : '')) + '</span></div>'; }).join(''), 'Sin clientes activos.');
-  if (ab === 'cobrar' && Z) d = eDesp((Z.clientes || []).map(function(c){ var hecho = c.estado !== 'por facturar';
-    return '<div class="er"><i class="ed" style="background:' + (hecho ? 'var(--ok)' : 'var(--r)') + '"></i><div class="et2"><b>' + esc(c.cliente) + '</b><small>' + (hecho ? (c.estado === 'cobrado' ? 'Cobrada' : 'Facturada, sin cobrar') : 'Factura por enviar') + ' · ' + esc(c.que === 'cargo' ? 'cargo el ' : 'vence el ') + esc(c.cuando) + (c.aviso ? ' · ⚠ ' + esc(c.aviso) : '') + '</small></div><span class="ec" style="color:' + (hecho ? 'var(--ok)' : 'var(--r)') + '">' + clbEur(c.base || 0) + '</span></div>'; }).join('') +
-    '<div class="bctx" style="margin-top:6px">Base sin IVA. En rojo hasta que se manda la factura; en verde cuando ya está facturada. De CONTABILIDAD.md y los contratos.</div>', 'Sin contratos este mes.');
+  if (ab === 'cobrar' && Z) d = eDesp((Z.clientes || []).map(function(c){ var hecho = c.estado !== 'por facturar', fe = fEst(c);
+    return '<div class="er"><i class="ed" style="background:' + FCOL[fe] + '"></i><div class="et2"><b>' + esc(c.cliente) + '</b><small>' + (hecho ? (c.estado === 'cobrado' ? 'Cobrada' : 'Facturada, sin cobrar') : 'Factura por enviar') + ' · ' + esc(c.que === 'cargo' ? 'cargo el ' : 'vence el ') + esc(c.cuando) + (c.aviso ? ' · ⚠ ' + esc(c.aviso) : '') + '</small></div><span class="ec" style="color:' + FCOL[fe] + '">' + clbEur(c.base || 0) + '</span></div>'; }).join('') +
+    '<div class="bctx" style="margin-top:6px">Base sin IVA. Gris: aún no toca. Rojo: toca mandar la factura (3 días antes) o ya se pasó. Verde: facturada. De CONTABILIDAD.md y los contratos.</div>', 'Sin contratos este mes.');
   return '<div class="iemp boafe"><div class="ih" data-emp="boafe"><h3><img class="elogo" src="' + LOGO_B + '" alt="BOAFE"></h3><span class="ir">Entrar ›</span></div><div class="icf">' +
     eTile('boafe', 'okey', ok.length ? 'w' : 'v', ok.length, 'piezas esperan okey', ed.length ? ed.length + ' en edición' : '') +
     eTile('boafe', 'faltan', kc.faltan ? 'w' : 'v', kc.faltan != null ? kc.faltan : '–', 'piezas que faltan este mes', '') +
-    eTile('boafe', 'cobrar', Z && Z.facturado < Z.previsto ? 'r' : 'v', Z ? eMil(Z.previsto || 0) : '–', 'a cobrar en ' + (Z ? esc(Z.mes) : 'el mes'), Z ? 'facturado ' + eMil(Z.facturado || 0) + ' · cobrado ' + eMil(Z.cobrado || 0) : '') + '</div>' + d + '</div>';
+    eTile('boafe', 'cobrar', nRojas ? 'r' : Z && Z.facturado >= Z.previsto ? 'v' : '', Z ? eMil(Z.previsto || 0) : '–', 'a cobrar en ' + (Z ? esc(Z.mes) : 'el mes'), Z ? (nRojas ? nRojas + ' factura' + (nRojas > 1 ? 's' : '') + ' por mandar · ' : '') + 'facturado ' + eMil(Z.facturado || 0) : '') + '</div>' + d + '</div>';
 }
 document.addEventListener('click', function(ev){
   var x = ev.target.closest('[data-etile]');
@@ -2289,7 +2294,9 @@ function pendHTML(){   // 05/12/2026 (Sergio): lo pendiente de cada empresa esta
   var DS = ['dom','lun','mar','mié','jue','vie','sáb'], dtx = function(f){ var d = new Date(f + 'T12:00:00'); return f === hoyL ? 'hoy' : DS[d.getDay()] + ' ' + d.getDate(); };
   var mins = function(hh){ var q = (hh || '').split(':'); return q.length == 2 ? (+q[0])*60 + (+q[1]) : -1; };
   // Inmofalcon: tu agenda de la semana (sin los avisos de robot 🤖). Hecho = gris o ya pasado
-  var A = ((D.agenda || {}).items || []).filter(function(x){ return x.dia && x.dia >= desde && x.dia <= hasta && !/^\s*🤖/.test(x.texto || ''); });
+  // 05/12 (Sergio, 2.ª vuelta): solo trabajo y desde hoy. Fuera: tareas de Claude (salvia 2, 🤖), lavanda 1 (agenda/cierre), rosa 4 (BOAFE va en su columna) y lo personal (🎁 🩸 🩺 🐾 ✈️ 🏋 🎂 ❤️)
+  var A = ((D.agenda || {}).items || []).filter(function(x){ var t = x.texto || ''; return x.dia && x.dia >= hoyL && x.dia <= hasta && ['1', '2', '4'].indexOf(String(x.color || '')) < 0 &&
+    !/^\s*(🤖|🎁|🩸|🩺|🐾|✈️|🏋|🎂|❤️|📌)/.test(t); });
   var I = A.map(function(x){ var pas = x.dia < hoyL || (x.dia === hoyL && !x.todo && mins(x.fin || x.hora) >= 0 && mins(x.fin || x.hora) < nowM);
     return {h: x.color == '8' || pas, a: dtx(x.dia) + (x.todo ? '' : ' · ' + x.hora), t: x.texto, o: x.dia + (x.hora || '')}; });
   // BOAFE: las piezas de la semana del Notion (grabar, editar, okey, programar); lo programado o publicado, tachado
@@ -2304,7 +2311,7 @@ function pendHTML(){   // 05/12/2026 (Sergio): lo pendiente de cada empresa esta
   var nI = I.filter(function(x){ return !x.h; }).length, nB = B.filter(function(x){ return !x.h; }).length;
   return plgHTML('pendS', '📋 Pendiente de la semana', '<b>' + (nI + nB) + '</b> por hacer · Inmofalcon ' + nI + ' · BOAFE ' + nB, 0, '',
     '<div class="pdg">' + col(I, 'Inmofalcon', 'var(--inmo)', D.agenda ? 'Nada en la agenda esta semana.' : 'La agenda aún no ha llegado.') + col(B, 'BOAFE', 'var(--boafe)', D.semana ? 'Nada pendiente en el Notion esta semana.' : 'El Notion aún no se ha leído.') + '</div>' +
-    '<div class="bctx" style="margin-top:8px">Se tacha solo: en Inmofalcon, lo que pones en gris en la agenda o ya ha pasado; en BOAFE, lo programado o publicado en el Notion.</div>');
+    '<div class="bctx" style="margin-top:8px">Se tacha solo: en Inmofalcon (tu agenda de trabajo, de hoy en adelante), lo que pones en gris o ya ha pasado; en BOAFE, lo programado o publicado en el Notion.</div>');
 }
 var pendAb = {};
 document.addEventListener('click', function(ev){ var x = ev.target.closest('[data-pdmas]'); if (!x) return; var k = x.getAttribute('data-pdmas'); pendAb[k] = !pendAb[k]; try { inicio(); } catch (e) {} });
