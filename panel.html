@@ -947,7 +947,8 @@ function bloques(){
     if (filtro !== 'todo' && filtro !== g[0] && !(D.persona === 'Paloma' && g[0] === 'bots')) return;
     // 04/12 (Sergio: menos ruido): arriba solo lo que necesita a alguien o se mueve (y en Inmofalcon, lo que tiene fecha esta semana);
     // lo quieto o terminado, recogido. Dentro, el orden que traiga el módulo (Inmofalcon: lo más cerca de cobrar).
-    var L = T.filter(function(t){ return t.empresa === g[0] && (!filtroEstado || t.estado === filtroEstado); })
+    var L = T.filter(function(t){ return t.empresa === g[0] && (!filtroEstado || t.estado === filtroEstado) &&
+      !(g[0] === 'boafe' && !filtroEstado && (t.estado === 'listo' || t.estado === 'quieto' || t.gestionada)); })   // 05/12 23:45 (Sergio): en BOAFE solo lo que está en marcha
       .sort(function(a, b){ return ((arriba(b) ? 1 : 0) - (arriba(a) ? 1 : 0)) ||
         ((a.orden != null && b.orden != null) ? a.orden - b.orden : 0) ||
         (ORDEN[a.estado] - ORDEN[b.estado]) || ((b.desde||0) - (a.desde||0)); });
@@ -2258,7 +2259,7 @@ function empNav(){
   var pal = D.persona === 'Paloma';
   $('p-como').classList.toggle('f-boafe', filtro === 'boafe'); $('p-como').classList.toggle('f-inmo', filtro === 'inmo');
   var sec = filtro === 'inmo' ? [['bandeja','📥 Bandeja'],['cartera','🏠 Propiedades y clientes'],['@agenda','📅 Agenda'],['bloques','📁 Expedientes'],['hoyB','📊 Hecho hoy']] :
-    filtro === 'boafe' ? [['semanaB','🗓 Semana'],['bloques','🎬 Piezas con reloj'],['clientesB','🎯 Clientes BOAFE'],['dineroB','💶 Facturación'],['cola','🚦 La cola'],['hoyB','📊 Hecho hoy']] :
+    filtro === 'boafe' ? [['semanaB','🗓 Publicaciones'],['bloques','🎬 En marcha'],['clientesB','🎯 Clientes BOAFE'],['dineroB','💶 Facturación'],['cola','🚦 La cola']] :
     [['bandeja','📥 Bandeja'],['bloques','📁 Todo lo que hay'],['hoyB','📊 Hecho hoy'],['cola','🚦 La cola'],['semanaB','🗓 Semana BOAFE'],['clientesB','🎯 Clientes BOAFE'],['dineroB','💶 Facturación BOAFE'],['equipo','🏅 Equipo'],['cartera','🏠 Propiedades']];
   if (!pal) sec = sec.filter(function(s){ return ['hoyB', 'cola', 'equipo'].indexOf(s[0]) < 0; });   // 05/12: esos tres ya están en Inicio
   sec = sec.filter(function(s){ return s[0] === '@agenda' ? !!D.agenda : s[0] === 'cola' ? !!D.cola : s[0] === 'bandeja' ? !!D.bandeja : s[0] === 'equipo' ? !!D.equipo : s[0] === 'cartera' ? !!D.cartera_v : s[0] === 'dineroB' ? !!D.dinero : true; });
@@ -2559,7 +2560,7 @@ function hoyCuenta(el){   // sube animado del número que se vio la última vez 
 }
 function hoyB(){
   var el = $('hoyB'); if (!el) return;
-  if (!D || !D.hoy || filtroEstado) { el.innerHTML = ''; return; }
+  if (!D || !D.hoy || filtroEstado || filtro === 'boafe' || D.persona === 'Paloma') { el.innerHTML = ''; return; }   // 05/12 23:45 (Sergio): no aporta en BOAFE
   var L = hoyItems(), T = L.filter(function(x){ return x.e !== 'equipo'; });
   var emps = D.persona === 'Paloma' ? [['boafe','BOAFE','#ff7eb3']] : [['boafe','BOAFE','#ff7eb3'], ['inmo','Inmofalcon','#d9b15c']];
   if (filtro !== 'todo' && D.persona !== 'Paloma') emps = emps.filter(function(g){ return g[0] === filtro; });
@@ -2765,10 +2766,12 @@ var SEM_K = [['grabar','💡','Por grabar'],['editar','✂️','Por editar'],['o
 var SEM_EV = {grab:'🎬 Grabación', pub:'📤 Sale', entrega:'📦 Entrega', fecha:'⭐ Fecha', tarea:'📝 Tarea'};
 var semAb = null;   // qué cifra está abierta
 function semRes(){ var S = D && D.semana; if (!S) return null; var k = S.cifras || {};
+  if (S.plan) return plRes() || 'semana al día';
   return [plRes(), k.okey ? k.okey + ' esperan okey' : '', k.editar ? k.editar + ' por editar' : '', k.grabar ? k.grabar + ' por grabar' : '', k.programar ? k.programar + ' por programar' : '', k.hecho ? k.hecho + ' hechas' : ''].filter(Boolean).join(' · ') || 'nada pendiente'; }
 function semGrupos(L){ var g = {}, o = []; L.forEach(function(i){ if (!g[i.cn]) { g[i.cn] = {cn:i.cn, col:i.col, it:[]}; o.push(g[i.cn]); } g[i.cn].it.push(i); }); return o; }
 function semanaHTML(){
   var S = D && D.semana; if (!S) return '';
+  if (S.plan) return planHTML();   // 05/12 23:45 (Sergio): fuera «El trabajo de las piezas», «Los próximos 7 días» y «Por cliente»
   var k = S.cifras || {}, C = S.cajas || {}, h = '<div class="sb">';
   h += planHTML();   // 05/12: «🗓 La semana de BOAFE» arriba de todo
   h += '<h4 style="margin-top:14px">🎬 El trabajo de las piezas (Notion y nuestras)</h4>';
@@ -2818,8 +2821,9 @@ function plgRes(k){   // título, resumen y urgentes de los bloques fijos (se ve
   }
   if (k === 'bloques') {
     var T = (D.tarjetas || []).filter(function(t){ return visible(t) || (pal && t.empresa === 'bots'); });
+    if (filtro === 'boafe' || pal) T = T.filter(function(t){ return t.empresa !== 'boafe' || !(t.estado === 'listo' || t.estado === 'quieto' || t.gestionada); });   // 05/12: en BOAFE solo lo que está en marcha
     var par = T.filter(function(t){ return t.estado === 'rojo' && !t.espera; }).length, esp = T.filter(function(t){ return !!t.espera; }).length, mv = T.filter(function(t){ return t.estado === 'mueve'; }).length;
-    var tt = pal ? '🎬 Tus vídeos y clientes' : filtro === 'inmo' ? '📁 Expedientes' : filtro === 'boafe' ? '🎬 Piezas con reloj' : '📁 Todo lo que hay';
+    var tt = pal ? '🎬 Tus vídeos y clientes' : filtro === 'inmo' ? '📁 Expedientes' : filtro === 'boafe' ? '🎬 En marcha' : '📁 Todo lo que hay';
     if (filtroEstado) return {t: tt, r: 'solo ' + ({mueve: 'lo que está en marcha', rojo: 'lo parado', listo: 'lo listo hoy'}[filtroEstado] || filtroEstado), a: par};
     return {t: tt, r: [par ? plgN(par, 'parado', 'parados') : '', esp ? esp + ' esperando' : '', mv ? mv + ' en marcha' : ''].filter(Boolean).concat([T.length + ' en total']).join(' · '), a: par};
   }
