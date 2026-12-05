@@ -533,6 +533,7 @@ a{color:inherit}
 .cfb.si{background:var(--ok);border-color:var(--ok);color:#0d0f15}.cfb.seguro,.fdcob.seguro{background:var(--w);border-color:var(--w);color:#0d0f15}.cfb:disabled,.fdcob:disabled{opacity:.6}
 .cfgf{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.cfgf[hidden]{display:none}.cfgf input{background:#ffffff10;border:1px solid var(--l);color:var(--t);border-radius:10px;padding:6px 8px;font:inherit;font-size:13px;color-scheme:dark}.cfgf small{color:var(--d);font-size:11px}
 .fdcob{display:block;margin-top:5px;padding:4px 9px;font-size:11.5px;background:#35d88f1a;border-color:#35d88f66;color:#9ff0c8}.fdmal .fdcob{display:inline-block;margin:0 0 0 4px}
+.plpub.tarde{flex-wrap:wrap;box-shadow:inset 0 0 0 2px #ff5c6c;background:#ff5c6c14}.pltarde{display:block;flex:0 0 100%;color:#ff8a95;font-size:11px;font-weight:800;margin-bottom:3px}.pltr{color:#ff8a95}.pldots i.tl{box-shadow:0 0 0 2px #ff5c6c66}
 </style>
 <style id="inicio-css">
 /* ===== 🏠 INICIO y 🏢 LA OFICINA (04/12/2026 02:15, Sergio: «una vista principal más general... y al meternos en cada empresa, el detalle») ===== */
@@ -2819,6 +2820,9 @@ function plD(iso){ var p = iso.split('-'); return new Date(+p[0], +p[1] - 1, +p[
 function plIso(d){ return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
 function plMas(iso, n){ var d = plD(iso); d.setDate(d.getDate() + n); return plIso(d); }
 function plLunes(iso){ var d = plD(iso), w = (d.getDay() + 6) % 7; d.setDate(d.getDate() - w); return plIso(d); }
+// 06/12/2026 (Sergio: sí a «una semana por delante»): lo del jueves listo el martes, lo del domingo el viernes = cada publicación, hecha 2 días antes.
+// Sin hacer y a 2 días o menos (o hoy) = va tarde, en rojo.
+function plTarde(x, f){ var P = D.semana.plan; return plEst(x) === 'sin' && f >= P.hoy && f <= plMas(P.hoy, 2); }
 function plEst(x){ var c = plCambio[x.id] || plGuardado[x.id]; return c ? c.a : x.e; }
 function plMapa(){ var P = D && D.semana && D.semana.plan, m = {}; ((P && P.dias) || []).forEach(function(d){ m[d.f] = d; }); return m; }
 function plLimpia(){
@@ -2862,7 +2866,7 @@ function planHTML(){
         var dd = M[f], fuera = plD(f).getMonth() !== m0.getMonth(), Lp = dd ? dd.p : [];
         if (!fuera) L = L.concat(Lp);
         fila += '<td class="' + (fuera ? 'fuera' : '') + (f === P.hoy ? ' hoy' : '') + '"><span class="pln">' + plD(f).getDate() + ((citas[f] || []).length ? ' 🎬' : '') + '</span><span class="pldots">' +
-          Lp.map(function(x){ return '<i style="background:' + PL_ST[plEst(x)].c + '" title="' + esc(x.cn + ' · ' + PL_ST[plEst(x)].t) + '"></i>'; }).join('') + '</span></td>';
+          Lp.map(function(x){ var tl = plTarde(x, f); return '<i' + (tl ? ' class="tl"' : '') + ' style="background:' + (tl ? '#ff5c6c' : PL_ST[plEst(x)].c) + '" title="' + esc(x.cn + ' · ' + (tl ? 'va tarde: tenía que estar hecha' : PL_ST[plEst(x)].t)) + '"></i>'; }).join('') + '</span></td>';
         f = plMas(f, 1);
       }
       cuerpo += '<tr data-plsem="' + plMas(f, -7) + '">' + fila + '</tr>';
@@ -2882,15 +2886,15 @@ function planHTML(){
       L = L.concat(Pj);
       var nsin = Pj.filter(function(x){ return plEst(x) === 'sin'; }).length;
       dias += '<div class="pld' + (fj === P.hoy ? ' hoy' : '') + (fj < P.hoy ? ' pas' : '') + (Pj.length || Cj.length ? '' : ' vac') + '"><h6>' + (fj === P.hoy ? 'Hoy · ' : '') + PL_DS[j] + ' ' + dt.getDate() +
-        '<small>' + (Pj.length ? Pj.length + ' publicaci' + (Pj.length > 1 ? 'ones' : 'ón') + (nsin && fj >= P.hoy ? ' · <b>' + nsin + ' sin hacer</b>' : '') : 'nada sale') + '</small></h6>' +
+        '<small>' + (Pj.length ? Pj.length + ' publicaci' + (Pj.length > 1 ? 'ones' : 'ón') + (nsin && fj >= P.hoy ? ' · <b' + (fj <= plMas(P.hoy, 2) ? ' class="pltr"' : '') + '>' + nsin + ' sin hacer</b>' : '') : 'nada sale') + '</small></h6>' +
         Cj.map(function(c){ return '<div class="plcita' + (c.falta ? ' falta' : '') + '">🎬 ' + (c.hora ? esc(c.hora) + ' · ' : '') + '<b>' + esc(c.cn) + '</b> ' + esc(c.que) + (c.falta ? '<small>Falta confirmar: ' + esc(c.falta) + '</small>' : '') + '</div>'; }).join('') +
-        Pj.map(function(x){ var e = plEst(x);
-          return '<div class="plpub" style="--cc:' + esc(x.col) + '"><div class="plq"><b>' + esc(x.cn) + (x.q ? ' <span class="plqn" style="--pc:' + ((P.personas || {})[x.q] || '#bbb') + '">' + esc(x.q) + '</span>' : '') + '</b>' + (x.t ? '<small>' + esc(x.t) + '</small>' : '') + '</div>' +
+        Pj.map(function(x){ var e = plEst(x), tl = plTarde(x, fj);
+          return '<div class="plpub' + (tl ? ' tarde' : '') + '" style="--cc:' + esc(x.col) + '">' + (tl ? '<span class="pltarde">⏰ Va tarde · tocaba tenerla el ' + PL_DS[(j + 5) % 7] + '</span>' : '') + '<div class="plq"><b>' + esc(x.cn) + (x.q ? ' <span class="plqn" style="--pc:' + ((P.personas || {})[x.q] || '#bbb') + '">' + esc(x.q) + '</span>' : '') + '</b>' + (x.t ? '<small>' + esc(x.t) + '</small>' : '') + '</div>' +
             '<button type="button" class="plst2' + (plCambio[x.id] ? ' cambia' : '') + '" style="--sc:' + PL_ST[e].c + '" data-pk="' + esc(x.id) + '" title="Toca para pasar al siguiente estado">' + PL_ST[e].t + '</button></div>'; }).join('') + '</div>';
     }
     h += plLeyenda(L, 'Publicaciones de la semana');
     h += '<div class="plsemana">' + dias + '</div>';
-    h += '<div class="plpie">Toca el estado de una publicación para cambiarlo: sin hacer → hecha → programada → subida. Lo que ya pasó sale como subida; lo que Tere marca en el Notion se ve solo.</div>';
+    h += '<div class="plpie">Toca el estado de una publicación para cambiarlo: sin hacer → hecha → programada → subida. Cada publicación, hecha 2 días antes (lo del jueves, el martes; lo del domingo, el viernes): si no, sale en rojo. Lo que ya pasó sale como subida; lo que Tere marca en el Notion se ve solo.</div>';
   }
   var nC = Object.keys(plCambio).length;
   if (nC) h += '<div class="plsave"><span>' + nC + ' cambio' + (nC > 1 ? 's' : '') + ' sin guardar</span><button type="button" class="no" id="plNo">Deshacer</button><button type="button" class="si" id="plSi">Guardar</button></div>';
