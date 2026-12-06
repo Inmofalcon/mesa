@@ -1285,14 +1285,16 @@ function pintar(antes){
 // ---------- 📮 BUZÓN de Paloma (06/12/2026; modulos/pizarra.py + buzon_acciones.py). Solo en BOAFE y solo con datos (Paloma) ----------
 // «Leído» se guarda en el propio móvil (localStorage). El audio (m4a) llega CIFRADO con su llave: panel/<ID>a<huella>.bin.
 // Contestar: dictado del navegador (si lo deja) o micro del teclado; «Enviar» = {tipo:'buzon', accion:'responder'} por mandarAlBot.
-var BZ_LOGO = {buccam:'BUCCAM', veluto:'VELUTO', 'farmacia tui':'FARMACIA TUI', rizia:'RIZIA', 'rízia':'RIZIA', nabi:'NABI', tintico:'TINTICO', intervivienda:'INTERVIVIENDA', 'circo de nadal':'CIRCO DE NADAL', 'media punta':'MEDIA PUNTA'};
+// logos: los mismos de «🎯 Clientes BOAFE» (D.clientes.logos, foto de perfil en data:image), buscados por nombre sin tildes
 var bzAudio = null, bzRec = null, bzUrl = null, bzAbierto = '';
 function bzLeidas(){ try { return JSON.parse(localStorage.getItem('buzonLeidas') || '{}'); } catch (e) { return {}; } }
 function bzMarca(h){ var L = bzLeidas(); L[h] = Date.now(); try { localStorage.setItem('buzonLeidas', JSON.stringify(L)); } catch (e) {} }
-function bzLogo(c, cls){
-  var k = BZ_LOGO[String(c || '').toLowerCase().trim()];
-  var ini = esc(String(c || '?').trim().charAt(0).toUpperCase());
-  return k ? '<img class="lg ' + (cls || '') + '" src="logos/' + k + '.jpg" alt="" onerror="this.outerHTML=\'<div class=lg>' + ini + '</div>\'">' : '<div class="lg">' + ini + '</div>';
+function bzNorm(s){ return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim(); }
+function bzLogo(c){
+  var LG = (D && D.clientes && D.clientes.logos) || {}, n = bzNorm(c), src = '';
+  for (var k in LG) if (bzNorm(k) === n || bzNorm(k).indexOf(n) === 0 || n.indexOf(bzNorm(k)) === 0) { src = LG[k]; break; }
+  if (/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(src)) return '<img class="lg" src="' + src + '" alt="">';
+  return '<div class="lg">' + esc(String(c || '?').trim().charAt(0).toUpperCase()) + '</div>';
 }
 function buzonB(){
   var el = $('buzB'); if (!el) return;
@@ -2690,7 +2692,8 @@ function inicio(){
   if (PZ && (PZ.detalle || []).length) pzH = '<div class="pzr"><h3>📌 ' + (pal ? 'Tu pizarra: lo que falta de ti' : 'Pizarra: pendiente de Paloma') + '<small>' + PZ.detalle.length + '</small></h3><ol>' +
     PZ.detalle.map(function(x){ x = String(x).replace(/^\d+\.\s*/, ''); var m = x.match(/^(.*?)\s*\((desde [^)]*)\)\s*$/); return '<li>' + esc(m ? m[1] : x) + (m ? ' <i>' + esc(m[2]) + '</i>' : '') + '</li>'; }).join('') + '</ol></div>';
   // 06/12 (Sergio): la pizarra es cosa suya: a Paloma ya no le sale
-  else { if ($('pizB')) $('pizB').innerHTML = '';   // 06/12 (Sergio): «la pizarra es cosa mía de la oficina para ir haciendo»: fuera de BOAFE, a su Inicio (plegable)
+  // 06/12 02:30 arreglo: aquí había un «else» suelto pegado al «if» de arriba, así que con cosas en la pizarra NUNCA salía en su Inicio
+  if (!pal) { if ($('pizB')) $('pizB').innerHTML = '';   // 06/12 (Sergio): «la pizarra es cosa mía de la oficina para ir haciendo»: fuera de BOAFE, a su Inicio (plegable)
     if (pzH) h += plgHTML('ipiz', '📌 Pizarra de Paloma', '<b>' + PZ.detalle.length + '</b> pendientes', 0, '', pzH); }
   if (!pal && $('probB')) $('probB').innerHTML = probHTML();
   if (!pal && $('pendS')) $('pendS').innerHTML = pendHTML();
