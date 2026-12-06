@@ -463,7 +463,7 @@ a{color:inherit}
 .plq{flex:1;min-width:0}
 .plq b{display:block;font-size:13px}
 .plqn{display:inline-block;font-size:10.5px;font-weight:800;color:#0d0f15;background:var(--pc);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:1px}
-.plq small{display:block;font-size:10.5px;color:var(--d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plq small{display:block;font-size:12.5px;font-weight:600;line-height:1.3;color:#f1f1f1;margin-top:3px;white-space:normal;overflow-wrap:anywhere}
 .plst2{border:2px solid var(--sc);color:var(--sc);background:transparent;border-radius:999px;font-weight:800;font-size:11.5px;padding:4px 9px;cursor:pointer;white-space:nowrap;font-family:inherit}
 .pld:not(.pas) .plst2[style*="#8b90a3"]{border-style:dashed}
 .plst2.cambia{background:var(--sc);color:#0d0f15}
@@ -533,7 +533,7 @@ a{color:inherit}
 .cfb.si{background:var(--ok);border-color:var(--ok);color:#0d0f15}.cfb.seguro,.fdcob.seguro{background:var(--w);border-color:var(--w);color:#0d0f15}.cfb:disabled,.fdcob:disabled{opacity:.6}
 .cfgf{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.cfgf[hidden]{display:none}.cfgf input{background:#ffffff10;border:1px solid var(--l);color:var(--t);border-radius:10px;padding:6px 8px;font:inherit;font-size:13px;color-scheme:dark}.cfgf small{color:var(--d);font-size:11px}
 .fdcob{display:block;margin-top:5px;padding:4px 9px;font-size:11.5px;background:#35d88f1a;border-color:#35d88f66;color:#9ff0c8}.fdmal .fdcob{display:inline-block;margin:0 0 0 4px}
-.plpub.tarde{flex-wrap:wrap;box-shadow:inset 0 0 0 2px #ff5c6c;background:#ff5c6c14}.pltarde{display:block;flex:0 0 100%;color:#ff8a95;font-size:11px;font-weight:800;margin-bottom:3px}.pltr{color:#ff8a95}.pldots i.tl{box-shadow:0 0 0 2px #ff5c6c66}
+.plpub.tarde{box-shadow:inset 0 0 0 2px #ff5c6c;background:#ff5c6c14}.pltarde{flex:0 0 auto;font-size:15px;line-height:1}.pltr{color:#ff8a95}.pldots i.tl{box-shadow:0 0 0 2px #ff5c6c66}
 
 /* ===== 📮 BUZÓN de Paloma (06/12/2026, maqueta aprobada por Sergio: «okey está bien, dale»). Solo en BOAFE ===== */
 #p-como:not(.f-boafe) #buzB{display:none}
@@ -3038,7 +3038,7 @@ function planHTML(){
         '<small>' + (Pj.length ? Pj.length + ' publicaci' + (Pj.length > 1 ? 'ones' : 'ón') + (nsin && fj >= P.hoy ? ' · <b' + (fj <= plMas(P.hoy, 2) ? ' class="pltr"' : '') + '>' + nsin + ' sin hacer</b>' : '') : 'nada sale') + '</small></h6>' +
         Cj.map(function(c){ return '<div class="plcita' + (c.falta ? ' falta' : '') + '">🎬 ' + (c.hora ? esc(c.hora) + ' · ' : '') + '<b>' + esc(c.cn) + '</b> ' + esc(c.que) + (c.falta ? '<small>Falta confirmar: ' + esc(c.falta) + '</small>' : '') + '</div>'; }).join('') +
         Pj.map(function(x){ var e = plEst(x), tl = plTarde(x, fj);
-          return '<div class="plpub' + (tl ? ' tarde' : '') + '" style="--cc:' + esc(x.col) + '">' + (tl ? '<span class="pltarde">⏰ Va tarde · tocaba tenerla el ' + PL_DS[(j + 5) % 7] + '</span>' : '') + '<div class="plq"><b>' + esc(x.cn) + (x.q ? ' <span class="plqn" style="--pc:' + ((P.personas || {})[x.q] || '#bbb') + '">' + esc(x.q) + '</span>' : '') + '</b>' + (x.t ? '<small>' + esc(x.t) + '</small>' : '') + '</div>' +
+          return '<div class="plpub' + (tl ? ' tarde' : '') + '" style="--cc:' + esc(x.col) + '">' + (tl ? '<span class="pltarde" title="Tocaba tenerla el ' + PL_DS[(j + 5) % 7] + '">⏰</span>' : '') + '<div class="plq"><b>' + esc(x.cn) + (x.q ? ' <span class="plqn" style="--pc:' + ((P.personas || {})[x.q] || '#bbb') + '">' + esc(x.q) + '</span>' : '') + '</b>' + (x.t ? '<small>' + esc(x.t) + '</small>' : '') + '</div>' +
             '<button type="button" class="plst2' + (plCambio[x.id] ? ' cambia' : '') + '" style="--sc:' + PL_ST[e].c + '" data-pk="' + esc(x.id) + '" title="Toca para pasar al siguiente estado">' + PL_ST[e].t + '</button></div>'; }).join('') + '</div>';
     }
     h += plLeyenda(L, 'Publicaciones de la semana');
