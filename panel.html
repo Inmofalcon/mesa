@@ -3039,7 +3039,7 @@ function planHTML(){
         Cj.map(function(c){ return '<div class="plcita' + (c.falta ? ' falta' : '') + '">🎬 ' + (c.hora ? esc(c.hora) + ' · ' : '') + '<b>' + esc(c.cn) + '</b> ' + esc(c.que) + (c.falta ? '<small>Falta confirmar: ' + esc(c.falta) + '</small>' : '') + '</div>'; }).join('') +
         Pj.map(function(x){ var e = plEst(x), tl = plTarde(x, fj);
           return '<div class="plpub' + (tl ? ' tarde' : '') + '" style="--cc:' + esc(x.col) + '">' + (tl ? '<span class="pltarde" title="Tocaba tenerla el ' + PL_DS[(j + 5) % 7] + '">⏰</span>' : '') + '<div class="plq"><b>' + esc(x.cn) + (x.q ? ' <span class="plqn" style="--pc:' + ((P.personas || {})[x.q] || '#bbb') + '">' + esc(x.q) + '</span>' : '') + '</b>' + (x.t ? '<small>' + esc(x.t) + '</small>' : '') + '</div>' +
-            '<button type="button" class="plst2' + (plCambio[x.id] ? ' cambia' : '') + '" style="--sc:' + PL_ST[e].c + '" data-pk="' + esc(x.id) + '" title="Toca para pasar al siguiente estado">' + PL_ST[e].t + '</button></div>'; }).join('') + '</div>';
+            '<button type="button" class="plst2' + (plCambio[x.id] ? ' cambia' : '') + '" style="--sc:' + PL_ST[e].c + '" data-pk="' + esc(x.id) + '" title="Toca para pasar al siguiente estado">' + PL_ST[e].t + (e === 'programada' && x.via ? '<small style="display:block;font-size:.72em;opacity:.85">' + esc(x.via) + '</small>' : '') + '</button></div>'; }).join('') + '</div>';
     }
     h += plLeyenda(L, 'Publicaciones de la semana');
     h += '<div class="plsemana">' + dias + '</div>';
