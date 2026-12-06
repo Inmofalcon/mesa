@@ -534,6 +534,52 @@ a{color:inherit}
 .cfgf{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.cfgf[hidden]{display:none}.cfgf input{background:#ffffff10;border:1px solid var(--l);color:var(--t);border-radius:10px;padding:6px 8px;font:inherit;font-size:13px;color-scheme:dark}.cfgf small{color:var(--d);font-size:11px}
 .fdcob{display:block;margin-top:5px;padding:4px 9px;font-size:11.5px;background:#35d88f1a;border-color:#35d88f66;color:#9ff0c8}.fdmal .fdcob{display:inline-block;margin:0 0 0 4px}
 .plpub.tarde{flex-wrap:wrap;box-shadow:inset 0 0 0 2px #ff5c6c;background:#ff5c6c14}.pltarde{display:block;flex:0 0 100%;color:#ff8a95;font-size:11px;font-weight:800;margin-bottom:3px}.pltr{color:#ff8a95}.pldots i.tl{box-shadow:0 0 0 2px #ff5c6c66}
+
+/* ===== 📮 BUZÓN de Paloma (06/12/2026, maqueta aprobada por Sergio: «okey está bien, dale»). Solo en BOAFE ===== */
+#p-como:not(.f-boafe) #buzB{display:none}
+.bz{background:var(--card);border:1px solid var(--l);border-radius:18px;overflow:hidden;margin-bottom:16px}
+.bz-h{display:flex;align-items:center;gap:10px;padding:13px 14px;border-bottom:1px solid var(--l)}
+.bz-h h2{font-size:15px;font-weight:800;letter-spacing:0;text-transform:none}
+.bz-h .cnt{background:var(--boafe);color:#1a0b12;font-weight:900;font-size:12px;border-radius:20px;padding:2px 9px}
+.bz-h .cnt.cero{background:#1d3b30;color:var(--ok)}
+.bz-h small{margin-left:auto;color:var(--d);font-size:11px}
+.bzf{display:flex;gap:11px;align-items:center;padding:12px 14px;border-bottom:1px solid #1f2330;cursor:pointer;transition:background .2s}
+.bzf:last-child{border-bottom:0}.bzf:active,.bzf:hover{background:#1c2030}
+.bzf .pt{width:9px;height:9px;border-radius:50%;background:var(--boafe);flex:none;box-shadow:0 0 8px var(--boafe)}
+.bzf.leida .pt{background:transparent;box-shadow:none}
+.bzf .lg{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none;border:2px solid #252937;background:#252937;display:grid;place-items:center;font-weight:800;color:var(--boafe);font-size:15px}
+.bzf .tx{flex:1;min-width:0}
+.bzf .as{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.bzf .as b{font-weight:800}.bzf.leida .as b{font-weight:600;color:#c9ccd8}
+.bzf .as span{font-size:11px;color:var(--d);flex:none}
+.bzf .rs{font-size:12.5px;color:var(--d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.bzf .rs .au{color:var(--boafe);font-weight:700}
+.bzm{position:fixed;inset:0;background:var(--bg);z-index:60;transform:translateX(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);overflow-y:auto}
+.bzm.on{transform:none}
+.bzm-in{max-width:560px;margin:0 auto;padding:16px 14px 40px}
+.bzm .volver{background:none;border:0;color:var(--boafe);font-weight:700;font-size:15px;font-family:inherit;padding:4px 0;margin-bottom:12px;cursor:pointer}
+.bzm .cab{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.bzm .cab .lg{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid #252937;background:#252937;display:grid;place-items:center;font-weight:800;color:var(--boafe)}
+.bzm .cab b{font-size:17px;display:block}.bzm .cab span{font-size:12px;color:var(--d)}
+.bzr{background:linear-gradient(135deg,#3a1a2a,#22121b);border:1px solid #ff7eb355;border-radius:16px;padding:12px;margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.bzr button{width:46px;height:46px;border-radius:50%;border:0;background:var(--boafe);color:#1a0b12;font-size:18px;font-weight:900;cursor:pointer;flex:none}
+.bzr button:disabled{opacity:.5}
+.bzr .bar{flex:1}.bzr .bar div{height:6px;background:#ffffff22;border-radius:6px;overflow:hidden}
+.bzr .bar i{display:block;height:100%;width:0;background:var(--boafe);border-radius:6px}
+.bzr .bar small{display:flex;justify-content:space-between;font-size:11px;color:#e9bcd0;margin-top:6px}
+.bzm .cuerpo{font-size:14px;line-height:1.55;color:#d5d8e2;margin-bottom:14px;white-space:pre-line}
+.bzm .preg{background:#1b1f2b;border:1px solid var(--l);border-radius:14px;padding:12px 14px;margin-bottom:16px}
+.bzm .preg h3,.bzm .resp h3{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:8px}
+.bzm .preg h3{color:var(--w)}.bzm .resp h3{color:var(--d)}
+.bzm .preg ol{padding-left:20px;font-size:14px;line-height:1.55}.bzm .preg li{margin-bottom:6px}
+.bzm textarea{width:100%;min-height:110px;background:#11141c;border:1px solid var(--l);border-radius:14px;color:var(--t);font:inherit;font-size:15px;padding:12px;resize:vertical}
+.bzm textarea:focus{outline:none;border-color:var(--boafe)}
+.bzm .bts{display:flex;gap:8px;margin-top:10px}
+.bzm .b2{border:0;border-radius:12px;padding:13px 14px;font-weight:800;font-size:14px;font-family:inherit;cursor:pointer;flex:1}
+.bzm .hablar{background:#2c3140;color:var(--t)}.bzm .hablar.oye{background:var(--r);color:#fff;animation:lat 1.2s infinite}
+.bzm .enviar{background:var(--ok);color:#0d0f15}.bzm .enviar:disabled{opacity:.5}
+.bzm .hecho{background:none;color:var(--d);border:1px solid var(--l);width:100%;margin-top:14px;flex:none}
+.bzm .aviso2{font-size:12px;color:var(--w);margin-top:8px;min-height:16px}
 </style>
 <style id="inicio-css">
 /* ===== 🏠 INICIO y 🏢 LA OFICINA (04/12/2026 02:15, Sergio: «una vista principal más general... y al meternos en cada empresa, el detalle») ===== */
@@ -773,6 +819,7 @@ a{color:inherit}
   <div class="pantalla" id="p-inicio"><div id="inicio"></div><section class="plg on ini" data-plg="oficina"><button type="button" class="plg-h"></button><div class="plg-c"><div class="plg-in"><div class="plg-p"><div id="oficina"></div></div></div></div></section></div>
   <div class="pantalla on" id="p-como">
    <div id="empNav"></div>
+   <div id="buzB"></div>
    <div class="anillos">
     <div class="an" data-f="mueve"><svg viewBox="0 0 70 70"><circle class="f" cx="35" cy="35" r="29"/><circle class="v" id="r1" cx="35" cy="35" r="29" stroke="#35d88f"/></svg><b id="n1">0</b><span>en marcha</span></div>
     <div class="an" data-f="rojo"><svg viewBox="0 0 70 70"><circle class="f" cx="35" cy="35" r="29"/><circle class="v" id="r2" cx="35" cy="35" r="29" stroke="#ff4f62"/></svg><b id="n2">0</b><span>parados</span></div>
@@ -1232,8 +1279,106 @@ function pintar(antes){
   $('ocupado').innerHTML = (D.ocupado && D.ocupado.length) ? '<div class="ocupado">🖥 Ordenador ocupado con: ' + D.ocupado.map(esc).join(' · ') + '</div>' : '';
   enlaces(); bandeja(); bloques(); okeys(); linea(antes); agenda(); vivo();
   try { colaB(); } catch (e) {}   // 04/12: «🚦 La cola»
+  try { buzonB(); } catch (e) { console.error(e); }   // 06/12: «📮 Buzón» de Paloma (solo BOAFE)
   try { inicio(); if (!inicio._ya) { inicio._ya = 1; if (D.persona === 'Paloma') { palomaOrden(); irEmpresa('boafe'); } else pantalla('inicio'); } } catch (e) { console.error(e); }   // 06/12 (Sergio): Paloma entra directa en BOAFE   // 04/12 02:15: 🏠 portada + 🏢 oficina (la primera vez que llegan datos, se abre en Inicio)
 }
+// ---------- 📮 BUZÓN de Paloma (06/12/2026; modulos/pizarra.py + buzon_acciones.py). Solo en BOAFE y solo con datos (Paloma) ----------
+// «Leído» se guarda en el propio móvil (localStorage). El audio (m4a) llega CIFRADO con su llave: panel/<ID>a<huella>.bin.
+// Contestar: dictado del navegador (si lo deja) o micro del teclado; «Enviar» = {tipo:'buzon', accion:'responder'} por mandarAlBot.
+var BZ_LOGO = {buccam:'BUCCAM', veluto:'VELUTO', 'farmacia tui':'FARMACIA TUI', rizia:'RIZIA', 'rízia':'RIZIA', nabi:'NABI', tintico:'TINTICO', intervivienda:'INTERVIVIENDA', 'circo de nadal':'CIRCO DE NADAL', 'media punta':'MEDIA PUNTA'};
+var bzAudio = null, bzRec = null, bzUrl = null, bzAbierto = '';
+function bzLeidas(){ try { return JSON.parse(localStorage.getItem('buzonLeidas') || '{}'); } catch (e) { return {}; } }
+function bzMarca(h){ var L = bzLeidas(); L[h] = Date.now(); try { localStorage.setItem('buzonLeidas', JSON.stringify(L)); } catch (e) {} }
+function bzLogo(c, cls){
+  var k = BZ_LOGO[String(c || '').toLowerCase().trim()];
+  var ini = esc(String(c || '?').trim().charAt(0).toUpperCase());
+  return k ? '<img class="lg ' + (cls || '') + '" src="logos/' + k + '.jpg" alt="" onerror="this.outerHTML=\'<div class=lg>' + ini + '</div>\'">' : '<div class="lg">' + ini + '</div>';
+}
+function buzonB(){
+  var el = $('buzB'); if (!el) return;
+  var B = D && D.buzon;
+  if (!B) { el.innerHTML = ''; return; }
+  var L = bzLeidas(), I = B.items || [], n = I.filter(function(x){ return !L[x.h]; }).length;
+  el.innerHTML = '<div class="bz"><div class="bz-h"><h2>📮 Buzón</h2><span class="cnt' + (n ? '' : ' cero') + '">' + (n ? n + ' nuevo' + (n > 1 ? 's' : '') : (I.length ? 'al día' : 'vacío')) + '</span><small>de Sergio</small></div>' +
+    (I.length ? I.map(function(x){
+      return '<div class="bzf' + (L[x.h] ? ' leida' : '') + '" data-bz="' + esc(x.h) + '"><i class="pt"></i>' + bzLogo(x.c) + '<div class="tx"><div class="as"><b>' + esc(x.c) + '</b><span>' + esc(x.f || '') + '</span></div><div class="rs">' + (x.au ? '<span class="au">🎧 Audio · </span>' : '') + esc(x.r) + '</div></div></div>';
+    }).join('') : '<div class="bzf leida"><div class="tx"><div class="rs">Nada pendiente. ✨</div></div></div>') + '</div>';
+  if (bzAbierto && !I.some(function(x){ return x.h === bzAbierto; })) bzCierra();
+}
+function bzAbre(h){
+  var x = ((D.buzon || {}).items || []).filter(function(i){ return i.h === h; })[0]; if (!x) return;
+  bzMarca(h); bzAbierto = h; buzonB();
+  var m = $('bzm');
+  if (!m) { m = document.createElement('div'); m.id = 'bzm'; m.className = 'bzm'; document.body.appendChild(m); }
+  var hh = '<div class="bzm-in"><button class="volver" id="bzVolver">‹ Buzón</button><div class="cab">' + bzLogo(x.c) + '<div><b>' + esc(x.c) + '</b><span>De Sergio' + (x.f ? ' · ' + esc(x.f) : '') + '</span></div></div>';
+  if (x.au) hh += '<div class="bzr"><button id="bzPlay" disabled>…</button><div class="bar"><div><i id="bzProg"></i></div><small><span id="bzAct">Cargando el audio…</span><span>' + esc(x.dur || '') + '</span></small></div></div>';
+  hh += '<div class="cuerpo">' + esc(x.t || x.r) + '</div>';
+  if (x.p && x.p.length) hh += '<div class="preg"><h3>Lo que necesito que me digas</h3><ol>' + x.p.map(function(q){ return '<li>' + esc(q) + '</li>'; }).join('') + '</ol></div>';
+  hh += '<div class="resp"><h3>Tu respuesta</h3><textarea id="bzTxt" placeholder="Pulsa 🎙 Hablar y di lo que quieras, o escríbelo aquí. Puedes contestar con 1, 2, 3…"></textarea>' +
+    '<div class="aviso2" id="bzAvi"></div><div class="bts"><button class="b2 hablar" id="bzHablar">🎙 Hablar</button><button class="b2 enviar" id="bzEnviar">Enviar</button></div>' +
+    '<button class="b2 hecho" id="bzHecho">✅ Hecho, ya no hace falta contestar</button></div></div>';
+  m.innerHTML = hh; m.scrollTop = 0; requestAnimationFrame(function(){ m.classList.add('on'); });
+  $('bzVolver').onclick = bzCierra;
+  $('bzHablar').onclick = bzHablar;
+  $('bzEnviar').onclick = function(){
+    var t = $('bzTxt').value.trim(); if (!t) return toast('Escribe o dicta algo antes de enviarlo');
+    if (bzRec) try { bzRec.stop(); } catch (e) {}
+    var b = this; b.disabled = true;
+    mandarAlBot({tipo: 'buzon', accion: 'responder', h: h, texto: t.slice(0, 3000)}).then(function(ok){
+      b.disabled = false;
+      if (ok) { toast('✅ Respuesta enviada a tu bot: te contesta ahí'); $('bzTxt').value = ''; bzCierra(); }
+    });
+  };
+  $('bzHecho').onclick = function(){
+    var b = this; b.disabled = true;
+    mandarAlBot({tipo: 'buzon', accion: 'hecho', h: h}).then(function(ok){
+      b.disabled = false;
+      if (ok) { D.buzon.items = D.buzon.items.filter(function(i){ return i.h !== h; }); toast('✅ Hecho: ya no sale en el buzón'); bzCierra(); buzonB(); }
+    });
+  };
+  if (x.au) bzCargaAudio(h);
+}
+function bzCargaAudio(h){
+  if (!clave) clave = crypto.subtle.importKey('raw', b64(K), 'AES-GCM', false, ['decrypt']);
+  var nom = 'panel/' + ID + 'a' + h + '.bin';
+  fetch((apiSha ? RAW_SHA + apiSha + '/' : RAW) + nom, {cache: 'no-store'}).catch(function(){ return {ok: false}; })
+    .then(function(r){ return r.ok ? r : fetch(RAW + nom, {cache: 'no-store'}).catch(function(){ return {ok: false}; }); })
+    .then(function(r){ return r.ok ? r : fetch(nom, {cache: 'no-store'}); })
+    .then(function(r){ if (!r.ok) throw new Error('nodata'); return r.arrayBuffer(); })
+    .then(function(buf){ var u = new Uint8Array(buf); return clave.then(function(k){ return crypto.subtle.decrypt({name: 'AES-GCM', iv: u.slice(0, 12)}, k, u.slice(12)); }); })
+    .then(function(dat){
+      if (bzAbierto !== h) return;
+      if (bzUrl) URL.revokeObjectURL(bzUrl);
+      bzUrl = URL.createObjectURL(new Blob([dat], {type: 'audio/mp4'}));
+      bzAudio = new Audio(bzUrl); bzAudio.preload = 'auto';
+      var pl = $('bzPlay'); if (!pl) return;
+      pl.disabled = false; pl.textContent = '▶'; $('bzAct').textContent = '0:00';
+      bzAudio.ontimeupdate = function(){ var d = bzAudio.duration || 1, s = Math.floor(bzAudio.currentTime); if ($('bzProg')) $('bzProg').style.width = (100 * bzAudio.currentTime / d) + '%'; if ($('bzAct')) $('bzAct').textContent = Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); };
+      bzAudio.onended = function(){ if ($('bzPlay')) $('bzPlay').textContent = '▶'; };
+      pl.onclick = function(){ if (bzAudio.paused) { bzAudio.play(); pl.textContent = '❚❚'; } else { bzAudio.pause(); pl.textContent = '▶'; } };
+    })
+    .catch(function(){ if ($('bzAct')) $('bzAct').textContent = 'El audio aún no ha llegado: prueba en un minuto'; });
+}
+function bzCierra(){
+  bzAbierto = '';
+  if (bzAudio) { try { bzAudio.pause(); } catch (e) {} bzAudio = null; }
+  if (bzRec) try { bzRec.stop(); } catch (e) {}
+  var m = $('bzm'); if (m) m.classList.remove('on');
+}
+function bzHablar(){
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition, b = $('bzHablar'), ta = $('bzTxt');
+  var teclado = function(){ ta.focus(); $('bzAvi').textContent = '🎙 Pulsa el micro del teclado para dictar'; };
+  if (!SR) return teclado();
+  if (bzRec) { bzRec.stop(); return; }
+  var base = ta.value ? ta.value.replace(/\s*$/, ' ') : '';
+  bzRec = new SR(); bzRec.lang = 'es-ES'; bzRec.interimResults = true; bzRec.continuous = true;
+  bzRec.onresult = function(ev){ var fin = '', tmp = ''; for (var i = 0; i < ev.results.length; i++) { if (ev.results[i].isFinal) fin += ev.results[i][0].transcript; else tmp += ev.results[i][0].transcript; } ta.value = base + fin + tmp; };
+  bzRec.onerror = function(ev){ if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') teclado(); else $('bzAvi').textContent = '⚠️ El dictado se ha cortado: vuelve a pulsar 🎙 o usa el micro del teclado'; };
+  bzRec.onend = function(){ bzRec = null; b.classList.remove('oye'); b.textContent = '🎙 Hablar'; };
+  try { bzRec.start(); b.classList.add('oye'); b.textContent = '⏹ Parar'; $('bzAvi').textContent = 'Te escucho… habla con normalidad'; }
+  catch (e) { bzRec = null; teclado(); }
+}
+document.addEventListener('click', function(ev){ var f = ev.target.closest('.bzf[data-bz]'); if (f) { ev.stopPropagation(); bzAbre(f.getAttribute('data-bz')); } }, true);
 // ---------- 🚦 La cola (04/12/2026, modulos/cola.py; solo Sergio). Los minutos los cuenta la página ----------
 var COLA_COL = {RIZIA:'#ff7eb3', VELUTO:'#b48cff', NABI:'#5fd3e6', INMOFALCON:'#d9b15c'}, COLA_PAL = ['#5b8cff','#ffb43d','#4fd1c5','#f08a5d','#9ad04f','#e879f9'];
 function colaColor(j){
@@ -1434,6 +1579,7 @@ function queEs(o){
   if (o.tipo === 'bandeja') return (B[o.accion] || o.accion) + (o.texto ? ': «' + o.texto.slice(0, 120) + (o.texto.length > 120 ? '…' : '') + '»' : '');
   if (o.tipo === 'mesa') return {a: '✅ Aprobar / Enviar', c: '✏️ Cambiar', f: '🙈 Fuera'}[o.d] || 'Okey';
   if (o.tipo === 'cola') return '🚦 La cola';
+  if (o.tipo === 'buzon') return o.accion === 'hecho' ? '📮 Buzón: hecho' : '📮 Respuesta del buzón: «' + String(o.texto || '').slice(0, 120) + '»';
   if (o.tipo === 'cerrar' || o.tipo === 'cerrar_pc') return '✅ Recapitula y cierra';
   return 'Orden';
 }
