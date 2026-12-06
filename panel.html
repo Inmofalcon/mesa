@@ -2185,7 +2185,8 @@ function cartera(){
     '<div class="fri' + (k.enfrian ? '' : ' cero') + '"><b>' + k.enfrian + '</b><span>clientes enfriándose</span></div></div>' +
     '<div class="cxseg"><button data-cxv="props" class="' + (cxVista === 'props' ? 'on' : '') + '">🏠 Propiedades (' + P.length + ')</button>' +
     '<button data-cxv="cli" class="' + (cxVista === 'cli' ? 'on' : '') + '">👥 Clientes</button></div>';
-  if (cxVista === 'props') {
+  if (cxVista === 'props' && X.casas) { h += X.casas; }   // 07/12: «🏠 Mis casas» (modulos/mis_casas.py), ya pintado
+  else if (cxVista === 'props') {
     var cnt = {v: 0, a: 0, r: 0}; P.forEach(function(p){ cnt[p.sem]++; });
     h += '<div class="cxf">' + ['v', 'a', 'r'].map(function(s){ return '<button data-cxs="' + s + '" class="' + (cxSem === s ? 'on' : '') + '"><b style="color:' + SEMC[s] + '">●</b> ' + SEMT[s] + ' ' + cnt[s] + '</button>'; }).join('') + '</div>';
     var L = P.filter(function(p){ return !cxSem || p.sem === cxSem; }), corte = cxTodo.props || cxSem ? L.length : Math.min(L.length, 6);
