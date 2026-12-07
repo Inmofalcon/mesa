@@ -613,6 +613,21 @@ a{color:inherit}
 .iemp .ih h3 .ilogo{display:inline-flex;align-items:center;gap:9px}.iemp .ih h3 .ilogo img{height:30px;width:auto;display:block}
 .ini-sec{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--d);font-weight:800;margin:16px 2px 8px;display:flex;align-items:center;gap:8px}
 .ini-sec small{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:600}
+/* 07/12/2026: 📞💬✅ Hoy de Sergio (llamadas, mensajes y gestiones) */
+.hz-ok{font-size:12.5px;color:var(--ok);margin:-4px 4px 10px}.hz-mal{font-size:12.5px;color:var(--r);background:#ff4f6218;border:1px solid #ff4f6255;border-radius:10px;padding:7px 10px;margin:-4px 0 10px;cursor:pointer}
+.hz-it{display:grid;grid-template-columns:24px 1fr;gap:9px;padding:10px 4px;border-top:1px solid #ffffff10}.hz-it:first-child{border-top:0}
+.hz-it.hecho{opacity:.5}.hz-it.hecho .hz-q{text-decoration:line-through}
+.hz-chk{width:20px;height:20px;border:2px solid var(--d);border-radius:6px;margin-top:2px;display:grid;place-items:center;font-size:12px;font-weight:900}.hz-it.hecho .hz-chk{background:var(--ok);border-color:var(--ok);color:#000}
+.hz-q{font-weight:700;font-size:14px;overflow-wrap:anywhere}.hz-h{color:var(--d);font-weight:600;font-size:12px;margin-right:6px}.hz-c{color:var(--inmo);font-weight:500;font-size:12.5px}
+.hz-l{display:inline-block;font-size:11px;font-weight:800;border-radius:5px;padding:0 6px;margin-right:6px;vertical-align:1px}.hz-A{background:var(--ok);color:#000}.hz-B{background:var(--w);color:#000}.hz-C{background:#ffffff1f;color:var(--d)}
+.hz-u{color:var(--d);font-size:12.5px;margin:2px 0 4px;overflow-wrap:anywhere}.hz-est{font-size:12px;color:var(--d);margin-top:3px}
+.hz-decir{border-left:3px solid var(--inmo);padding:2px 0 2px 9px;font-size:13.5px;margin:5px 0}.hz-sin{font-size:12px;color:var(--w);margin:4px 0}
+.hz-tx{width:100%;box-sizing:border-box;background:#0f1219;color:var(--t,#eef0f5);border:1px solid #ffffff22;border-radius:9px;padding:8px 10px;font:inherit;font-size:14px;line-height:1.45;margin:5px 0;resize:vertical}
+.hz-b{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.hz-b button{font:inherit;font-size:13px;border:1px solid #ffffff22;border-radius:9px;padding:6px 11px;color:inherit;background:#ffffff0d;cursor:pointer}
+.hz-b button.hz-p{background:var(--ok);border-color:var(--ok);color:#000;font-weight:800}.hz-b button:disabled{opacity:.6}
+.hz-form input{width:100%;box-sizing:border-box;background:#0f1219;color:inherit;border:1px solid #ffffff22;border-radius:9px;padding:8px 10px;font:inherit;font-size:13.5px;margin-top:6px}
+.hz-sig{display:flex;gap:6px}.hz-sig .hz-paso{flex:1}.hz-sig .hz-fecha{width:150px;flex:none;color-scheme:dark}
+.hz-abajo{margin-top:14px;opacity:.9}
 .gdn{font-size:11.5px;color:var(--d);margin:-6px 4px 12px;padding:6px 10px;border-radius:10px;background:#ffffff08}.gdn.rojo{color:var(--r);background:#ff4f6218;border:1px solid #ff4f6255}
 .rnum{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}.rnum>div{background:#ffffff08;border-radius:12px;padding:8px 10px;border-left:3px solid var(--c)}
 .rnum b{display:block;font-size:22px;color:var(--c)}.rnum span{display:block;font-size:11.5px;font-weight:700}.rnum i{display:block;font-size:10.5px;color:var(--d);font-style:normal}
@@ -2656,8 +2671,8 @@ function sergioOrden(){   // 05/12/2026 (Sergio): Inicio = lo común; Inmofalcon
   if (sergioOrden._ya || !D || D.persona === 'Paloma') return; sergioOrden._ya = 1;
   document.body.classList.add('yo');
   var pi = $('p-inicio'), pc = $('p-como'), tabs = $('tabs');
-  var ps = document.createElement('div'); ps.id = 'pendS'; pi.appendChild(ps);   // 05/12 (Sergio): 📋 pendiente de la semana, en lugar de «Hoy hemos hecho»
-  var cq = pc.querySelector('section[data-plg="cola"]'); if (cq) pi.appendChild(cq);
+  // 07/12/2026 (Sergio: «me sobran… el pendiente de la semana… la cola»): ni pendiente de la semana ni la cola en su panel   // 05/12 (Sergio): 📋 pendiente de la semana, en lugar de «Hoy hemos hecho»
+  var cq = pc.querySelector('section[data-plg="cola"]'); if (cq) cq.style.display = 'none';
   var eq = pc.querySelector('section[data-plg="equipo"]'), ofp = $('oficina'); if (eq && ofp) ofp.parentNode.appendChild(eq);   // Equipo, dentro de La oficina
   var hb = pc.querySelector('section[data-plg="hoyB"]'); if (hb) hb.style.display = 'none';
   var pz = document.createElement('div'); pz.id = 'pizB'; pc.insertBefore(pz, tabs);
@@ -2704,12 +2719,14 @@ function inicio(){
   sergioOrden();
   var pal = D.persona === 'Paloma', T = D.tarjetas || [], h = '';
   if (!pal && D.cartera_v && !CXD) { cxCargar(); clearTimeout(inicio._t); inicio._n = (inicio._n || 0) + 1; if (inicio._n < 20) inicio._t = setTimeout(inicio, 1500); }
-  // 1. Te necesitan
-  var N = iniNec(), nR = N.filter(function(x){ return x.rojo; }).length, corte = iniTodo ? N.length : (pal ? 4 : 5);   // 07/12: Sergio, máximo 5 a la vista
-  h += plgHTML('inec', '🙋 Te necesitan', N.length ? '<b>' + N.length + '</b> ' + (N.length > 1 ? 'cosas' : 'cosa') + (nR ? ' · ' + nR + ' urgente' + (nR > 1 ? 's' : '') : '') : 'nada te espera', nR, (N.length ? 'plg-w' : ''), '<div class="inec' + (N.length ? '' : ' cero') + '"><h2><b>' + (N.length || '✓') + '</b>' + (N.length ? 'Te necesita' + (N.length > 1 ? 'n' : '') + (nR ? ' · <span style="color:var(--r)">' + nR + ' urgente' + (nR > 1 ? 's' : '') + '</span>' : '') : 'Nada te espera ahora mismo') + '</h2>' +
+  // 1. Sergio (07/12/2026, okey a la maqueta): línea de lo automático + 📞 Llamadas, 💬 Mensajes y ✅ Gestiones en lugar de «Te necesitan»
+  if (!pal) h += hzLinea() + hzHTML();
+  // Paloma: Te necesitan, como siempre
+  var N = pal ? iniNec() : [], nR = N.filter(function(x){ return x.rojo; }).length, corte = iniTodo ? N.length : (pal ? 4 : 5);   // 07/12: Sergio, máximo 5 a la vista
+  if (pal) h += plgHTML('inec', '🙋 Te necesitan', N.length ? '<b>' + N.length + '</b> ' + (N.length > 1 ? 'cosas' : 'cosa') + (nR ? ' · ' + nR + ' urgente' + (nR > 1 ? 's' : '') : '') : 'nada te espera', nR, (N.length ? 'plg-w' : ''), '<div class="inec' + (N.length ? '' : ' cero') + '"><h2><b>' + (N.length || '✓') + '</b>' + (N.length ? 'Te necesita' + (N.length > 1 ? 'n' : '') + (nR ? ' · <span style="color:var(--r)">' + nR + ' urgente' + (nR > 1 ? 's' : '') + '</span>' : '') : 'Nada te espera ahora mismo') + '</h2>' +
     N.slice(0, corte).map(function(x){ return '<div class="ini-it' + (x.rojo ? ' rojo' : '') + '" ' + x.a + '><div class="ic">' + x.ic + '</div><div class="tx"><b>' + esc(x.b) + '</b><span>' + esc(x.s) + '</span></div><div class="ed">' + esc(x.ed) + '</div>' + (x.bq ? '<button class="ini-hecho" data-ihecho="' + esc(x.bq) + '">✓ Gestionado</button>' : '') + '</div>'; }).join('') +
     (N.length > corte ? '<button class="mas" id="iniMas" style="margin-top:6px">' + (pal ? 'Ver las ' + N.length : 'y ' + (N.length - corte) + ' más') + '</button>' : (iniTodo && N.length > (pal ? 4 : 5) ? '<button class="mas" id="iniMas" style="margin-top:6px">Recoger</button>' : '')) + '</div>' + (N.length ? '' : '<div class="vacio" style="font-size:12px">Nada te espera ahora mismo.</div>'));
-  if (!pal && D.ruido) h += ruidoHTML();   // 07/12 «menos ruido»
+  // 07/12 tarde (Sergio): fuera números de la semana, casas que se mueven y por ordenar (los números siguen en numeros_semana.json para el viernes)
   var PZ = T.filter(function(t){ return t.id === 'pizarra:paloma'; })[0];   // 04/12: 📌 pizarra de Paloma (Sergio y Paloma)
   var pzH = '';
   if (PZ && (PZ.detalle || []).length) pzH = '<div class="pzr"><h3>📌 ' + (pal ? 'Tu pizarra: lo que falta de ti' : 'Pizarra: pendiente de Paloma') + '<small>' + PZ.detalle.length + '</small></h3><ol>' +
@@ -2722,7 +2739,7 @@ function inicio(){
   if (!pal && $('pendS')) $('pendS').innerHTML = pendHTML();
   if (pal && D.semana) h += plgHTML('isem', '🗓 Semana BOAFE', semRes(), (D.semana.cifras || {}).okey || 0, '', semanaHTML());
   if (!pal && D.semana && D.semana.plan) h += plgHTML('ipub', '🗓 Publicaciones BOAFE', plRes(), 0, '', planHTML());   // 05/12 23:30 (Sergio: «no me sale en mi oficina»): también en SU Inicio   // 05/12: debajo de la pizarra (Sergio la ve dentro de BOAFE)
-  var bdH = iniBD(), BD = D.buenos_dias || {};   // 04/12: ☀️ Buenos días (solo Sergio)
+  var bdH = pal ? iniBD() : '', BD = D.buenos_dias || {};   // 07/12 tarde (Sergio: «el buenos días… me sobra»): fuera de su panel   // 04/12: ☀️ Buenos días (solo Sergio)
   if (bdH) {   // 04/12 13:09 (Sergio: «que el buenos días se pueda plegar a un toque»): resumen corto; un buenos días nuevo sale abierto otra vez
     var bdLl = BD.llamadas && !BD.llamadas.vistas && !bdAb._vistas, bdFl = BD.falta && !(/llamad/i.test(BD.falta) && BD.llamadas && !bdLl) ? String(BD.falta) : '';
     var bdFt = bdFl ? (/llamad/i.test(bdFl) ? 'llamadas' : (bdFl.length > 38 ? bdFl.slice(0, 36).replace(/\s+\S*$/, '') + '…' : bdFl)) : (bdLl ? 'llamadas' : '');
@@ -2778,6 +2795,7 @@ function inicio(){
   g += '<div class="icard" data-emp="' + (pal ? 'boafe' : 'todo') + '" data-sec2="hoyB"><h4>✅ Hecho hoy<small>' + (HI.length || '') + '</small></h4><div class="ihc">' +
     (chips.join('') || '<span class="e">Todavía nada terminado hoy.</span>') + '</div></div>';
   h += plgHTML('hoyIni', '📅 Hoy', (ag && ag.length ? ag.length + ' en agenda · ' : '') + mv.length + ' en marcha · ' + HI.length + ' hecho' + (HI.length === 1 ? '' : 's'), 0, '', '<div class="ini-g">' + g + '</div>');
+  if (!pal) h += hzAbajo();   // 07/12: plegado abajo: esperando a que contesten, lo automático de hoy y mañana
   el.innerHTML = h;
   oficina();
   empNav();
@@ -2824,6 +2842,216 @@ function ordEnv(){ try { return JSON.parse(localStorage.getItem('panel_ord_envia
 (function(){ try { if (!localStorage.getItem('panel_ruido_v1')) {   // una vez: la oficina vuelve a «plegada de serie» aunque antes se abriera
   var m = JSON.parse(localStorage.getItem('panel_plegables') || '{}') || {}; Object.keys(m).forEach(function(k){ if (/\|oficina$/.test(k)) delete m[k]; });
   localStorage.setItem('panel_plegables', JSON.stringify(m)); localStorage.setItem('panel_ruido_v1', '1'); } } catch (e) {} })();   // corre antes de que se lea plgMem (más abajo)
+// ---------- 📞💬✅ HOY: LLAMADAS, MENSAJES Y GESTIONES (07/12/2026 17:25, okey de Sergio a la maqueta: «llamadas, mensajes y gestiones
+// sustituirían a Te necesitan, y serían 3 desplegables. Y BOAFE es otra movida: iría como ahora, al lado de Inmofalcon»). Solo Sergio.
+// · 📞 Llamadas: avisos 📞 de hoy de su agenda + llamadas perdidas de la bandeja sin mensaje preparado. «Qué decir» SOLO si el aviso lo trae
+//   (agenda_panel.ps1 lo copia de la descripción); si no, «pídeselo al comercial». Nunca se inventa un guion.
+// · 💬 Mensajes: sus okeys de la mesa y las consultas de la bandeja con texto preparado. El texto se EDITA en la propia tarjeta y «Enviar» usa
+//   lo de siempre: mesa ({tipo:'mesa', d:'a'}, o d:'e' con su texto si lo ha tocado: mesa.py) y bandeja ({accion:'enviar', texto}: bandeja_acciones.py).
+//   Cada uno sale por su canal (WhatsApp de escritorio, Idealista, correo). Doble toque para enviar, como siempre.
+// · ✅ Gestiones: avisos suyos de hoy que no son llamada, ni cita con hora (icono de cita), ni de las máquinas (salvia) ni de BOAFE (rosa);
+//   y los partes FALTA de las máquinas que le necesitan.
+// «Hecha» manda una orden al bot: aviso a gris (colorId 8), cómo fue y siguiente paso con fecha al EXPEDIENTE y al FICHERO.
+// Lo marcado se queda tachado y al final (en este aparato, solo hoy; lo gris de la agenda cuenta como hecho venga de donde venga).
+var HZ_LS = 'panel_hoy_marcas', hzEd = {}, hzForm = {};
+var HZ_CITA = /^(📍|🏠|🔑|🤝|✍|🎥|🩺|☕|🍽|🏋|🥊|🦷|💈|✈|🚗|🎂|🌙|🌅|☀|🎨|📸|🎬|🎉)/;
+function hzHoy(){ var a = new Date(); return new Date(a.getTime() - a.getTimezoneOffset()*60000).toISOString().slice(0, 10); }
+function hzMan(){ var a = new Date(); a.setDate(a.getDate() + 1); return new Date(a.getTime() - a.getTimezoneOffset()*60000).toISOString().slice(0, 10); }
+function hzMarcas(){ try { var m = JSON.parse(localStorage.getItem(HZ_LS) || '{}') || {}; return m[hzHoy()] || {}; } catch (e) { return {}; } }
+function hzMarca(id, v){ try { var m = {}, d = hzHoy(); try { m = JSON.parse(localStorage.getItem(HZ_LS) || '{}') || {}; } catch (e) {}
+  var n = {}; n[d] = m[d] || {}; n[d][id] = v; localStorage.setItem(HZ_LS, JSON.stringify(n)); } catch (e) {} }
+function hzLetra(nombre, tel){   // solo la que ya está en el FICHERO (columna «Letra», la pone el jefe de ventas)
+  var L = (D.ruido && D.ruido.letras) || [], t = String(tel || '').replace(/\D/g, '').slice(-9), n = String(nombre || '').toLowerCase();
+  for (var i = 0; i < L.length; i++) { var x = L[i];
+    if (t && x.t && x.t === t) return x.l;
+    var pn = String(x.n || '').toLowerCase().split(/\s+/)[0]; if (pn && pn.length > 2 && n && new RegExp('(^|[^a-záéíóúñ])' + pn.replace(/[.*+?^${}()|[\]\\]/g, '') + '([^a-záéíóúñ]|$)').test(n)) return x.l; }
+  return '';
+}
+function hzLetraH(l){ return l ? '<span class="hz-l hz-' + l + '">' + l + '</span>' : ''; }
+function hzTel(s){ var m = String(s || '').match(/(?:\+?34)?\s*([6789]\d{2})\s?(\d{2,3})\s?(\d{2,3})\s?(\d{2,3})?/); return m ? (m[1] + m[2] + m[3] + (m[4] || '')).replace(/\D/g, '') : ''; }
+function hzAgendaHoy(){
+  var A = D.agenda && D.agenda.items || [], hoy = hzHoy();
+  return A.filter(function(x){ return (x.dia == null || x.dia === hoy) && !x.todo && x.color != '2' && x.color != '4'; });
+}
+function hzTipo(x){ var t = String(x.texto || '').trim();
+  if (!t || /DEL D[ÍI]A/i.test(t)) return '';
+  if (/^📞/.test(t)) return 'llamada';
+  if (HZ_CITA.test(t)) return '';
+  return 'gestion'; }
+function hzHoraDe(re){ var x = hzAgendaHoy().filter(function(y){ return re.test(y.texto || ''); })[0]; return x ? x.hora : ''; }
+function hzDatos(){
+  var M = hzMarcas(), hoy = hzHoy(), ll = [], ms = [], ge = [];
+  hzAgendaHoy().forEach(function(x){ var tp = hzTipo(x); if (!tp) return;
+    var id = 'ag:' + x.hora + ':' + String(x.texto).slice(0, 40), tit = String(x.texto).replace(/^\S+\s*/, '');
+    var o = {id: id, fuente: 'agenda', hora: x.hora, titulo: x.texto, quien: tit, nota: x.nota || '', decir: x.decir || [], gris: x.color == '8', m: M[id]};
+    o.letra = hzLetra(tit + ' ' + (x.nota || ''), hzTel(tit + ' ' + (x.nota || '')));
+    o.hecho = o.gris || !!(o.m && o.m.k);
+    (tp === 'llamada' ? ll : ge).push(o); });
+  ((D.bandeja || {}).consultas || []).forEach(function(c){
+    if (bHechos[c.id] && !(M['b:' + c.id])) return;
+    var m = M['b:' + c.id];
+    if (c.respuesta) ms.push({id: 'b:' + c.id, fuente: 'bandeja', c: c, quien: c.quien, tel: c.tel, letra: hzLetra(c.quien, c.tel), casa: c.de || '', ult: c.mensaje ? '«' + c.mensaje + '»' : (c.contexto || ''),
+      texto: c.respuesta, canal: c.dest || '', m: m, hecho: !!m || c.accion === 'enviando', estado: c.accion_txt || ''});
+    else if (c.canal === 'll') ll.push({id: 'b:' + c.id, fuente: 'bandeja', c: c, hora: '', titulo: c.quien, quien: c.quien + (c.tel ? ' · ' + c.tel : ''), nota: c.contexto || c.mensaje || '', decir: [],
+      letra: hzLetra(c.quien, c.tel), m: m, hecho: !!m});
+  });
+  var Lg = (typeof luego === 'function') ? luego() : {}, ahora = Date.now();
+  (D.okeys || []).forEach(function(o){
+    if (o.mio && o.solo_aviso && o.empresa !== 'boafe') {   // avisos de la mesa («Entendido»): son gestiones; «Hecha» = Entendido
+      var ma = M['ok:' + o.id]; if (!okVivo(o) && !ma) return;
+      ge.push({id: 'ok:' + o.id, fuente: 'aviso', o: o, hora: '', titulo: o.quien, quien: o.quien, nota: o.texto || o.contexto || '', decir: [], m: ma, hecho: !okVivo(o) || !!ma});
+      return; }
+    if (!o.mio || o.solo_aviso || !o.respuesta || o.empresa === 'boafe') return;
+    var m = M['ok:' + o.id], vivo = okVivo(o);
+    if (vivo && Lg[o.id] && Lg[o.id] > ahora) return;
+    if (!vivo && !m) return;
+    ms.push({id: 'ok:' + o.id, fuente: 'okey', o: o, quien: o.quien, letra: hzLetra(o.quien, hzTel(o.destino)), casa: o.ficha || o.que || '', ult: o.llego ? '«' + o.llego + '»' : (o.contexto || ''),
+      texto: o.respuesta, canal: o.destino || '', m: m, hecho: !vivo || !!m, estado: (okLoc[o.id] && okLoc[o.id].t) || o.dec_txt || ''});
+  });
+  var vis = typeof ruVisto === 'function' ? ruVisto() : {};
+  ((D.ruido && D.ruido.partes) || []).forEach(function(p){
+    if (p.estado !== 'FALTA' || !p.sergio) return;
+    var id = 'pt:' + p.id, m = M[id];
+    if (vis[p.id] && !m) return;
+    ge.push({id: id, fuente: 'parte', p: p, hora: p.t ? hhmm(p.t) : '', titulo: p.nombre, quien: p.nombre, nota: p.resumen || '', decir: [], m: m, hecho: !!m});
+  });
+  var ord = function(a, b){ return (a.hecho - b.hecho) || String(a.hora || '99').localeCompare(String(b.hora || '99')); };
+  ll.sort(ord); ge.sort(ord); ms.sort(function(a, b){ return a.hecho - b.hecho; });
+  return {ll: ll, ms: ms, ge: ge};
+}
+function hzBotsMarcar(x, llamada){
+  if (x.hecho) return '<div class="hz-est">' + esc(x.gris && !x.m ? 'Hecho (en gris en la agenda)' : x.m ? x.m.t : '') + '</div>';
+  var fv = typeof hzForm[x.id] === 'object' ? hzForm[x.id] : {};
+  if (hzForm[x.id]) return '<div class="hz-form" data-hzf="' + esc(x.id) + '"><input class="hz-como" placeholder="¿Cómo fue? (una línea, si quieres)" maxlength="200" value="' + esc(fv.como || '') + '">' +
+    '<div class="hz-sig"><input class="hz-paso" placeholder="Siguiente paso (opcional)" maxlength="160" value="' + esc(fv.paso || '') + '"><input class="hz-fecha" type="date" min="' + hzHoy() + '" value="' + esc(fv.fecha || '') + '"></div>' +
+    '<div class="hz-b"><button type="button" class="hz-p" data-hzok="' + esc(x.id) + '">✓ Marcar hecha</button><button type="button" data-hzno="' + esc(x.id) + '">Cancelar</button></div></div>';
+  return '<div class="hz-b"><button type="button" class="hz-p" data-hzh="' + esc(x.id) + '">✓ Hecha</button>' +
+    (llamada ? '<button type="button" data-hznc="' + esc(x.id) + '">No lo cogió</button>' : '') +
+    (x.fuente === 'agenda' ? '<button type="button" data-hzmv="' + esc(x.id) + '">Mover a mañana</button>' : '') + '</div>';
+}
+function hzItem(x, llamada){
+  var decir = (x.decir || []).length ? '<div class="hz-decir">' + x.decir.map(function(d, i){ return (i + 1) + '. ' + esc(String(d).replace(/^\s*\d+[.)]\s*/, '')); }).join('<br>') + '</div>' :
+    (llamada ? '<div class="hz-sin">Sin «qué decir» apuntado: pídeselo al comercial</div>' : '');
+  return '<div class="hz-it' + (x.hecho ? ' hecho' : '') + '" data-hzi="' + esc(x.id) + '"><div class="hz-chk">' + (x.hecho ? '✓' : '') + '</div><div class="hz-cu">' +
+    '<div class="hz-q">' + hzLetraH(x.letra) + (x.hora ? '<span class="hz-h">' + esc(x.hora) + '</span>' : '') + esc(x.quien) + '</div>' +
+    (x.nota ? '<div class="hz-u">' + esc(x.nota) + '</div>' : '') + (x.hecho ? '' : decir) + hzBotsMarcar(x, llamada) + '</div></div>';
+}
+function hzMsg(x){
+  var can = /whatsapp/i.test(x.canal) ? 'WhatsApp' : /idealista/i.test(x.canal) ? 'Idealista' : /correo|gmail|@/i.test(x.canal) ? 'correo' : /instagram/i.test(x.canal) ? 'Instagram' :
+    /facebook/i.test(x.canal) ? 'Facebook' : /tiktok/i.test(x.canal) ? 'TikTok' : '';
+  var txt = hzEd[x.id] != null ? hzEd[x.id] : x.texto;
+  return '<div class="hz-it' + (x.hecho ? ' hecho' : '') + '" data-hzi="' + esc(x.id) + '"><div class="hz-chk">' + (x.hecho ? '✓' : '') + '</div><div class="hz-cu">' +
+    '<div class="hz-q">' + hzLetraH(x.letra) + esc(x.quien) + (x.casa ? ' <span class="hz-c">· ' + esc(x.casa) + '</span>' : '') + '</div>' +
+    (x.ult && !x.hecho ? '<div class="hz-u">' + esc(String(x.ult).slice(0, 220)) + '</div>' : '') +
+    (x.hecho ? '<div class="hz-est">' + esc(x.estado || (x.m && x.m.t) || 'Hecho') + '</div>' :
+      (x.estado ? '<div class="hz-est">' + esc(x.estado) + '</div>' : '') +
+      '<textarea class="hz-tx" data-hzt="' + esc(x.id) + '" rows="' + Math.min(9, Math.max(2, String(txt).split('\n').length + 1)) + '" maxlength="1000">' + esc(txt) + '</textarea>' +
+      '<div class="hz-b"><button type="button" class="hz-p" data-hzenv="' + esc(x.id) + '">Enviar' + (can ? ' por ' + can : '') + '</button><button type="button" data-hztar="' + esc(x.id) + '">Más tarde</button>' +
+      '<button type="button" data-hzfu="' + esc(x.id) + '">No enviar</button></div>') + '</div></div>';
+}
+function hzHTML(){
+  var Z = hzDatos(), h = '', cnt = function(L){ return L.filter(function(x){ return x.hecho; }).length + ' de ' + L.length; };
+  var hL = hzHoraDe(/LLAMADAS DEL D/i), hM = hzHoraDe(/MENSAJES DEL D/i);
+  var pend = function(L){ return L.filter(function(x){ return !x.hecho; }).length; };
+  hzHTML._pend = {hzll: pend(Z.ll), hzms: pend(Z.ms), hzge: pend(Z.ge)};   // antes de pintar: los que tienen algo, abiertos de serie
+  h += plgHTML('hzll', '📞 Llamadas', (hL ? hL + ' · ' : '') + cnt(Z.ll), 0, 'hz', Z.ll.length ? Z.ll.map(function(x){ return hzItem(x, true); }).join('') : '<div class="vacio" style="font-size:12px">Ninguna llamada apuntada para hoy.</div>');
+  h += plgHTML('hzms', '💬 Mensajes', (hM ? hM + ' · ' : '') + cnt(Z.ms) + ' enviados', 0, 'hz', Z.ms.length ? Z.ms.map(hzMsg).join('') : '<div class="vacio" style="font-size:12px">Ningún mensaje por mandar.</div>');
+  h += plgHTML('hzge', '✅ Gestiones', cnt(Z.ge), 0, 'hz', Z.ge.length ? Z.ge.map(function(x){ return hzItem(x, false); }).join('') : '<div class="vacio" style="font-size:12px">Ninguna gestión para hoy.</div>');
+  return h;
+}
+function hzLinea(){   // arriba, una línea: lo automático, bien o qué falló (partes FALLO de hoy + guardián)
+  var R = D.ruido || {}, G = R.guardian || {}, mal = (R.partes || []).filter(function(p){ return p.estado === 'FALLO'; });
+  var txt = mal.map(function(p){ return p.nombre; });
+  if (G.rojo) txt.unshift('el guardián de las tareas no da vueltas' + (G.t ? ' desde las ' + hhmm(G.t) : ''));
+  if (!txt.length) return '<div class="hz-ok">✓ Todo lo automático bien' + (G.t ? ' · última vuelta ' + hhmm(G.t) : '') + '</div>';
+  return '<div class="hz-mal" data-hzmal="1">⛔ Ha fallado: ' + esc(txt.join(' · ')) + '</div>';
+}
+function hzAbajo(){   // abajo y plegado: esperando a que contesten, lo automático de hoy, mañana
+  var R = D.ruido || {}, E = (D.bandeja || {}).esperando || [], P = R.partes || [], bien = P.filter(function(p){ return p.estado === 'HECHO'; }).length;
+  var man = (D.agenda && D.agenda.items || []).filter(function(x){ return x.dia === hzMan() && !x.todo; }), h = '';
+  h += plgHTML('hzesp', '⏳ Esperando a que contesten', E.length ? '<b>' + E.length + '</b>' : 'nadie', 0, '',
+    E.length ? E.map(function(x){ return '<div class="ini-it"><div class="ic">⏳</div><div class="tx"><b>' + esc(x.quien) + '</b><span>' + esc(x.que || '') + '</span></div><div class="ed">' + (x.desde ? esc(cuando(x.desde)) : '') + '</div></div>'; }).join('') : '<div class="vacio" style="font-size:12px">Nadie a quien estemos esperando.</div>');
+  h += plgHTML('hzaut', '🤖 Lo automático de hoy', P.length ? '<b>' + bien + '</b> bien' + (P.length - bien ? ' · ' + (P.length - bien) + ' con algo' : '') : 'aún sin partes', 0, '',
+    P.length ? P.map(function(p){ var c = p.estado === 'HECHO' ? 'var(--ok)' : p.estado === 'FALLO' ? 'var(--r)' : 'var(--w)';
+      return '<div class="ini-it" data-ipt="' + esc(p.id) + '"><div class="ic" style="color:' + c + '">' + (p.estado === 'HECHO' ? '✓' : p.estado === 'FALLO' ? '⛔' : '⚠️') + '</div><div class="tx"><b>' + esc(p.nombre) + '</b><span>' + esc(p.resumen || '') + '</span></div><div class="ed">' + (p.t ? hhmm(p.t) : '') + '</div></div>'; }).join('')
+      : '<div class="vacio" style="font-size:12px">Ninguna tarea ha dejado parte todavía hoy.</div>');
+  h += plgHTML('hzman', '🌙 Mañana', man.length ? man.length + ' en la agenda' : 'nada apuntado', 0, '',
+    man.length ? man.map(function(x){ return '<div class="ini-it"><div class="ic">' + esc(x.hora || '·') + '</div><div class="tx"><b>' + esc(x.texto) + '</b>' + (x.nota ? '<span>' + esc(x.nota) + '</span>' : '') + '</div></div>'; }).join('')
+      : '<div class="vacio" style="font-size:12px">' + (D.agenda && D.agenda.items ? 'Nada apuntado para mañana.' : 'La agenda aún no ha llegado.') + '</div>');
+  return '<div class="hz-abajo">' + h + '</div>';
+}
+function hzBusca(id){ var Z = hzDatos(); return Z.ll.concat(Z.ms, Z.ge).filter(function(x){ return x.id === id; })[0]; }
+function hzFecha(f){ if (!f) return ''; var p = f.split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : f; }
+function hzOrdenHecha(x, como, paso, fecha, tipo){
+  var t = '✅ ' + (tipo === 'llamada' ? 'Llamada hecha' : 'Gestión hecha') + ' (desde el panel, Sergio): «' + x.titulo + '»' + (x.hora ? ' de hoy a las ' + x.hora : '') + '. ';
+  if (x.fuente === 'agenda') t += 'Pon ESE aviso de hoy en gris (colorId 8) en la agenda de sergio@inmofalcon.com, sin tocar nada más. ';
+  if (x.fuente === 'parte') t += 'Es un parte de las tareas automáticas («' + (x.nota || '') + '»): ya está atendido. ';
+  if (como) t += 'Cómo fue, en sus palabras: «' + como + '». ';
+  if (paso) t += 'Siguiente paso: «' + paso + '»' + (fecha ? ' para el ' + hzFecha(fecha) : ' (sin fecha: pon la que toque y dímelo)') + '. ';
+  if (como || paso) t += 'Apúntalo en la «Última hora» del EXPEDIENTE.md del cliente o de la casa y, si es un comprador, en su fila del FICHERO (hoja Compradores: «Último contacto» y «Siguiente paso con fecha»). Si no está claro de quién es el expediente, no lo inventes: dilo en tu respuesta.';
+  return t.slice(0, 3500);
+}
+function hzRepinta(){ if (typeof inicio === 'function') inicio(); }
+document.addEventListener('input', function(ev){ var t = ev.target; if (!t || !t.getAttribute) return;
+  if (t.getAttribute('data-hzt')) hzEd[t.getAttribute('data-hzt')] = t.value;
+  var f = t.closest && t.closest('.hz-form'); if (f) { var k = f.getAttribute('data-hzf'); hzForm[k] = {como: f.querySelector('.hz-como').value, paso: f.querySelector('.hz-paso').value, fecha: f.querySelector('.hz-fecha').value}; } }, true);   // si el panel se repinta mientras escribe, no se pierde
+document.addEventListener('click', function(ev){
+  if (!D || D.persona === 'Paloma') return;
+  var b = ev.target.closest('[data-hzh],[data-hzno],[data-hzok],[data-hznc],[data-hzmv],[data-hzenv],[data-hztar],[data-hzfu],[data-hzmal]'); if (!b) return;
+  ev.stopPropagation();
+  if (b.hasAttribute('data-hzmal')) { var pp = document.querySelector('section[data-plg="hzaut"]'); if (pp) { if (!pp.classList.contains('on')) { var hb = pp.querySelector('.plg-h'); if (hb) hb.click(); } pp.scrollIntoView({behavior: 'smooth', block: 'start'}); } return; }
+  var id = b.getAttribute('data-hzh') || b.getAttribute('data-hzno') || b.getAttribute('data-hzok') || b.getAttribute('data-hznc') || b.getAttribute('data-hzmv') ||
+    b.getAttribute('data-hzenv') || b.getAttribute('data-hztar') || b.getAttribute('data-hzfu'), x = hzBusca(id); if (!x) return;
+  var tipo = hzDatos().ll.some(function(y){ return y.id === id; }) ? 'llamada' : 'gestion';
+  if (b.hasAttribute('data-hzh')) { hzForm[id] = 1; hzRepinta(); var f = document.querySelector('[data-hzf="' + id.replace(/"/g, '\\"') + '"] .hz-como'); if (f) f.focus(); return; }
+  if (b.hasAttribute('data-hzno')) { delete hzForm[id]; return hzRepinta(); }
+  if (b.hasAttribute('data-hzok')) {
+    var fm = b.closest('.hz-form'), como = fm.querySelector('.hz-como').value.trim(), paso = fm.querySelector('.hz-paso').value.trim(), fecha = fm.querySelector('.hz-fecha').value;
+    var fin = function(){ delete hzForm[id]; hzMarca(id, {k: 'hecha', t: '✓ Hecha ' + hhmm(Date.now()/1000) + (como ? ' · ' + como : '') + (paso ? ' · luego: ' + paso + (fecha ? ' (' + hzFecha(fecha) + ')' : '') : '')});
+      if (x.fuente === 'parte' && typeof ruGuardaVisto === 'function') ruGuardaVisto(x.p.id); toast('✓ Hecha' + (x.fuente === 'agenda' ? ': el aviso se pone en gris' : '')); hzRepinta(); };
+    if (x.fuente === 'bandeja') return bMandar({tipo: 'bandeja', id: x.c.id, accion: 'hecho'}, b, function(){ bHechos[x.c.id] = 1;
+      if (como || paso) mandarAlBot({tipo: 'orden', texto: hzOrdenHecha(x, como, paso, fecha, tipo)}); fin(); });
+    if (x.fuente === 'parte' && !como && !paso) return fin();
+    if (x.fuente === 'aviso') return bMandar({tipo: 'mesa', l: x.o.l, i: x.o.i, d: 'a', h: '', c: ''}, b, function(){ okLoc[x.o.id] = {k: 'ok', t: '👍 Entendido'};
+      if (como || paso) mandarAlBot({tipo: 'orden', texto: hzOrdenHecha(x, como, paso, fecha, tipo)}); fin(); });
+    return bMandar({tipo: 'orden', texto: hzOrdenHecha(x, como, paso, fecha, tipo)}, b, fin);
+  }
+  if (b.hasAttribute('data-hznc')) {
+    var t1 = '📞 Llamada SIN respuesta (desde el panel, Sergio): «' + x.titulo + '»' + (x.hora ? ' de hoy a las ' + x.hora : '') + '. ' +
+      (x.fuente === 'agenda' ? 'Pon ese aviso de hoy en gris (colorId 8) y crea uno igual (mismo título y descripción) el siguiente día laborable a la misma hora, o la primera media hora libre sin solapar. ' : 'Crea un aviso 📞 con su nombre el siguiente día laborable a las 11:00, o la primera media hora libre sin solapar, con el contexto dentro. ') +
+      'Apunta en la «Última hora» de su EXPEDIENTE.md, si lo tiene, «' + hzFecha(hzHoy()) + ' llamada sin respuesta». No le escribas a nadie.';
+    return bMandar({tipo: 'orden', texto: t1}, b, function(){ if (x.fuente === 'bandeja') bHechos[x.c.id] = 1; hzMarca(id, {k: 'nocogio', t: '📵 No lo cogió ' + hhmm(Date.now()/1000) + ' · se vuelve a poner mañana'}); toast('Apuntado: mañana se vuelve a llamar'); hzRepinta(); });
+  }
+  if (b.hasAttribute('data-hzmv')) {
+    var t2 = '➡️ Mover a mañana (desde el panel, Sergio): el aviso de hoy de las ' + x.hora + ' «' + x.titulo + '» pásalo al siguiente día laborable, a la misma hora si está libre (si no, la primera media hora libre sin solapar), sin cambiar nada más.';
+    return bMandar({tipo: 'orden', texto: t2}, b, function(){ hzMarca(id, {k: 'mover', t: '➡️ Movida a mañana'}); toast('Se pasa a mañana'); hzRepinta(); });
+  }
+  if (b.hasAttribute('data-hzenv')) {
+    var ta = document.querySelector('[data-hzt="' + id.replace(/"/g, '\\"') + '"]'), txt = (ta ? ta.value : x.texto).replace(/\r/g, '').trim(), ed = txt !== String(x.texto).replace(/\r/g, '').trim();
+    if (!txt) { toast('✏️ Escribe el mensaje'); return; }
+    if (ed && txt.length > 1000) { toast('⚠️ Muy largo para mandarlo editado (máximo 1000 letras)'); return; }
+    if (!b._seguro) { b._seguro = true; var et = b.textContent; b.textContent = '¿Seguro? Toca otra vez'; b.style.background = 'var(--w)';
+      setTimeout(function(){ if (b && !b.disabled) { b._seguro = false; b.textContent = et; b.style.background = ''; } }, 5000); return; }
+    if (x.fuente === 'okey') { var o = x.o;
+      return bMandar({tipo: 'mesa', l: o.l, i: o.i, d: ed ? 'e' : 'a', h: o.h || '', c: ed ? txt : ''}, b, function(){
+        okLoc[o.id] = {k: 'marcha', t: 'Enviando… desde las ' + hhmm(Date.now()/1000) + (ed ? ' (con tu texto)' : '')}; hzMarca(id, {k: 'enviado', t: okLoc[o.id].t}); delete hzEd[id];
+        if (typeof okeys === 'function') okeys(); hzRepinta(); }); }
+    var c = x.c;
+    if (c.puede_solo === false) { bCopiar(txt); bAbrir(c.abrir); toast('Texto copiado: pégalo en el chat que se ha abierto'); }
+    return bMandar({tipo: 'bandeja', id: c.id, accion: 'enviar', h: c.h, texto: ed ? txt : ''}, b, function(){
+      c.accion = 'enviando'; c.accion_txt = 'Enviando… desde las ' + hhmm(Date.now()/1000) + (ed ? ' (con tu texto)' : '') + (/WhatsApp/.test(c.dest || '') ? ' (no toques el ratón ni el teclado unos 40 s)' : '');
+      hzMarca(id, {k: 'enviado', t: c.accion_txt}); delete hzEd[id]; hzRepinta(); });
+  }
+  if (b.hasAttribute('data-hztar')) {
+    if (x.fuente === 'okey') { var L = luego(); L[x.o.id] = Date.now() + 3*3600*1000; localStorage.setItem('panel_luego', JSON.stringify(L)); toast('⏰ Te lo vuelvo a enseñar en 3 horas'); return hzRepinta(); }
+    return bMandar({tipo: 'bandeja', id: x.c.id, accion: 'tarde'}, b, function(){ bHechos[x.c.id] = 1; toast('⏰ Te lo vuelvo a enseñar en 2 horas'); hzRepinta(); });
+  }
+  if (b.hasAttribute('data-hzfu')) {
+    if (x.fuente === 'okey') return bMandar({tipo: 'mesa', l: x.o.l, i: x.o.i, d: 'f', h: x.o.h || '', c: ''}, b, function(){ okLoc[x.o.id] = {k: 'fuera', t: '🙈 No se envía'}; hzMarca(id, {k: 'no', t: '🙈 No se envía'}); hzRepinta(); });
+    return bMandar({tipo: 'bandeja', id: x.c.id, accion: 'no'}, b, function(){ bHechos[x.c.id] = 1; hzMarca(id, {k: 'no', t: '🙈 No se envía'}); hzRepinta(); });
+  }
+}, true);
+
 function ruidoHTML(){
   var R = D.ruido || {}, h = '', now = Date.now()/1000;
   // Guardián: siempre a la vista, una línea
@@ -3033,7 +3261,7 @@ document.addEventListener('click', function(ev){
 // Cada bloque: cabecera (icono, título, resumen, punto rojo si hay algo urgente, flecha). Abiertos de serie solo los de acción o de hoy.
 // Lo que abre y cierra Sergio (o Paloma) se recuerda en este aparato, por vista y por persona (localStorage «panel_plegables»).
 // Los datos nuevos NO cambian lo abierto: lo de serie se decide la primera vez que sale el bloque y se queda así hasta que lo toque.
-var PLG_LS = 'panel_plegables', PLG_INI = {inec:1, ibd:1, hoyIni:1, oficina:1, ipiz:1, inum:1, imov:1, iord:1, ipar:1, ienc:1};   // 07/12: + bloques de «menos ruido»
+var PLG_LS = 'panel_plegables', PLG_INI = {inec:1, ibd:1, hoyIni:1, oficina:1, ipiz:1, inum:1, imov:1, iord:1, ipar:1, ienc:1, hzll:1, hzms:1, hzge:1, hzesp:1, hzaut:1, hzman:1};   // 07/12 tarde: Hoy de Sergio   // 07/12: + bloques de «menos ruido»
 var plgMem = (function(){ try { return JSON.parse(localStorage.getItem(PLG_LS) || '{}') || {}; } catch (e) { return {}; } })(), plgSes = {};
 function plgVista(k){ return PLG_INI[k] ? 'inicio' : k === 'linea' ? 'lado' : 'como:' + (D && D.persona === 'Paloma' ? 'boafe' : filtro); }
 function plgK(k){ var B = k === 'ibd' && D && D.buenos_dias; return ((D && D.persona) || '?') + '|' + plgVista(k) + '|' + k + (B ? '|' + (B.hecho ? new Date(B.hecho * 1000).toDateString() : new Date().toDateString()) : ''); }
@@ -3041,6 +3269,7 @@ function plgDef(k){
   if (!D) return true;
   if (k === 'bandeja') return ((D.bandeja || {}).consultas || []).some(function(x){ return !bHechos[x.id]; });
   if (k === 'bloques') return (D.tarjetas || []).some(function(t){ return visible(t) && t.empresa !== 'bots' && (t.estado === 'rojo' || t.estado === 'mueve' || !!t.espera); });
+  if (/^hz(ll|ms|ge)$/.test(k)) return !!((hzHTML._pend || {})[k]);   // 07/12: llamadas, mensajes y gestiones: abiertos si tienen algo por hacer
   return !!{inec:1, ibd:1, hoyIni:1, hoyB:1, linea:1, pendS:1, inum:1, imov:1}[k];   // 07/12 «menos ruido»: la oficina (conversaciones del ordenador), plegada; números y casas que se mueven, abiertos   // 05/12: oficina y pendiente de la semana, abiertos (Sergio)
 }
 function plgOn(k){ if (k === 'semanaB' && filtro === 'boafe') return true;   // 06/12 (Sergio): el calendario, arriba y fijo
