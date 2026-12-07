@@ -1315,7 +1315,15 @@ function pintar(antes){
 }
 // 07/12 (Sergio: «categorízalo, se hace pesadísima a la vista»): pizarra agrupada por cliente (modulos/pizarra.py → PZ.grupos)
 function pizLi(x){ if (x && typeof x === 'object') return '<li class="pzc" data-pzh="' + esc(x.h) + '"><label><input type="checkbox" class="pzk"> <span>' + pizLi(x.t).replace(/^<li>|<\/li>$/g, '') + '</span></label></li>'; x = String(x).replace(/^\d+\.\s*/, ''); var m = x.match(/^(.*?)\s*\((desde [^)]*)\)\s*$/); return '<li>' + esc(m ? m[1] : x) + (m ? ' <i>' + esc(m[2].replace('desde ', '')) + '</i>' : '') + '</li>'; }
+// 07/12 19:15 (Sergio: «estoy marcando cosas y me vuelven a aparecer»): lo tachado se recuerda en el móvil hasta que lleguen los
+// datos nuevos (tardan 1-2 min en subir), para que el refresco con datos viejos no lo vuelva a pintar
+function pizTachadas(){ try { var o = JSON.parse(localStorage.getItem('pizTachadas') || '{}'), n = Date.now(), k; for (k in o) if (n - o[k] > 6 * 3600e3) delete o[k]; return o; } catch(e){ return {}; } }
+function pizTachar(h){ try { var o = pizTachadas(); o[h] = Date.now(); localStorage.setItem('pizTachadas', JSON.stringify(o)); } catch(e){} }
+function pizDestachar(h){ try { var o = pizTachadas(); delete o[h]; localStorage.setItem('pizTachadas', JSON.stringify(o)); } catch(e){} }
 function pizGrupos(PZ){
+  if (PZ.grupos && PZ.grupos.length) { var tx = pizTachadas();
+    PZ = {detalle: PZ.detalle, grupos: PZ.grupos.map(function(g){ return {g: g.g, items: g.items.filter(function(i){ return !(i && i.h && tx[i.h]); })}; }).filter(function(g){ return g.items.length; })};
+    if (!PZ.grupos.length) return '<div style="font-size:13px;padding:4px 0">Todo tachado ✓</div>'; }
   if (!PZ.grupos || !PZ.grupos.length) return '<ol>' + (PZ.detalle || []).map(pizLi).join('') + '</ol>';
   return PZ.grupos.map(function(g){ return '<div class="pzg"><b>' + esc(g.g) + (g.items.length > 1 ? ' <small>' + g.items.length + '</small>' : '') + '</b><ul>' + g.items.map(pizLi).join('') + '</ul></div>'; }).join('');
 }
@@ -1323,10 +1331,10 @@ function pizGrupos(PZ){
 document.addEventListener('change', function(ev){
   var k = ev.target; if (!k.classList || !k.classList.contains('pzk')) return;
   var li = k.closest('li[data-pzh]'); if (!li || !k.checked) return;
-  li.classList.add('hecha'); k.disabled = true;
+  li.classList.add('hecha'); k.disabled = true; pizTachar(li.getAttribute('data-pzh'));
   mandarAlBot({tipo: 'buzon', accion: 'hecho', h: li.getAttribute('data-pzh')}).then(function(ok){
     if (ok) { setTimeout(function(){ li.style.display = 'none'; }, 900); }
-    else { li.classList.remove('hecha'); k.checked = false; k.disabled = false; }
+    else { pizDestachar(li.getAttribute('data-pzh')); li.classList.remove('hecha'); k.checked = false; k.disabled = false; }
   });
 });
 // ---------- 📮 BUZÓN de Paloma (06/12/2026; modulos/pizarra.py + buzon_acciones.py). Solo en BOAFE y solo con datos (Paloma) ----------
