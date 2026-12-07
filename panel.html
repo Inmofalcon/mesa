@@ -613,6 +613,12 @@ a{color:inherit}
 .iemp .ih h3 .ilogo{display:inline-flex;align-items:center;gap:9px}.iemp .ih h3 .ilogo img{height:30px;width:auto;display:block}
 .ini-sec{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--d);font-weight:800;margin:16px 2px 8px;display:flex;align-items:center;gap:8px}
 .ini-sec small{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:600}
+.gdn{font-size:11.5px;color:var(--d);margin:-6px 4px 12px;padding:6px 10px;border-radius:10px;background:#ffffff08}.gdn.rojo{color:var(--r);background:#ff4f6218;border:1px solid #ff4f6255}
+.rnum{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}.rnum>div{background:#ffffff08;border-radius:12px;padding:8px 10px;border-left:3px solid var(--c)}
+.rnum b{display:block;font-size:22px;color:var(--c)}.rnum span{display:block;font-size:11.5px;font-weight:700}.rnum i{display:block;font-size:10.5px;color:var(--d);font-style:normal}
+.rord{padding:8px 4px;border-top:1px solid #ffffff10}.rord:first-of-type{border-top:0}.rord b{display:block;font-size:13px;margin-bottom:5px}
+.rord div{display:flex;flex-wrap:wrap;gap:5px}.rord button{font:inherit;font-size:11.5px;padding:5px 9px;border-radius:9px;border:1px solid var(--l);background:transparent;color:var(--t, #fff);cursor:pointer}
+.rord button.on{background:var(--inmo);border-color:var(--inmo);color:#1a1205;font-weight:800}
 .inec{background:linear-gradient(135deg,#2c2110,#1c1912 70%);border:1px solid #ffb43d55;border-radius:18px;padding:10px 12px;margin-bottom:12px}
 .inec.cero{background:var(--card);border-color:var(--l)}
 /* 05/12: 🗓 Semana BOAFE */
@@ -2582,9 +2588,21 @@ function iniNec(){   // lo que te necesita: okeys, consultas que nos tocan (rojo
     L.push({ic:ic[x.canal] || '📥', b:x.quien, s:x.mensaje || '', ed:bEdad((now/1000 - x.desde)/60), rojo:bEst(x) === 'rojo', t:x.desde, a:'data-ibq="' + esc(x.id) + '"', bq:x.id}); });
   (D.tarjetas || []).forEach(function(t){
     if (pal ? (t.espera === 'Paloma' || (t.empresa === 'boafe' && t.estado === 'rojo' && !t.espera)) : (t.estado === 'rojo' && !t.espera && t.empresa !== 'bots'))
-      L.push({ic: t.espera ? '👀' : (t.empresa === 'boafe' ? '🎬' : t.empresa === 'inmo' ? '🏠' : '⚙️'), b:t.titulo, s:(t.espera ? 'Falta tu okey · ' : 'Parado · ') + (t.sub || ''), ed:t.desde ? hace(t.desde).replace('hace ', '') : '', rojo:!t.espera, t:t.desde || 0, a:'data-iid="' + esc(t.id) + '"'});
+      L.push({ic: t.espera ? '👀' : (t.empresa === 'boafe' ? '🎬' : t.empresa === 'inmo' ? '🏠' : '⚙️'), b:t.titulo, s:(t.espera ? 'Falta tu okey · ' : 'Parado · ') + (t.sub || ''), ed:t.desde ? hace(t.desde).replace('hace ', '') : '', rojo:!t.espera, t:t.desde || 0, a:'data-iid="' + esc(t.id) + '"',
+        sc: t.empresa === 'inmo' ? 800 + Math.min(150, (t.cifra || parseInt(String(t.dinero || '').replace(/\./g, '').replace(/^\D*/, ''), 10) || 0) / 100) : 200});
   });
-  L.sort(function(a, b){ return ((b.rojo ? 1 : 0) - (a.rojo ? 1 : 0)) || (a.t - b.t); });
+  if (pal) { L.sort(function(a, b){ return ((b.rojo ? 1 : 0) - (a.rojo ? 1 : 0)) || (a.t - b.t); }); return L; }
+  // 07/12/2026 «menos ruido» (Sergio: «sí a todo, aplícalo ... tienes que ser infalible»): lo automático que falla o deja algo sube
+  // aquí solo; y Claude, si se le pasa un encargo. Orden: lo que no salió, clientes esperando más de 2 h, casas paradas con más
+  // dinero, okeys, el resto de clientes, lo que falta y los encargos de Claude que van tarde.
+  var R = D.ruido || {}, vis = ruVisto();
+  (R.partes || []).filter(function(p){ return p.sergio && !vis[p.id]; }).forEach(function(p){
+    L.push({ic: p.estado === 'FALLO' ? '⛔' : '⚠️', b: p.nombre, s: (p.estado === 'FALLO' ? 'No salió · ' : 'Falta · ') + (p.resumen || ''), ed: p.t ? hace(p.t).replace('hace ', '') : '', rojo: p.estado === 'FALLO', t: p.t || 0,
+      a: 'data-ipt="' + esc(p.id) + '"', sc: p.estado === 'FALLO' ? 1000 : 400}); });
+  (R.encargos || []).filter(function(e){ return e.vencido; }).forEach(function(e){
+    L.push({ic: '🤖', b: 'Claude va tarde: ' + e.titulo, s: 'Era para ' + (e.para || 'sin fecha') + (e.detalle ? ' · ' + e.detalle : ''), ed: e.para_t ? hace(e.para_t).replace('hace ', '') : '', t: e.para_t || 0, a: 'data-ien="' + esc(e.id) + '"', sc: 300}); });
+  L.forEach(function(x){ if (x.sc == null) x.sc = /data-iok/.test(x.a) ? 600 : /data-ibq/.test(x.a) ? (x.rojo ? 900 : 500) : 200; });
+  L.sort(function(a, b){ return (b.sc - a.sc) || (a.t - b.t); });
   return L;
 }
 
@@ -2687,10 +2705,11 @@ function inicio(){
   var pal = D.persona === 'Paloma', T = D.tarjetas || [], h = '';
   if (!pal && D.cartera_v && !CXD) { cxCargar(); clearTimeout(inicio._t); inicio._n = (inicio._n || 0) + 1; if (inicio._n < 20) inicio._t = setTimeout(inicio, 1500); }
   // 1. Te necesitan
-  var N = iniNec(), nR = N.filter(function(x){ return x.rojo; }).length, corte = iniTodo ? N.length : 4;
+  var N = iniNec(), nR = N.filter(function(x){ return x.rojo; }).length, corte = iniTodo ? N.length : (pal ? 4 : 5);   // 07/12: Sergio, máximo 5 a la vista
   h += plgHTML('inec', '🙋 Te necesitan', N.length ? '<b>' + N.length + '</b> ' + (N.length > 1 ? 'cosas' : 'cosa') + (nR ? ' · ' + nR + ' urgente' + (nR > 1 ? 's' : '') : '') : 'nada te espera', nR, (N.length ? 'plg-w' : ''), '<div class="inec' + (N.length ? '' : ' cero') + '"><h2><b>' + (N.length || '✓') + '</b>' + (N.length ? 'Te necesita' + (N.length > 1 ? 'n' : '') + (nR ? ' · <span style="color:var(--r)">' + nR + ' urgente' + (nR > 1 ? 's' : '') + '</span>' : '') : 'Nada te espera ahora mismo') + '</h2>' +
     N.slice(0, corte).map(function(x){ return '<div class="ini-it' + (x.rojo ? ' rojo' : '') + '" ' + x.a + '><div class="ic">' + x.ic + '</div><div class="tx"><b>' + esc(x.b) + '</b><span>' + esc(x.s) + '</span></div><div class="ed">' + esc(x.ed) + '</div>' + (x.bq ? '<button class="ini-hecho" data-ihecho="' + esc(x.bq) + '">✓ Gestionado</button>' : '') + '</div>'; }).join('') +
-    (N.length > corte ? '<button class="mas" id="iniMas" style="margin-top:6px">Ver las ' + N.length + '</button>' : (iniTodo && N.length > 4 ? '<button class="mas" id="iniMas" style="margin-top:6px">Recoger</button>' : '')) + '</div>' + (N.length ? '' : '<div class="vacio" style="font-size:12px">Nada te espera ahora mismo.</div>'));
+    (N.length > corte ? '<button class="mas" id="iniMas" style="margin-top:6px">' + (pal ? 'Ver las ' + N.length : 'y ' + (N.length - corte) + ' más') + '</button>' : (iniTodo && N.length > (pal ? 4 : 5) ? '<button class="mas" id="iniMas" style="margin-top:6px">Recoger</button>' : '')) + '</div>' + (N.length ? '' : '<div class="vacio" style="font-size:12px">Nada te espera ahora mismo.</div>'));
+  if (!pal && D.ruido) h += ruidoHTML();   // 07/12 «menos ruido»
   var PZ = T.filter(function(t){ return t.id === 'pizarra:paloma'; })[0];   // 04/12: 📌 pizarra de Paloma (Sergio y Paloma)
   var pzH = '';
   if (PZ && (PZ.detalle || []).length) pzH = '<div class="pzr"><h3>📌 ' + (pal ? 'Tu pizarra: lo que falta de ti' : 'Pizarra: pendiente de Paloma') + '<small>' + PZ.detalle.length + '</small></h3><ol>' +
@@ -2796,6 +2815,77 @@ document.addEventListener('click', function(ev){
   var b = ev.target.closest('#bdVistas'); if (!b) return;
   bMandar({tipo: 'bandeja', id: 'buenos_dias', accion: 'llamadas_vistas'}, b, function(){ bdAb._vistas = true; inicio(); });
 });
+
+// ---------- 07/12/2026 «MENOS RUIDO» (Sergio: «sí a todo, aplícalo»; datos de modulos/menos_ruido.py). Solo Sergio ----------
+var RU_LS = 'panel_ruido_visto', ordSel = {};
+function ruVisto(){ try { return JSON.parse(localStorage.getItem(RU_LS) || '{}'); } catch (e) { return {}; } }
+function ruGuardaVisto(id){ var v = ruVisto(), now = Date.now()/1000; Object.keys(v).forEach(function(k){ if (now - v[k] > 3*86400) delete v[k]; }); v[id] = now; try { localStorage.setItem(RU_LS, JSON.stringify(v)); } catch (e) {} }
+function ordEnv(){ try { return JSON.parse(localStorage.getItem('panel_ord_enviado') || '{}'); } catch (e) { return {}; } }
+(function(){ try { if (!localStorage.getItem('panel_ruido_v1')) {   // una vez: la oficina vuelve a «plegada de serie» aunque antes se abriera
+  var m = JSON.parse(localStorage.getItem('panel_plegables') || '{}') || {}; Object.keys(m).forEach(function(k){ if (/\|oficina$/.test(k)) delete m[k]; });
+  localStorage.setItem('panel_plegables', JSON.stringify(m)); localStorage.setItem('panel_ruido_v1', '1'); } } catch (e) {} })();   // corre antes de que se lea plgMem (más abajo)
+function ruidoHTML(){
+  var R = D.ruido || {}, h = '', now = Date.now()/1000;
+  // Guardián: siempre a la vista, una línea
+  var G = R.guardian || {};
+  h += '<div class="gdn' + (G.rojo ? ' rojo' : '') + '">🛡 Guardián de las tareas: ' + (G.t ? 'última vuelta ' + hhmm(G.t) + (G.rojo ? ' · <b>lleva ' + Math.round((now - G.t)/60) + ' min sin dar señales</b>' : '') : esc(G.texto || 'sin datos')) + '</div>';
+  // 📈 Los 5 números de la semana
+  var NU = R.numeros, CO = {verde: 'var(--ok)', rojo: 'var(--r)', gris: 'var(--d)'};
+  h += plgHTML('inum', '📈 Números de la semana', NU ? (NU.semana || '') : 'aún sin datos', NU && NU.numeros.filter(function(n){ return n.estado === 'rojo'; }).length || 0, '',
+    NU ? '<div class="rnum">' + NU.numeros.map(function(n){ var v = n.valor == null ? '–' : n.valor;
+      return '<div style="--c:' + (CO[n.estado] || 'var(--d)') + '" title="' + esc(n.fuente || '') + '"><b>' + esc(v) + '</b><span>' + esc(n.nombre) + '</span><i>' +
+        (n.anterior != null ? 'antes ' + esc(n.anterior) : '') + (n.objetivo != null ? (n.anterior != null ? ' · ' : '') + 'objetivo ' + esc(n.objetivo) : '') + (n.valor == null ? 'sin fuente todavía' : '') + '</i></div>'; }).join('') + '</div>' +
+      '<div class="bctx" style="margin-top:6px">Semana ' + esc(NU.semana || '') + (NU.actualizado ? ' · sacados el ' + esc(NU.actualizado) : '') + '. Toca un número para ver de dónde sale.</div>'
+    : '<div class="vacio" style="font-size:12px">Aún sin datos: los saca el CEO cada semana.</div>');
+  // 🏠 Casas que se mueven esta semana
+  var MV = R.se_mueven || [];
+  h += plgHTML('imov', '🏠 Casas que se mueven esta semana', MV.length ? '<b>' + MV.length + '</b> con algo en 7 días' : 'ninguna con fecha', 0, '',
+    MV.length ? MV.map(function(c){ return '<div class="ini-it" data-iid="' + esc(c.id) + '"><div class="ic">🏠</div><div class="tx"><b>' + esc(c.titulo) + '</b><span>' + esc(c.sub || c.fase) + '</span></div><div class="ed" style="color:var(--d);text-align:right">' + esc(c.chip) + (c.dinero ? '<br><small style="color:var(--ok);font-weight:700">' + esc(String(c.dinero).replace(/\s*\+\s*IVA/, '')) + '</small>' : '') + '</div></div>'; }).join('')
+      : '<div class="vacio" style="font-size:12px">Ninguna casa tiene nada apuntado en los próximos 7 días.</div>');
+  // 🗂 Por ordenar (una vez): casas sin fase ni fecha en su expediente
+  var en = ordEnv(), OR = (R.por_ordenar || []).filter(function(c){ return !en[c.id]; }), FASES = ['En venta', 'Captación', 'Parada', 'Fuera de cartera'];
+  if (OR.length) { var nSel = Object.keys(ordSel).filter(function(k){ return OR.some(function(c){ return c.id === k; }); }).length;
+    h += plgHTML('iord', '🗂 Por ordenar (una vez)', '<b>' + OR.length + '</b> casas sin fase ni fecha', 0, '',
+      '<div class="bctx" style="margin-bottom:6px">Elige qué es cada una y toca Guardar: se apunta en su expediente y deja de salir aquí. Las que no sepas, déjalas.</div>' +
+      OR.map(function(c){ return '<div class="rord"><b>' + esc(c.titulo) + '</b><div>' + FASES.map(function(f){ return '<button type="button" class="' + (ordSel[c.id] === f ? 'on' : '') + '" data-ord="' + esc(c.id) + '|' + esc(f) + '">' + esc(f) + '</button>'; }).join('') + '</div></div>'; }).join('') +
+      '<button class="mas" id="ordGuardar" style="margin-top:8px"' + (nSel ? '' : ' disabled') + '>Guardar' + (nSel ? ' (' + nSel + ')' : '') + '</button>'); }
+  // 🤖 Lo automático de hoy (partes): plegado
+  var P = (R.partes || []), bien = P.filter(function(p){ return p.estado === 'HECHO'; }).length, mal = P.length - bien;
+  h += plgHTML('ipar', '🤖 Lo automático de hoy', P.length ? '<b>' + bien + '</b> salieron bien' + (mal ? ' · ' + mal + ' con algo' : '') : 'aún sin partes', mal, '',
+    P.length ? P.map(function(p){ var c = p.estado === 'HECHO' ? 'var(--ok)' : p.estado === 'FALLO' ? 'var(--r)' : 'var(--w)';
+      return '<div class="ini-it" data-ipt="' + esc(p.id) + '"><div class="ic" style="color:' + c + '">' + (p.estado === 'HECHO' ? '✓' : p.estado === 'FALLO' ? '⛔' : '⚠️') + '</div><div class="tx"><b>' + esc(p.nombre) + '</b><span>' + esc(p.resumen || '') + '</span></div><div class="ed" style="color:var(--d)">' + (p.t ? hhmm(p.t) : '') + '</div></div>'; }).join('')
+      : '<div class="vacio" style="font-size:12px">Ninguna tarea ha dejado parte todavía hoy.</div>');
+  // 📝 Encargos de Claude: plegado
+  var E = R.encargos, pend = (E || []).filter(function(e){ return !e.hecho; }), venc = pend.filter(function(e){ return e.vencido; }).length;
+  h += plgHTML('ienc', '📝 Encargos de Claude', E ? (pend.length ? '<b>' + pend.length + '</b> por hacer' + (venc ? ' · ' + venc + ' tarde' : '') : 'todo hecho') : 'aún sin lista', venc, '',
+    E && E.length ? E.map(function(e){ return '<div class="ini-it' + (e.vencido ? ' rojo' : '') + '" data-ien="' + esc(e.id) + '"' + (e.hecho ? ' style="opacity:.55"' : '') + '><div class="ic">' + (e.hecho ? '✓' : e.vencido ? '⏰' : '🤖') + '</div><div class="tx"><b' + (e.hecho ? ' style="text-decoration:line-through"' : '') + '>' + esc(e.titulo) + '</b><span>' + esc(e.hecho ? 'Hecho ' + (e.hecho_cuando || '') : 'Para ' + (e.para || 'sin fecha')) + '</span></div></div>'; }).join('')
+      : '<div class="vacio" style="font-size:12px">' + (E ? 'Ningún encargo apuntado.' : 'La lista de encargos aún no existe.') + '</div>');
+  return h;
+}
+function ruFicha(tit, sub, lineas, botones){
+  $('dh').textContent = tit; $('dq').textContent = sub; $('dlp').innerHTML = '';
+  $('dp').innerHTML = lineas.filter(Boolean).map(function(l){ return '<div class="bctx" style="margin-bottom:6px">' + l + '</div>'; }).join('');
+  $('db').innerHTML = '<div class="bbots">' + (botones || '') + '<button class="btn no" id="cerrar">Cerrar</button></div>'; $('det').classList.add('ver'); $('velo').classList.add('ver'); $('cerrar').onclick = cierra;
+}
+document.addEventListener('click', function(ev){
+  if (!D || !D.ruido) return;
+  var x;
+  if ((x = ev.target.closest('[data-ipt]'))) { ev.stopPropagation(); var id = x.getAttribute('data-ipt'), p = (D.ruido.partes || []).filter(function(y){ return y.id === id; })[0]; if (!p) return;
+    ruFicha((p.estado === 'HECHO' ? '✓ ' : p.estado === 'FALLO' ? '⛔ ' : '⚠️ ') + p.nombre, {HECHO: 'Salió bien', FALTA: 'Acabó, pero falta algo', FALLO: 'No salió'}[p.estado] + (p.t ? ' · ' + hhmm(p.t) : ''),
+      ['<b>' + esc(p.resumen || '') + '</b>', p.detalle ? 'Dónde: ' + esc(p.detalle) : '', p.abierto ? 'Sigue aquí hasta que esta tarea salga bien. Si ya lo sabes, «Visto» lo quita de «Te necesito» en este aparato (si vuelve a fallar, sale otra vez).' : ''],
+      p.sergio && !ruVisto()[p.id] ? '<button class="btn" id="ruVisto">👍 Visto</button>' : '');
+    if ($('ruVisto')) $('ruVisto').onclick = function(){ ruGuardaVisto(p.id); cierra(); inicio(); };
+    return; }
+  if ((x = ev.target.closest('[data-ien]'))) { ev.stopPropagation(); var e = (D.ruido.encargos || []).filter(function(y){ return y.id === x.getAttribute('data-ien'); })[0]; if (!e) return;
+    ruFicha('📝 ' + e.titulo, e.hecho ? 'Hecho ' + (e.hecho_cuando || '') : e.vencido ? 'Va tarde: era para ' + e.para : 'Para ' + (e.para || 'sin fecha'), [e.detalle ? esc(e.detalle) : '', e.empresa ? 'Empresa: ' + esc(e.empresa) : '']);
+    return; }
+  if ((x = ev.target.closest('[data-ord]'))) { ev.stopPropagation(); var q = x.getAttribute('data-ord').split('|'); ordSel[q[0]] = ordSel[q[0]] === q[1] ? undefined : q[1]; if (!ordSel[q[0]]) delete ordSel[q[0]]; return inicio(); }
+  if ((x = ev.target.closest('#ordGuardar'))) { ev.stopPropagation(); var OR = (D.ruido.por_ordenar || []), sel = OR.filter(function(c){ return ordSel[c.id]; }); if (!sel.length) return;
+    var txt = '🗂 Por ordenar (desde el panel, una vez): apunta en la «Última hora» del EXPEDIENTE.md de cada casa su fase, tal cual, sin inventar fechas ni nada más: ' +
+      sel.map(function(c){ return c.titulo + ' = ' + ordSel[c.id]; }).join('; ') + '. Las que pongo «Fuera de cartera», márcalas así también en el FICHERO.';
+    return bMandar({tipo: 'orden', texto: txt.slice(0, 3500)}, x, function(){ var v = ordEnv(); sel.forEach(function(c){ v[c.id] = Date.now()/1000; delete ordSel[c.id]; });
+      try { localStorage.setItem('panel_ord_enviado', JSON.stringify(v)); } catch (e) {} toast('Mandado: se apunta en cada expediente'); inicio(); }); }
+}, true);
 function iniOk(id){ return abreOk(id); }   // 04/12: el okey se decide aquí (abreOk)
 document.addEventListener('click', function(ev){
   if (!D) return;
@@ -2943,7 +3033,7 @@ document.addEventListener('click', function(ev){
 // Cada bloque: cabecera (icono, título, resumen, punto rojo si hay algo urgente, flecha). Abiertos de serie solo los de acción o de hoy.
 // Lo que abre y cierra Sergio (o Paloma) se recuerda en este aparato, por vista y por persona (localStorage «panel_plegables»).
 // Los datos nuevos NO cambian lo abierto: lo de serie se decide la primera vez que sale el bloque y se queda así hasta que lo toque.
-var PLG_LS = 'panel_plegables', PLG_INI = {inec:1, ibd:1, hoyIni:1, oficina:1, ipiz:1};
+var PLG_LS = 'panel_plegables', PLG_INI = {inec:1, ibd:1, hoyIni:1, oficina:1, ipiz:1, inum:1, imov:1, iord:1, ipar:1, ienc:1};   // 07/12: + bloques de «menos ruido»
 var plgMem = (function(){ try { return JSON.parse(localStorage.getItem(PLG_LS) || '{}') || {}; } catch (e) { return {}; } })(), plgSes = {};
 function plgVista(k){ return PLG_INI[k] ? 'inicio' : k === 'linea' ? 'lado' : 'como:' + (D && D.persona === 'Paloma' ? 'boafe' : filtro); }
 function plgK(k){ var B = k === 'ibd' && D && D.buenos_dias; return ((D && D.persona) || '?') + '|' + plgVista(k) + '|' + k + (B ? '|' + (B.hecho ? new Date(B.hecho * 1000).toDateString() : new Date().toDateString()) : ''); }
@@ -2951,7 +3041,7 @@ function plgDef(k){
   if (!D) return true;
   if (k === 'bandeja') return ((D.bandeja || {}).consultas || []).some(function(x){ return !bHechos[x.id]; });
   if (k === 'bloques') return (D.tarjetas || []).some(function(t){ return visible(t) && t.empresa !== 'bots' && (t.estado === 'rojo' || t.estado === 'mueve' || !!t.espera); });
-  return !!{inec:1, ibd:1, hoyIni:1, hoyB:1, linea:1, pendS:1, oficina:1}[k];   // 05/12: oficina y pendiente de la semana, abiertos (Sergio)
+  return !!{inec:1, ibd:1, hoyIni:1, hoyB:1, linea:1, pendS:1, inum:1, imov:1}[k];   // 07/12 «menos ruido»: la oficina (conversaciones del ordenador), plegada; números y casas que se mueven, abiertos   // 05/12: oficina y pendiente de la semana, abiertos (Sergio)
 }
 function plgOn(k){ if (k === 'semanaB' && filtro === 'boafe') return true;   // 06/12 (Sergio): el calendario, arriba y fijo
   var kk = plgK(k); if (kk in plgMem) return !!plgMem[kk]; if (!(kk in plgSes)) plgSes[kk] = plgDef(k); return plgSes[kk]; }
