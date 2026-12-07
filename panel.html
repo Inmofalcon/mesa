@@ -647,6 +647,7 @@ a{color:inherit}
 .pzr{background:#f6d860;color:#2a2205;border-radius:6px 18px 6px 18px;padding:12px 14px 10px;margin-bottom:12px;box-shadow:0 6px 18px #0006;transform:rotate(-.4deg)}
 .pzr h3{margin:0 0 6px;font-size:15px;display:flex;justify-content:space-between;align-items:center}.pzr h3 small{background:#2a2205;color:#f6d860;border-radius:9px;padding:1px 8px;font-size:12px}
 .pzg{padding:7px 0 5px;border-top:1px dashed #2a220544}.pzg:first-of-type{border-top:0}.pzg>b{display:block;font-size:13.5px;margin-bottom:1px}.pzg>b small{font-size:11px;opacity:.55;font-weight:700}.pzg ul{margin:0;padding-left:18px}
+.pzg ul:has(.pzc){list-style:none;padding-left:0}.pzc label{display:flex;gap:7px;align-items:flex-start;cursor:pointer}.pzc input{margin-top:2px;width:16px;height:16px;accent-color:#2a2205;flex:none}.pzc.hecha span{text-decoration:line-through;opacity:.45}
 .pzr ol{margin:0;padding-left:20px}.pzr li{font-size:13px;line-height:1.35;margin:4px 0}.pzr li i{opacity:.6;font-style:normal;font-size:11px}
 /* 04/12 11:12: ☀️ Buenos días (solo Sergio) */
 .ibd{background:var(--card);border:1px solid var(--l);border-radius:18px;padding:10px 12px;margin-bottom:12px;font-size:13px;color:#c9ccd8}
@@ -1313,11 +1314,21 @@ function pintar(antes){
   try { inicio(); if (!inicio._ya) { inicio._ya = 1; if (D.persona === 'Paloma') { palomaOrden(); irEmpresa('boafe'); } else pantalla('inicio'); } } catch (e) { console.error(e); }   // 06/12 (Sergio): Paloma entra directa en BOAFE   // 04/12 02:15: 🏠 portada + 🏢 oficina (la primera vez que llegan datos, se abre en Inicio)
 }
 // 07/12 (Sergio: «categorízalo, se hace pesadísima a la vista»): pizarra agrupada por cliente (modulos/pizarra.py → PZ.grupos)
-function pizLi(x){ x = String(x).replace(/^\d+\.\s*/, ''); var m = x.match(/^(.*?)\s*\((desde [^)]*)\)\s*$/); return '<li>' + esc(m ? m[1] : x) + (m ? ' <i>' + esc(m[2].replace('desde ', '')) + '</i>' : '') + '</li>'; }
+function pizLi(x){ if (x && typeof x === 'object') return '<li class="pzc" data-pzh="' + esc(x.h) + '"><label><input type="checkbox" class="pzk"> <span>' + pizLi(x.t).replace(/^<li>|<\/li>$/g, '') + '</span></label></li>'; x = String(x).replace(/^\d+\.\s*/, ''); var m = x.match(/^(.*?)\s*\((desde [^)]*)\)\s*$/); return '<li>' + esc(m ? m[1] : x) + (m ? ' <i>' + esc(m[2].replace('desde ', '')) + '</i>' : '') + '</li>'; }
 function pizGrupos(PZ){
   if (!PZ.grupos || !PZ.grupos.length) return '<ol>' + (PZ.detalle || []).map(pizLi).join('') + '</ol>';
   return PZ.grupos.map(function(g){ return '<div class="pzg"><b>' + esc(g.g) + (g.items.length > 1 ? ' <small>' + g.items.length + '</small>' : '') + '</b><ul>' + g.items.map(pizLi).join('') + '</ul></div>'; }).join('');
 }
+// 07/12 (Sergio: «que haya la posibilidad de marcar la casilla y que quede hecha»): casilla = «- [x]» en pizarra_paloma.md (buzon_acciones)
+document.addEventListener('change', function(ev){
+  var k = ev.target; if (!k.classList || !k.classList.contains('pzk')) return;
+  var li = k.closest('li[data-pzh]'); if (!li || !k.checked) return;
+  li.classList.add('hecha'); k.disabled = true;
+  mandarAlBot({tipo: 'buzon', accion: 'hecho', h: li.getAttribute('data-pzh')}).then(function(ok){
+    if (ok) { setTimeout(function(){ li.style.display = 'none'; }, 900); }
+    else { li.classList.remove('hecha'); k.checked = false; k.disabled = false; }
+  });
+});
 // ---------- 📮 BUZÓN de Paloma (06/12/2026; modulos/pizarra.py + buzon_acciones.py). Solo en BOAFE y solo con datos (Paloma) ----------
 // «Leído» se guarda en el propio móvil (localStorage). El audio (m4a) llega CIFRADO con su llave: panel/<ID>a<huella>.bin.
 // Contestar: dictado del navegador (si lo deja) o micro del teclado; «Enviar» = {tipo:'buzon', accion:'responder'} por mandarAlBot.
