@@ -622,6 +622,7 @@ a{color:inherit}
 .hz-l{display:inline-block;font-size:11px;font-weight:800;border-radius:5px;padding:0 6px;margin-right:6px;vertical-align:1px}.hz-A{background:var(--ok);color:#000}.hz-B{background:var(--w);color:#000}.hz-C{background:#ffffff1f;color:var(--d)}
 .hz-u{color:var(--d);font-size:12.5px;margin:2px 0 4px;overflow-wrap:anywhere}.hz-est{font-size:12px;color:var(--d);margin-top:3px}
 .hz-decir{border-left:3px solid var(--inmo);padding:2px 0 2px 9px;font-size:13.5px;margin:5px 0}.hz-sin{font-size:12px;color:var(--w);margin:4px 0}
+/* 07/12 18:15: 🧠 mentor desde el panel */.hz-mt{font-size:12.5px;color:#b9a7ff;margin:5px 0}.hz-mt.mir{color:var(--w)}.hz-mt.mal{color:var(--r)}.hz-mtb{border-color:#6d5bd0 !important;color:#cfc4ff !important}.hz-chat{margin-top:7px}.hz-cq{font-size:12.5px;color:var(--d);margin-top:4px}.hz-cr{font-size:13px;background:#1b1830;border-left:3px solid #6d5bd0;border-radius:6px;padding:5px 8px;margin:3px 0}.hz-cr.mir{color:var(--d);background:none}.hz-cin{display:flex;gap:6px;margin-top:5px}.hz-cin input{flex:1;background:#0f1219;border:1px solid var(--l);border-radius:8px;color:var(--t);padding:5px 8px;font:inherit;font-size:13px}
 .hz-tx{width:100%;box-sizing:border-box;background:#0f1219;color:var(--t,#eef0f5);border:1px solid #ffffff22;border-radius:9px;padding:8px 10px;font:inherit;font-size:14px;line-height:1.45;margin:5px 0;resize:vertical}
 .hz-b{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.hz-b button{font:inherit;font-size:13px;border:1px solid #ffffff22;border-radius:9px;padding:6px 11px;color:inherit;background:#ffffff0d;cursor:pointer}
 .hz-b button.hz-p{background:var(--ok);border-color:var(--ok);color:#000;font-weight:800}.hz-b button:disabled{opacity:.6}
@@ -2738,7 +2739,8 @@ function inicio(){
   if (!pal && $('probB')) $('probB').innerHTML = probHTML();
   if (!pal && $('pendS')) $('pendS').innerHTML = pendHTML();
   if (pal && D.semana) h += plgHTML('isem', '🗓 Semana BOAFE', semRes(), (D.semana.cifras || {}).okey || 0, '', semanaHTML());
-  if (!pal && D.semana && D.semana.plan) h += plgHTML('ipub', '🗓 Publicaciones BOAFE', plRes(), 0, '', planHTML());   // 05/12 23:30 (Sergio: «no me sale en mi oficina»): también en SU Inicio   // 05/12: debajo de la pizarra (Sergio la ve dentro de BOAFE)
+  // 07/12 18:16 (Sergio: «publicaciones de BOAFE no tiene mucho sentido que esté ahí si ya está en BOAFE»): fuera de su Inicio; sigue en la columna BOAFE
+  // if (!pal && D.semana && D.semana.plan) h += plgHTML('ipub', '🗓 Publicaciones BOAFE', plRes(), 0, '', planHTML());   // 05/12 23:30 (Sergio: «no me sale en mi oficina»): también en SU Inicio   // 05/12: debajo de la pizarra (Sergio la ve dentro de BOAFE)
   var bdH = pal ? iniBD() : '', BD = D.buenos_dias || {};   // 07/12 tarde (Sergio: «el buenos días… me sobra»): fuera de su panel   // 04/12: ☀️ Buenos días (solo Sergio)
   if (bdH) {   // 04/12 13:09 (Sergio: «que el buenos días se pueda plegar a un toque»): resumen corto; un buenos días nuevo sale abierto otra vez
     var bdLl = BD.llamadas && !BD.llamadas.vistas && !bdAb._vistas, bdFl = BD.falta && !(/llamad/i.test(BD.falta) && BD.llamadas && !bdLl) ? String(BD.falta) : '';
@@ -2929,25 +2931,65 @@ function hzBotsMarcar(x, llamada){
     (llamada ? '<button type="button" data-hznc="' + esc(x.id) + '">No lo cogió</button>' : '') +
     (x.fuente === 'agenda' ? '<button type="button" data-hzmv="' + esc(x.id) + '">Mover a mañana</button>' : '') + '</div>';
 }
+// ---------- 🧠 «QUE LO REVISE EL MENTOR» (07/12/2026 18:15, Sergio: «mensajes tiene que tener un botón que sea: que me lo revise el mentor,
+// igual que en llamadas, porque en llamadas supongo que habrá un guion»). {tipo:'mentor'} al bot -> panel_como_va/mentor_tarjetas.py, APARTE
+// de su conversación; el resultado vuelve aquí (D.ruido.mentor, privado/mentor_tarjetas.json): mensaje revisado + por qué, o el guion.
+// Nada se envía: enviar sigue siendo «Enviar». Las llamadas de la agenda sin «qué decir» se preparan solas (llamadas_de_serie).
+var mtLoc = {}, mtVisto = {};
+function mtDe(id){ return ((D.ruido && D.ruido.mentor) || {})[id] || null; }
+function mtMirando(id){ var M = mtDe(id), l = mtLoc[id] || 0;
+  if (l && (!M || (M.t || 0) < l - 5) && Date.now()/1000 - l < 600) return true;   // recién tocado, aún sin respuesta del mentor
+  return !!(M && M.estado === 'mirando' && Date.now()/1000 - (M.t || 0) < 600); }
+function mtLinea(x, llamada){
+  if (mtMirando(x.id)) return '<div class="hz-mt mir">🧠 ' + (llamada ? 'El mentor está preparando el guion…' : 'El mentor lo está mirando…') + '</div>';
+  var M = mtDe(x.id);
+  if (M && M.estado === 'fallo') return '<div class="hz-mt mal">🧠 El mentor no ha podido: ' + esc(M.error || 'algo falló') + '</div>';
+  if (M && M.estado === 'hecho' && M.porque) return '<div class="hz-mt">🧠 ' + esc(M.porque) + '</div>';
+  return '';
+}
+function mtBoton(x, llamada){
+  if (mtMirando(x.id)) return '';
+  var sinG = llamada && !(x.decir || []).length;
+  return '<button type="button" class="hz-mtb" data-hzmt="' + esc(x.id) + '">🧠 ' + (sinG ? 'Prepárame el guion' : 'Que lo revise el mentor') + '</button>';
+}
+// 💬 Cuadro «Preguntar» de cada tarjeta (07/12/2026 18:20, Sergio: «en cada mensaje o llamada también un cuadro de texto donde yo pueda
+// preguntar o pedir contexto o lo que sea»). {tipo:'mentor', modo:'pregunta'} -> mentor_tarjetas.py; pregunta y respuesta en D.ruido.mentor[id].chat
+var hzQ = {}, mtQLoc = {};
+function mtChat(x){
+  var M = mtDe(x.id) || {}, C = (M.chat || []).slice(), h = '';
+  var l = mtQLoc[x.id]; if (l && !C.some(function(c){ return Math.abs((c.t || 0) - l.t) < 30 && c.q === l.q; }) && Date.now()/1000 - l.t < 600) C.push({q: l.q, t: l.t});
+  C.slice(-4).forEach(function(c){
+    h += '<div class="hz-cq">Tú: ' + esc(c.q) + '</div>' + (c.r ? '<div class="hz-cr">🧠 ' + esc(c.r).replace(/\n/g, '<br>') + '</div>' :
+      (Date.now()/1000 - (c.t || 0) < 600 ? '<div class="hz-cr mir">🧠 mirándolo…</div>' : '<div class="hz-cr mir">Sin respuesta: vuelve a preguntar</div>'));
+  });
+  return '<div class="hz-chat">' + h + '<div class="hz-cin"><input type="text" data-hzq="' + esc(x.id) + '" maxlength="600" placeholder="Pregunta o pide algo sobre esto…" value="' + esc(hzQ[x.id] || '') + '">' +
+    '<button type="button" data-hzpq="' + esc(x.id) + '">Preguntar</button></div></div>';
+}
 function hzItem(x, llamada){
+  var Mg = llamada ? mtDe(x.id) : null;
+  if (llamada && Mg && Mg.estado === 'hecho' && (Mg.decir || []).length) x.decir = Mg.decir;   // el guion del mentor manda (es el más nuevo)
   var decir = (x.decir || []).length ? '<div class="hz-decir">' + x.decir.map(function(d, i){ return (i + 1) + '. ' + esc(String(d).replace(/^\s*\d+[.)]\s*/, '')); }).join('<br>') + '</div>' :
-    (llamada ? '<div class="hz-sin">Sin «qué decir» apuntado: pídeselo al comercial</div>' : '');
+    (llamada && !mtMirando(x.id) ? '<div class="hz-sin">Aún sin guion: tócale a «Prepárame el guion»</div>' : '');
   return '<div class="hz-it' + (x.hecho ? ' hecho' : '') + '" data-hzi="' + esc(x.id) + '"><div class="hz-chk">' + (x.hecho ? '✓' : '') + '</div><div class="hz-cu">' +
     '<div class="hz-q">' + hzLetraH(x.letra) + (x.hora ? '<span class="hz-h">' + esc(x.hora) + '</span>' : '') + esc(x.quien) + '</div>' +
-    (x.nota ? '<div class="hz-u">' + esc(x.nota) + '</div>' : '') + (x.hecho ? '' : decir) + hzBotsMarcar(x, llamada) + '</div></div>';
+    (x.nota ? '<div class="hz-u">' + esc(x.nota) + '</div>' : '') + (x.hecho ? '' : decir + (llamada ? mtLinea(x, true) : '')) +
+    (x.hecho ? hzBotsMarcar(x, llamada) : hzBotsMarcar(x, llamada).replace(/<\/div>$/, llamada && !hzForm[x.id] ? mtBoton(x, true) + '</div>' : '</div>') + mtChat(x)) + '</div></div>';
 }
 function hzMsg(x){
   var can = /whatsapp/i.test(x.canal) ? 'WhatsApp' : /idealista/i.test(x.canal) ? 'Idealista' : /correo|gmail|@/i.test(x.canal) ? 'correo' : /instagram/i.test(x.canal) ? 'Instagram' :
     /facebook/i.test(x.canal) ? 'Facebook' : /tiktok/i.test(x.canal) ? 'TikTok' : '';
-  var txt = hzEd[x.id] != null ? hzEd[x.id] : x.texto;
+  var Mm = mtDe(x.id);
+  if (Mm && Mm.estado === 'hecho' && Mm.texto && (Mm.tt || Mm.t || 0) > (mtVisto[x.id] || 0)) { mtVisto[x.id] = Mm.tt || Mm.t; delete hzEd[x.id]; }   // llega la versión del mentor: sustituye a lo escrito
+  var txt = hzEd[x.id] != null ? hzEd[x.id] : (Mm && Mm.estado === 'hecho' && Mm.texto ? Mm.texto : x.texto);
   return '<div class="hz-it' + (x.hecho ? ' hecho' : '') + '" data-hzi="' + esc(x.id) + '"><div class="hz-chk">' + (x.hecho ? '✓' : '') + '</div><div class="hz-cu">' +
     '<div class="hz-q">' + hzLetraH(x.letra) + esc(x.quien) + (x.casa ? ' <span class="hz-c">· ' + esc(x.casa) + '</span>' : '') + '</div>' +
     (x.ult && !x.hecho ? '<div class="hz-u">' + esc(String(x.ult).slice(0, 220)) + '</div>' : '') +
     (x.hecho ? '<div class="hz-est">' + esc(x.estado || (x.m && x.m.t) || 'Hecho') + '</div>' :
       (x.estado ? '<div class="hz-est">' + esc(x.estado) + '</div>' : '') +
       '<textarea class="hz-tx" data-hzt="' + esc(x.id) + '" rows="' + Math.min(9, Math.max(2, String(txt).split('\n').length + 1)) + '" maxlength="1000">' + esc(txt) + '</textarea>' +
+      mtLinea(x, false) +
       '<div class="hz-b"><button type="button" class="hz-p" data-hzenv="' + esc(x.id) + '">Enviar' + (can ? ' por ' + can : '') + '</button><button type="button" data-hztar="' + esc(x.id) + '">Más tarde</button>' +
-      '<button type="button" data-hzfu="' + esc(x.id) + '">No enviar</button></div>') + '</div></div>';
+      '<button type="button" data-hzfu="' + esc(x.id) + '">No enviar</button>' + mtBoton(x, false) + '</div>' + mtChat(x)) + '</div></div>';
 }
 function hzHTML(){
   var Z = hzDatos(), h = '', cnt = function(L){ return L.filter(function(x){ return x.hecho; }).length + ' de ' + L.length; };
@@ -2994,15 +3036,35 @@ function hzOrdenHecha(x, como, paso, fecha, tipo){
 function hzRepinta(){ if (typeof inicio === 'function') inicio(); }
 document.addEventListener('input', function(ev){ var t = ev.target; if (!t || !t.getAttribute) return;
   if (t.getAttribute('data-hzt')) hzEd[t.getAttribute('data-hzt')] = t.value;
+  if (t.getAttribute('data-hzq')) hzQ[t.getAttribute('data-hzq')] = t.value;
   var f = t.closest && t.closest('.hz-form'); if (f) { var k = f.getAttribute('data-hzf'); hzForm[k] = {como: f.querySelector('.hz-como').value, paso: f.querySelector('.hz-paso').value, fecha: f.querySelector('.hz-fecha').value}; } }, true);   // si el panel se repinta mientras escribe, no se pierde
 document.addEventListener('click', function(ev){
   if (!D || D.persona === 'Paloma') return;
-  var b = ev.target.closest('[data-hzh],[data-hzno],[data-hzok],[data-hznc],[data-hzmv],[data-hzenv],[data-hztar],[data-hzfu],[data-hzmal]'); if (!b) return;
+  var b = ev.target.closest('[data-hzh],[data-hzno],[data-hzok],[data-hznc],[data-hzmv],[data-hzenv],[data-hztar],[data-hzfu],[data-hzmal],[data-hzmt],[data-hzpq]'); if (!b) return;
   ev.stopPropagation();
   if (b.hasAttribute('data-hzmal')) { var pp = document.querySelector('section[data-plg="hzaut"]'); if (pp) { if (!pp.classList.contains('on')) { var hb = pp.querySelector('.plg-h'); if (hb) hb.click(); } pp.scrollIntoView({behavior: 'smooth', block: 'start'}); } return; }
   var id = b.getAttribute('data-hzh') || b.getAttribute('data-hzno') || b.getAttribute('data-hzok') || b.getAttribute('data-hznc') || b.getAttribute('data-hzmv') ||
     b.getAttribute('data-hzenv') || b.getAttribute('data-hztar') || b.getAttribute('data-hzfu'), x = hzBusca(id); if (!x) return;
   var tipo = hzDatos().ll.some(function(y){ return y.id === id; }) ? 'llamada' : 'gestion';
+  if (b.hasAttribute('data-hzpq')) {   // 💬 Preguntar sobre esta tarjeta
+    var qi = document.querySelector('[data-hzq="' + id.replace(/"/g, '\\"') + '"]'), q = String(qi ? qi.value : hzQ[id] || '').trim();
+    if (!q) { toast('Escribe primero lo que quieres preguntar'); return; }
+    var Zq = hzDatos(), tj = Zq.ms.some(function(y){ return y.id === id; }) ? 'mensaje' : Zq.ll.some(function(y){ return y.id === id; }) ? 'llamada' : 'gestion';
+    var tq = document.querySelector('[data-hzt="' + id.replace(/"/g, '\\"') + '"]');
+    var dq = {tipo: 'mentor', id: id, modo: 'pregunta', tarjeta: tj, pregunta: q.slice(0, 600), quien: x.quien || '', canal: x.canal || '', casa: x.casa || '',
+              titulo: x.titulo || '', hora: x.hora || '', fuente: x.fuente || '', contexto: String(x.ult || x.nota || '').slice(0, 1200),
+              texto: tj === 'mensaje' ? String(tq ? tq.value : x.texto || '').slice(0, 1500) : '', decir: (x.decir || []).join(' / ').slice(0, 900)};
+    return bMandar(dq, b, function(){ mtQLoc[id] = {q: q, t: Date.now()/1000}; hzQ[id] = ''; toast('🧠 Preguntado: la respuesta te sale en la misma tarjeta'); hzRepinta(); });
+  }
+  if (b.hasAttribute('data-hzmt')) {   // 🧠 mentor: mensaje (con lo que haya ahora en la caja) o guion de la llamada
+    var esMsg = hzDatos().ms.some(function(y){ return y.id === id; }), d;
+    if (esMsg) { var tam = document.querySelector('[data-hzt="' + id.replace(/"/g, '\\"') + '"]');
+      d = {tipo: 'mentor', id: id, modo: 'mensaje', quien: x.quien || '', canal: x.canal || '', casa: x.casa || '', fuente: x.fuente || '',
+           contexto: String(x.ult || '').slice(0, 1200), texto: String(tam ? tam.value : x.texto || '').slice(0, 1500)}; }
+    else d = {tipo: 'mentor', id: id, modo: 'guion', quien: x.quien || '', titulo: x.titulo || '', hora: x.hora || '', fuente: x.fuente || '',
+           contexto: String(x.nota || '').slice(0, 1200), decir: (x.decir || []).join(' / ').slice(0, 900)};
+    return bMandar(d, b, function(){ mtLoc[id] = Date.now()/1000; toast('🧠 ' + (esMsg ? 'El mentor lo está mirando' : 'El mentor prepara el guion') + ': en 1-3 min te sale aquí'); hzRepinta(); });
+  }
   if (b.hasAttribute('data-hzh')) { hzForm[id] = 1; hzRepinta(); var f = document.querySelector('[data-hzf="' + id.replace(/"/g, '\\"') + '"] .hz-como'); if (f) f.focus(); return; }
   if (b.hasAttribute('data-hzno')) { delete hzForm[id]; return hzRepinta(); }
   if (b.hasAttribute('data-hzok')) {
