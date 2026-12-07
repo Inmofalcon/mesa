@@ -2910,7 +2910,7 @@ function hzDatos(){
   });
   var vis = typeof ruVisto === 'function' ? ruVisto() : {};
   ((D.ruido && D.ruido.partes) || []).forEach(function(p){
-    if (p.estado !== 'FALTA' || !p.sergio) return;
+    if (p.estado !== 'FALTA' || !p.sergio || p.empresa === 'boafe' || /paloma/i.test(p.nombre || '')) return;   // lo de BOAFE va aparte
     var id = 'pt:' + p.id, m = M[id];
     if (vis[p.id] && !m) return;
     ge.push({id: id, fuente: 'parte', p: p, hora: p.t ? hhmm(p.t) : '', titulo: p.nombre, quien: p.nombre, nota: p.resumen || '', decir: [], m: m, hecho: !!m});
