@@ -588,6 +588,8 @@ a{color:inherit}
 /* 05/12/2026 (Sergio): lo común en Inicio y lo de cada empresa dentro de su logo (solo su vista) */
 .yo .f-inmo [data-plg="semanaB"],.yo .f-inmo [data-plg="clientesB"],.yo .f-inmo [data-plg="dineroB"],.yo .f-boafe [data-plg="cartera"],.yo .f-boafe [data-plg="bandeja"]{display:none}
 .yo #p-como:not(.f-boafe) #pizB,.yo #p-como:not(.f-inmo) #probB{display:none}
+/* 07/12 (Sergio): en Inmofalcon solo la bandeja y las propiedades; fuera «lo más probable» y lo demás */
+.yo #p-como.f-inmo #probB,.yo #p-como.f-inmo>.anillos,.yo #p-como.f-inmo section.plg:not([data-plg="bandeja"]):not([data-plg="cartera"]){display:none}
 .iemp .elogo{height:30px;width:auto;display:block}
 .yo .iemp .icf{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:600px){.yo .iemp .icf{gap:6px}.et{padding:7px 6px}.et b{font-size:16px;white-space:nowrap}.et span{font-size:10.5px}.et em{right:4px;top:3px}.er .ef{width:32px;height:32px}.edesp{max-height:300px}}
@@ -2561,7 +2563,8 @@ function empNav(){
   var el = $('empNav'); if (!el || !D) return;
   var pal = D.persona === 'Paloma';
   $('p-como').classList.toggle('f-boafe', filtro === 'boafe'); $('p-como').classList.toggle('f-inmo', filtro === 'inmo');
-  var sec = filtro === 'inmo' ? [['bandeja','📥 Bandeja'],['cartera','🏠 Propiedades y clientes'],['@agenda','📅 Agenda'],['bloques','📁 Expedientes'],['hoyB','📊 Hecho hoy']] :
+  var sec = filtro === 'inmo' ? [['bandeja','📥 Bandeja'],['cartera','🏠 Propiedades y clientes']] :   // 07/12 (Sergio): solo esto en Inmofalcon
+   
     filtro === 'boafe' ? [['semanaB','🗓 Publicaciones'],['bloques','🎬 En marcha'],['clientesB','🎯 Clientes BOAFE'],['dineroB','💶 Facturación'],['cola','🚦 La cola']] :
     [['bandeja','📥 Bandeja'],['bloques','📁 Todo lo que hay'],['hoyB','📊 Hecho hoy'],['cola','🚦 La cola'],['semanaB','🗓 Semana BOAFE'],['clientesB','🎯 Clientes BOAFE'],['dineroB','💶 Facturación BOAFE'],['equipo','🏅 Equipo'],['cartera','🏠 Propiedades']];
   if (!pal) sec = sec.filter(function(s){ return ['hoyB', 'cola', 'equipo'].indexOf(s[0]) < 0; });   // 05/12: esos tres ya están en Inicio
