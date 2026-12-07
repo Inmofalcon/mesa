@@ -3044,7 +3044,8 @@ document.addEventListener('click', function(ev){
   ev.stopPropagation();
   if (b.hasAttribute('data-hzmal')) { var pp = document.querySelector('section[data-plg="hzaut"]'); if (pp) { if (!pp.classList.contains('on')) { var hb = pp.querySelector('.plg-h'); if (hb) hb.click(); } pp.scrollIntoView({behavior: 'smooth', block: 'start'}); } return; }
   var id = b.getAttribute('data-hzh') || b.getAttribute('data-hzno') || b.getAttribute('data-hzok') || b.getAttribute('data-hznc') || b.getAttribute('data-hzmv') ||
-    b.getAttribute('data-hzenv') || b.getAttribute('data-hztar') || b.getAttribute('data-hzfu'), x = hzBusca(id); if (!x) return;
+    b.getAttribute('data-hzenv') || b.getAttribute('data-hztar') || b.getAttribute('data-hzfu') || b.getAttribute('data-hzmt') || b.getAttribute('data-hzpq'), x = hzBusca(id);
+  if (!x) { toast('⚠️ No encuentro esta tarjeta: recarga el panel (Ctrl + F5) y vuelve a tocar'); return; }
   var tipo = hzDatos().ll.some(function(y){ return y.id === id; }) ? 'llamada' : 'gestion';
   if (b.hasAttribute('data-hzpq')) {   // 💬 Preguntar sobre esta tarjeta
     var qi = document.querySelector('[data-hzq="' + id.replace(/"/g, '\\"') + '"]'), q = String(qi ? qi.value : hzQ[id] || '').trim();
