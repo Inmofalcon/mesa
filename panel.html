@@ -629,6 +629,11 @@ a{color:inherit}
 .hz-form input{width:100%;box-sizing:border-box;background:#0f1219;color:inherit;border:1px solid #ffffff22;border-radius:9px;padding:8px 10px;font:inherit;font-size:13.5px;margin-top:6px}
 .hz-sig{display:flex;gap:6px}.hz-sig .hz-paso{flex:1}.hz-sig .hz-fecha{width:150px;flex:none;color-scheme:dark}
 .hz-abajo{margin-top:14px;opacity:.9}
+.c2emp{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-bottom:14px}
+@media (min-width:900px){.c2emp{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
+.cemp{min-width:0}.ccab{display:flex;align-items:center;gap:10px;padding:4px 4px 10px;margin-bottom:10px;border-bottom:2px solid var(--inmo);cursor:pointer}
+.cboafe .ccab{border-bottom-color:var(--boafe)}.ccab img{height:34px;width:auto;display:block}.ccab .ir{margin-left:auto;font-size:12px;font-weight:800;color:var(--t);background:#ffffff14;border-radius:20px;padding:5px 11px}
+.cemp .iemp{cursor:default}.cemp .imv{cursor:pointer}
 .gdn{font-size:11.5px;color:var(--d);margin:-6px 4px 12px;padding:6px 10px;border-radius:10px;background:#ffffff08}.gdn.rojo{color:var(--r);background:#ff4f6218;border:1px solid #ff4f6255}
 .rnum{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}.rnum>div{background:#ffffff08;border-radius:12px;padding:8px 10px;border-left:3px solid var(--c)}
 .rnum b{display:block;font-size:22px;color:var(--c)}.rnum span{display:block;font-size:11.5px;font-weight:700}.rnum i{display:block;font-size:10.5px;color:var(--d);font-style:normal}
@@ -2630,19 +2635,19 @@ function eTile(emp, k, cls, num, lab, sub){
   return '<div class="et ' + cls + (on ? ' on' : '') + '" data-etile="' + emp + '|' + k + '"><b>' + num + '</b><span>' + lab + (sub ? '<br><i>' + sub + '</i>' : '') + '</span><em>' + (on ? '▴' : '▾') + '</em></div>';
 }
 function eDesp(rows, vacio){ return '<div class="edesp">' + (rows || '<div class="vacio" style="font-size:12px">' + vacio + '</div>') + '</div>'; }
-function empInmo(){
+function empInmo(sinCab){
   var B = D.bandeja || {}, Cn = (B.consultas || []).filter(function(x){ return !bHechos[x.id]; }), rojas = Cn.filter(function(x){ return bEst(x) === 'rojo'; }).length;
   var X = CXD || {}, P = X.props || [], O = X.ops || [], k = X.cifras || {}, ab = empAb.inmo, d = '';
   var icC = {}; (B.canales || []).forEach(function(c){ icC[c.k] = c.i; });
   if (ab === 'cons') d = eDesp(Cn.map(function(x){ return '<div class="er" data-ibq="' + esc(x.id) + '"><i class="ed" style="background:' + (bEst(x) === 'rojo' ? 'var(--r)' : 'var(--w)') + '"></i><div class="et2"><b>' + esc((icC[x.canal] ? icC[x.canal] + ' ' : '') + x.quien) + '</b><small>' + esc((x.mensaje || '').slice(0, 90)) + '</small></div><span class="ec">' + esc(bEdad((Date.now()/1000 - x.desde)/60)) + '</span></div>'; }).join(''), 'Nada por contestar.');
   if (ab === 'props') d = eDesp(P.map(function(p){ return '<div class="er" data-ecxp="' + esc(p.id) + '"><div class="ef" style="' + (p.foto ? 'background-image:url(' + p.foto + ')' : '') + '">' + (p.foto ? '' : cxIco(p.tipo)) + '</div><div class="et2"><b>' + esc(p.titulo) + '</b><small>' + esc(p.precio) + ' · ' + esc(p.paso || '') + '</small>' + (p.sin_aut ? '<small style="color:var(--r);opacity:1">⚠ sin autorización firmada apuntada</small>' : '') + '</div><span class="ec" style="color:' + SEMC[p.sem] + '">● </span><span class="ec">' + (p.cifra ? eMil(p.cifra) : '<span class="sd">sin €</span>') + '</span></div>'; }).join(''), X.props ? 'No hay propiedades en cartera.' : 'Cargando la cartera…');
   if (ab === 'ops') d = eDesp(O.map(function(o){ return '<div class="er eop"><span class="efa">' + esc(o.fase) + '</span><div class="et2"><b>' + esc(o.n) + '</b><small>' + esc(o.frena || o.paso) + '</small><small>Le toca: <b>' + esc(o.toca || 'sin dato') + '</b></small></div><span class="ec">' + esc((o.dinero || '').replace(/\s*\+\s*IVA/, '')) + '</span></div>'; }).join(''), X.ops ? 'Ninguna operación en negociación.' : 'Cargando…');
-  return '<div class="iemp inmo"><div class="ih" data-emp="inmo"><h3><img class="elogo" src="' + LOGO_I + '" alt="Inmofalcon"></h3><span class="ir">Entrar ›</span></div><div class="icf">' +
+  return '<div class="iemp inmo">' + (sinCab ? '' : '<div class="ih" data-emp="inmo"><h3><img class="elogo" src="' + LOGO_I + '" alt="Inmofalcon"></h3><span class="ir">Entrar ›</span></div>') + '<div class="icf">' +
     eTile('inmo', 'cons', rojas ? 'r' : Cn.length ? 'w' : 'v', Cn.length, 'consultas por contestar', rojas ? rojas + ' de más de 2 h' : '') +
     eTile('inmo', 'props', 'o', CXD ? P.length : '…', 'propiedades en cartera', (k.honorarios ? eMil(k.honorarios) + ' en honorarios' : '') + (P.filter(function(x){ return x.sin_aut; }).length ? '<br><span style="color:var(--r)">' + P.filter(function(x){ return x.sin_aut; }).length + ' sin autorización</span>' : '')) +
     eTile('inmo', 'ops', O.length ? 'v' : '', CXD ? O.length : '…', 'operaciones abiertas', 'lo que estamos negociando') + '</div>' + d + '</div>';
 }
-function empBoafe(){
+function empBoafe(sinCab){
   var S = D.semana || {}, CJ = S.cajas || {}, ok = CJ.okey || [], ed = CJ.editar || [], Cl = D.clientes || {}, kc = Cl.cifras || {}, Z = D.dinero && !D.dinero.error ? D.dinero : null, ab = empAb.boafe, d = '';
   var hoyT = new Date(); hoyT.setHours(0, 0, 0, 0);   // 05/12: gris = aún no toca; rojo = toca mandarla (3 días antes) o se pasó; verde = facturada
   var fEst = function(c){ if (c.estado !== 'por facturar') return 'v'; var f = new Date((c.cuando_t || '') + 'T00:00:00'); return isNaN(f) || (f - hoyT) / 86400000 <= 3 ? 'r' : 'g'; };
@@ -2656,7 +2661,7 @@ function empBoafe(){
   if (ab === 'cobrar' && Z) d = eDesp((Z.clientes || []).map(function(c){ var hecho = c.estado !== 'por facturar', fe = fEst(c);
     return '<div class="er"><i class="ed" style="background:' + FCOL[fe] + '"></i><div class="et2"><b>' + esc(c.cliente) + '</b><small>' + (hecho ? (c.estado === 'cobrado' ? 'Cobrada' : 'Facturada, sin cobrar') : 'Factura por enviar') + ' · ' + esc(c.que === 'cargo' ? 'cargo el ' : 'vence el ') + esc(c.cuando) + (c.aviso ? ' · ⚠ ' + esc(c.aviso) : '') + '</small></div><span class="ec" style="color:' + FCOL[fe] + '">' + clbEur(c.base || 0) + '</span></div>'; }).join('') +
     '<div class="bctx" style="margin-top:6px">Base sin IVA. Gris: aún no toca. Rojo: toca mandar la factura (3 días antes) o ya se pasó. Verde: facturada. De CONTABILIDAD.md y los contratos.</div>', 'Sin contratos este mes.');
-  return '<div class="iemp boafe"><div class="ih" data-emp="boafe"><h3><img class="elogo" src="' + LOGO_B + '" alt="BOAFE"></h3><span class="ir">Entrar ›</span></div><div class="icf">' +
+  return '<div class="iemp boafe">' + (sinCab ? '' : '<div class="ih" data-emp="boafe"><h3><img class="elogo" src="' + LOGO_B + '" alt="BOAFE"></h3><span class="ir">Entrar ›</span></div>') + '<div class="icf">' +
     eTile('boafe', 'okey', ok.length ? 'w' : 'v', ok.length, 'piezas esperan okey', ed.length ? ed.length + ' en edición' : '') +
     eTile('boafe', 'faltan', kc.faltan ? 'w' : 'v', kc.faltan != null ? kc.faltan : '–', 'piezas que faltan este mes', '') +
     eTile('boafe', 'cobrar', nRojas ? 'r' : Z && Z.facturado >= Z.previsto ? 'v' : '', Z ? eMil(Z.previsto || 0) : '–', 'a cobrar en ' + (Z ? esc(Z.mes) : 'el mes'), Z ? (nRojas ? nRojas + ' factura' + (nRojas > 1 ? 's' : '') + ' por mandar · ' : '') + 'facturado ' + eMil(Z.facturado || 0) : '') + '</div>' + d + '</div>';
@@ -2720,6 +2725,7 @@ function inicio(){
   sergioOrden();
   var pal = D.persona === 'Paloma', T = D.tarjetas || [], h = '';
   if (!pal && D.cartera_v && !CXD) { cxCargar(); clearTimeout(inicio._t); inicio._n = (inicio._n || 0) + 1; if (inicio._n < 20) inicio._t = setTimeout(inicio, 1500); }
+  if (!pal) return iniSergio(el);   // 07/12/2026 ~19:00 (Sergio): logos arriba, Inmofalcon con lo de hoy y BOAFE con lo que está en marcha
   // 1. Sergio (07/12/2026, okey a la maqueta): línea de lo automático + 📞 Llamadas, 💬 Mensajes y ✅ Gestiones en lugar de «Te necesitan»
   if (!pal) h += hzLinea() + hzHTML();
   // Paloma: Te necesitan, como siempre
@@ -2803,6 +2809,35 @@ function inicio(){
   empNav();
   plgBoton();
   var ea = $('enlacesAncho');   // en el ordenador no hay barra de abajo: botón de Inicio en la fila de enlaces
+  if (ea && !ea.querySelector('[data-ini]')) ea.insertAdjacentHTML('afterbegin', '<a href="#" data-ini="1">🏠 Inicio</a>');
+}
+// ---- 07/12/2026 ~19:00 (Sergio: «en mi oficina pondría arriba del todo los logos de inmofalcon y boafe, y lo de hoy lo metería en
+// inmofalcon, y lo de en marcha en boafe; lo de hecho hoy lo quitaría; esperando a que contesten lo dejaría en inmofalcon») ----
+// Ordenador: dos columnas lado a lado, cada una con su logo. Móvil: una debajo de otra (Inmofalcon primero). Fuera: «Hecho hoy»,
+// la agenda suelta y «Las dos empresas» (las cifras de cada una, plegadas al final de su columna).
+function iniSergio(el){
+  var T = D.tarjetas || [];
+  if ($('pizB')) $('pizB').innerHTML = '';
+  if ($('probB')) $('probB').innerHTML = probHTML();
+  if ($('pendS')) $('pendS').innerHTML = pendHTML();
+  // INMOFALCON: lo automático, llamadas, mensajes, gestiones; plegado: esperando, lo automático de hoy, mañana y las cifras
+  var ci = '<div class="cemp cinmo"><div class="ccab" data-emp="inmo"><img src="' + LOGO_I + '" alt="Inmofalcon"><span class="ir">Entrar ›</span></div>' +
+    hzLinea() + hzHTML() + hzAbajo() +
+    plgHTML('cifI', '🏠 Cartera y consultas', 'propiedades, operaciones y consultas', 0, '', empInmo(true)) + '</div>';
+  // BOAFE: lo que está en marcha; plegado: pizarra de Paloma y las cifras (okeys, piezas que faltan, a cobrar)
+  var mv = T.filter(function(t){ return t.empresa === 'boafe' && (t.estado === 'mueve' || t.estado === 'rojo') && !/^cv:/.test(t.id); });
+  var rows = mv.map(function(t){ return '<div class="imv" data-iid="' + esc(t.id) + '"><i' + (t.estado === 'rojo' ? ' style="background:var(--r)"' : '') + '></i><span>' + esc(t.titulo) + '</span><small>' + esc(t.chip || '') + '</small></div>'; }).join('');
+  var cb = '<div class="cemp cboafe"><div class="ccab" data-emp="boafe"><img src="' + LOGO_B + '" alt="BOAFE"><span class="ir">Entrar ›</span></div>' +
+    plgHTML('bmar', '🎬 En marcha', mv.length ? '<b>' + mv.length + '</b>' : 'nada ahora', 0, '', rows || '<div class="vacio" style="font-size:12px">Nada en marcha ahora mismo.</div>');
+  var PZ = T.filter(function(t){ return t.id === 'pizarra:paloma'; })[0];
+  if (PZ && (PZ.detalle || []).length) cb += plgHTML('ipiz', '📌 Pizarra de Paloma', '<b>' + PZ.detalle.length + '</b> pendientes', 0, '', '<div class="pzr"><ol>' +
+    PZ.detalle.map(function(x){ x = String(x).replace(/^\d+\.\s*/, ''); var m = x.match(/^(.*?)\s*\((desde [^)]*)\)\s*$/); return '<li>' + esc(m ? m[1] : x) + (m ? ' <i>' + esc(m[2]) + '</i>' : '') + '</li>'; }).join('') + '</ol></div>');
+  cb += plgHTML('cifB', '💶 Piezas, okeys y cobros', 'lo de este mes', 0, '', empBoafe(true)) + '</div>';
+  el.innerHTML = '<div class="c2emp">' + ci + cb + '</div>';
+  oficina();
+  empNav();
+  plgBoton();
+  var ea = $('enlacesAncho');
   if (ea && !ea.querySelector('[data-ini]')) ea.insertAdjacentHTML('afterbegin', '<a href="#" data-ini="1">🏠 Inicio</a>');
 }
 // 04/12 11:12 (Sergio): «☀️ Buenos días» en Inicio, solo Sergio (modulos/buenos_dias.py). Los canales, plegados (se recuerda cuál abrió).
@@ -2948,6 +2983,7 @@ function mtLinea(x, llamada){
   return '';
 }
 function mtBoton(x, llamada){
+  return '';   // 07/12/2026 18:50 (Sergio, «okey» a juntarlos): el mentor va en el botón del cuadro de abajo (vacío = revisar / guion)
   if (mtMirando(x.id)) return '';
   var sinG = llamada && !(x.decir || []).length;
   return '<button type="button" class="hz-mtb" data-hzmt="' + esc(x.id) + '">🧠 ' + (sinG ? 'Prepárame el guion' : 'Que lo revise el mentor') + '</button>';
@@ -2962,8 +2998,8 @@ function mtChat(x){
     h += '<div class="hz-cq">Tú: ' + esc(c.q) + '</div>' + (c.r ? '<div class="hz-cr">🧠 ' + esc(c.r).replace(/\n/g, '<br>') + '</div>' :
       (Date.now()/1000 - (c.t || 0) < 600 ? '<div class="hz-cr mir">🧠 mirándolo…</div>' : '<div class="hz-cr mir">Sin respuesta: vuelve a preguntar</div>'));
   });
-  return '<div class="hz-chat">' + h + '<div class="hz-cin"><input type="text" data-hzq="' + esc(x.id) + '" maxlength="600" placeholder="Pregunta o pide algo sobre esto…" value="' + esc(hzQ[x.id] || '') + '">' +
-    '<button type="button" data-hzpq="' + esc(x.id) + '">Preguntar</button></div></div>';
+  return '<div class="hz-chat">' + h + '<div class="hz-cin"><input type="text" data-hzq="' + esc(x.id) + '" maxlength="600" placeholder="' + (hzDatos().ge.some(function(y){ return y.id === x.id; }) ? 'Pregunta lo que quieras sobre esto…' : 'Pregunta o pide un cambio · vacío = que lo revise') + '" value="' + esc(hzQ[x.id] || '') + '">' +
+    '<button type="button" data-hzpq="' + esc(x.id) + '">🧠 Mentor</button></div></div>';
 }
 function hzItem(x, llamada){
   var Mg = llamada ? mtDe(x.id) : null;
@@ -3049,13 +3085,16 @@ document.addEventListener('click', function(ev){
   var tipo = hzDatos().ll.some(function(y){ return y.id === id; }) ? 'llamada' : 'gestion';
   if (b.hasAttribute('data-hzpq')) {   // 💬 Preguntar sobre esta tarjeta
     var qi = document.querySelector('[data-hzq="' + id.replace(/"/g, '\\"') + '"]'), q = String(qi ? qi.value : hzQ[id] || '').trim();
-    if (!q) { toast('Escribe primero lo que quieres preguntar'); return; }
+    if (!q && hzDatos().ge.some(function(y){ return y.id === id; })) { toast('Escribe primero lo que quieres saber'); return; }
+    if (!q) { b.setAttribute('data-hzmt', id); }   // vacío = revisar el mensaje o preparar el guion (rama de abajo)
+    else {
     var Zq = hzDatos(), tj = Zq.ms.some(function(y){ return y.id === id; }) ? 'mensaje' : Zq.ll.some(function(y){ return y.id === id; }) ? 'llamada' : 'gestion';
     var tq = document.querySelector('[data-hzt="' + id.replace(/"/g, '\\"') + '"]');
     var dq = {tipo: 'mentor', id: id, modo: 'pregunta', tarjeta: tj, pregunta: q.slice(0, 600), quien: x.quien || '', canal: x.canal || '', casa: x.casa || '',
               titulo: x.titulo || '', hora: x.hora || '', fuente: x.fuente || '', contexto: String(x.ult || x.nota || '').slice(0, 1200),
               texto: tj === 'mensaje' ? String(tq ? tq.value : x.texto || '').slice(0, 1500) : '', decir: (x.decir || []).join(' / ').slice(0, 900)};
     return bMandar(dq, b, function(){ mtQLoc[id] = {q: q, t: Date.now()/1000}; hzQ[id] = ''; toast('🧠 Preguntado: la respuesta te sale en la misma tarjeta'); hzRepinta(); });
+    }
   }
   if (b.hasAttribute('data-hzmt')) {   // 🧠 mentor: mensaje (con lo que haya ahora en la caja) o guion de la llamada
     var esMsg = hzDatos().ms.some(function(y){ return y.id === id; }), d;
@@ -3333,7 +3372,7 @@ function plgDef(k){
   if (k === 'bandeja') return ((D.bandeja || {}).consultas || []).some(function(x){ return !bHechos[x.id]; });
   if (k === 'bloques') return (D.tarjetas || []).some(function(t){ return visible(t) && t.empresa !== 'bots' && (t.estado === 'rojo' || t.estado === 'mueve' || !!t.espera); });
   if (/^hz(ll|ms|ge)$/.test(k)) return !!((hzHTML._pend || {})[k]);   // 07/12: llamadas, mensajes y gestiones: abiertos si tienen algo por hacer
-  return !!{inec:1, ibd:1, hoyIni:1, hoyB:1, linea:1, pendS:1, inum:1, imov:1}[k];   // 07/12 «menos ruido»: la oficina (conversaciones del ordenador), plegada; números y casas que se mueven, abiertos   // 05/12: oficina y pendiente de la semana, abiertos (Sergio)
+  return !!{inec:1, ibd:1, hoyIni:1, hoyB:1, linea:1, pendS:1, inum:1, imov:1, bmar:1}[k];   // 07/12 «menos ruido»: la oficina (conversaciones del ordenador), plegada; números y casas que se mueven, abiertos   // 05/12: oficina y pendiente de la semana, abiertos (Sergio)
 }
 function plgOn(k){ if (k === 'semanaB' && filtro === 'boafe') return true;   // 06/12 (Sergio): el calendario, arriba y fijo
   var kk = plgK(k); if (kk in plgMem) return !!plgMem[kk]; if (!(kk in plgSes)) plgSes[kk] = plgDef(k); return plgSes[kk]; }
