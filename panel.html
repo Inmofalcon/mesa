@@ -2951,6 +2951,11 @@ function hzDatos(){
   ((D.bandeja || {}).consultas || []).forEach(function(c){
     if (bHechos[c.id] && !(M['b:' + c.id])) return;
     var m = M['b:' + c.id];
+    if (c.llamar) {   // 08/12/2026 (Sergio): Idealista = LLAMADA suya con guion del mentor (el acuse sale solo), nunca un mensaje para aprobar
+      ll.push({id: 'b:' + c.id, fuente: 'bandeja', c: c, hora: '', titulo: c.quien, quien: c.quien + (c.tel ? ' · ' + c.tel : ''),
+        nota: (c.de ? c.de + ': ' : '') + (c.mensaje ? '«' + c.mensaje + '»' : '') + (c.contexto ? ' · ' + c.contexto : '') + (c.nota ? ' · ' + c.nota : ''),
+        decir: [], letra: hzLetra(c.quien, c.tel), m: m, hecho: !!m});
+      return; }
     if (c.respuesta) ms.push({id: 'b:' + c.id, fuente: 'bandeja', c: c, quien: c.quien, tel: c.tel, letra: hzLetra(c.quien, c.tel), casa: c.de || '', ult: c.mensaje ? '«' + c.mensaje + '»' : (c.contexto || ''),
       texto: c.respuesta, canal: c.dest || '', m: m, hecho: !!m || c.accion === 'enviando', estado: c.accion_txt || ''});
     else if (c.canal === 'll') ll.push({id: 'b:' + c.id, fuente: 'bandeja', c: c, hora: '', titulo: c.quien, quien: c.quien + (c.tel ? ' · ' + c.tel : ''), nota: c.contexto || c.mensaje || '', decir: [],
