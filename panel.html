@@ -2646,7 +2646,7 @@ function iniNec(){   // lo que te necesita: okeys, consultas que nos tocan (rojo
   (R.partes || []).filter(function(p){ return p.sergio && !vis[p.id]; }).forEach(function(p){
     L.push({ic: p.estado === 'FALLO' ? '⛔' : '⚠️', b: p.nombre, s: (p.estado === 'FALLO' ? 'No salió · ' : 'Falta · ') + (p.resumen || ''), ed: p.t ? hace(p.t).replace('hace ', '') : '', rojo: p.estado === 'FALLO', t: p.t || 0,
       a: 'data-ipt="' + esc(p.id) + '"', sc: p.estado === 'FALLO' ? 1000 : 400}); });
-  (R.encargos || []).filter(function(e){ return e.vencido; }).forEach(function(e){
+  (R.encargos || []).filter(function(e){ return false && e.vencido; }).forEach(function(e){   // 09/12 (Sergio): los encargos de Claude que van tarde son cosa mía: en «📝 Encargos de Claude», no en «Te necesito»
     L.push({ic: '🤖', b: 'Claude va tarde: ' + e.titulo, s: 'Era para ' + (e.para || 'sin fecha') + (e.detalle ? ' · ' + e.detalle : ''), ed: e.para_t ? hace(e.para_t).replace('hace ', '') : '', t: e.para_t || 0, a: 'data-ien="' + esc(e.id) + '"', sc: 300}); });
   L.forEach(function(x){ if (x.sc == null) x.sc = /data-iok/.test(x.a) ? 600 : /data-ibq/.test(x.a) ? (x.rojo ? 900 : 500) : 200; });
   L.sort(function(a, b){ return (b.sc - a.sc) || (a.t - b.t); });
@@ -2938,6 +2938,7 @@ function hzTipo(x){ var t = String(x.texto || '').trim();
   if (!t || /DEL D[ÍI]A/i.test(t)) return '';
   if (/^📞/.test(t)) return 'llamada';
   if (HZ_CITA.test(t)) return '';
+  if (/^⚠/.test(t)) return '';   // 09/12/2026 (Sergio: «hay gestiones que son tuyas y no mías»): los ⚠️ rojos son de las máquinas, salen en «🤖 Lo automático»
   return 'gestion'; }
 function hzHoraDe(re){ var x = hzAgendaHoy().filter(function(y){ return re.test(y.texto || ''); })[0]; return x ? x.hora : ''; }
 function hzDatos(){
@@ -2977,6 +2978,8 @@ function hzDatos(){
   var vis = typeof ruVisto === 'function' ? ruVisto() : {};
   ((D.ruido && D.ruido.partes) || []).forEach(function(p){
     if (p.estado !== 'FALTA' || !p.sergio || p.empresa === 'boafe' || /paloma/i.test(p.nombre || '')) return;   // lo de BOAFE va aparte
+    // 09/12/2026 (Sergio): lo que falla en las máquinas lo arreglo yo y ya sale en «🤖 Lo automático»; aquí solo si es una decisión SUYA
+    if (/^guardian:|^freno_de_tareas$/.test(p.tarea || '') || !/(sergio|t[úu]) (debe|tiene[s]? que|ha[s]? de) (decidir|elegir|aprobar|autorizar|firmar|llamar)|necesito tu (ok|okey|s[íi])/i.test((p.resumen || '') + ' ' + (p.nombre || ''))) return;
     var id = 'pt:' + p.id, m = M[id];
     if (vis[p.id] && !m) return;
     ge.push({id: id, fuente: 'parte', p: p, hora: p.t ? hhmm(p.t) : '', titulo: p.nombre, quien: p.nombre, nota: p.resumen || '', decir: [], m: m, hecho: !!m});
