@@ -1457,9 +1457,9 @@ function colaB(){
   // a la derecha, en la cinta: las que esperan (la 1 pegada al portátil)
   var cajas = E.map(function(j){
     var m = (now - j.encolado)/60, tarde = m > 15, corto = j.tipo === 'corto';
-    return '<div class="caja-q' + (tarde ? ' tarde' : '') + (mueve ? ' mov' : '') + '" data-q="' + esc(j.id) + '" style="--cc:' + colaColor(j) + '" title="' + esc(titulo(j)) + '"><span class="n">' + j.n + '</span>' +
+    return '<div class="caja-q' + (tarde ? ' tarde' : '') + (mueve && j.origen !== 'taller' ? ' mov' : '') + '" data-q="' + esc(j.id) + '" style="--cc:' + colaColor(j) + '" title="' + esc(titulo(j)) + '"><span class="n">' + j.n + '</span>' +
       '<div>' + ico(j) + ' ' + esc(quien(j)) + (corto || j.prioridad ? ' <span style="color:var(--w)">⚡</span>' : '') + '</div><b>' + esc(j.nombre) + '</b>' +
-      '<span class="et' + (corto ? ' cor' : '') + '">' + (corto ? 'corto' : 'largo') + '</span> ' + (tarde ? '<b style="display:inline;color:#ffb3bc">' + dur(m) + '</b>' : dur(m)) +
+      '<span class="et' + (corto ? ' cor' : '') + '">' + (j.origen === 'taller' ? 'taller' : corto ? 'corto' : 'largo') + '</span> ' + (tarde ? '<b style="display:inline;color:#ffb3bc">' + dur(m) + '</b>' : dur(m)) +
       (j.quien ? '<div>' + esc(j.quien) + '</div>' : '') + '</div>';
   }).join('');
   // en el portátil: lo que va
@@ -1468,8 +1468,9 @@ function colaB(){
     return '<div class="caja-q" data-q="' + esc(j.id) + '" style="--cc:' + colaColor(j) + '" title="' + esc(titulo(j)) + '"><div>' + ico(j) + ' ' + esc(quien(j)) + '</div><b>' + esc(j.nombre) + '</b>' +
       (pausa ? (j.pausa_manual ? 'Pausado: deja pasar al primero de la cola y sigue solo' : 'Pausado para que el portátil respire') : 'Desde las ' + esc(cuando(j.desde)) + ' · lleva <b style="display:inline">' + dur((now - j.desde)/60) + '</b>') +
       (j.tipo === 'grafica' ? '<div>Recorte con IA: va solo</div>' : (j.carril_corto ? '<div>Por el carril rápido</div>' : '')) +
+      (j.origen === 'taller' ? '<div>' + (pausa ? 'Sigue solo en cuanto el portátil baje' : j.haciendo ? 'Vídeo del taller · ahora: ' + esc(j.haciendo) : 'Vídeo del taller') + '</div>' : '') +
       '<div class="barra-q' + (pausa ? ' pausa' : '') + '"></div>' +
-      (!mueve ? '' : pausa ? (j.pausa_manual ? '<button class="qbtn" data-qp="reanudar" data-qid="' + esc(j.id) + '">▶ Reanudar</button>' : '') :
+      (!mueve || j.origen === 'taller' ? '' : pausa ? (j.pausa_manual ? '<button class="qbtn" data-qp="reanudar" data-qid="' + esc(j.id) + '">▶ Reanudar</button>' : '') :
         j.no_pausar ? '<div class="qr">Render: no se puede pausar a medias</div>' :
         E.length ? '<button class="qbtn" data-qp="pausar" data-qid="' + esc(j.id) + '">⏸ Pausar y dejar pasar</button>' : '') + '</div>';
   }).join('');
@@ -1494,7 +1495,9 @@ function colaB(){
   }).join('') + '</div></div>';
   var h = '<div class="cola"><div class="bh"><span class="pt" style="background:var(--ok)"></span><h2>🚦 La cola</h2><small>' +
     A.length + ' en marcha · ' + E.length + ' esperando' + (AY.length ? ' · ' + AY.length + ' con ayudante' : '') + '</small></div>' +
-    '<p class="qi">Los trabajos pesados (sacar vídeos, recortar personas) van de uno en uno para que el portátil no se ahogue. Aquí ves cuál va ahora y cuáles esperan.</p>' + ayH +
+    '<p class="qi">Lo pesado (los vídeos del taller, sacar vídeos, recortar personas) va con turno para que el portátil no se ahogue. Aquí ves qué está cargando el ordenador ahora, qué espera y para quién.</p>' +
+    (Q.carga && Q.carga.pausados ? '<p class="qi" style="color:var(--w)">🫁 El portátil iba muy cargado: he dejado ' + Q.carga.pausados + (Q.carga.pausados > 1 ? ' cosas' : ' cosa') + ' en pausa un momento. Sigue solo en cuanto baje; no tienes que hacer nada.</p>' : '') +
+    ((Q.sueltos || []).length ? '<p class="qi">🖥 Fuera de turno, lanzado desde una conversación del ordenador: ' + esc(Q.sueltos.join(', ')) + '</p>' : '') + ayH +
     '<div class="cinta">' +
       '<div class="hechos"><div class="zt">Terminados · 1 h</div><div class="pila">' + (pila || '<p class="qr">Nada aún</p>') + '</div>' +
         (nR > 5 ? '<p class="qr">y ' + (nR - 5) + ' más</p>' : '') + '</div>' +
@@ -1546,7 +1549,7 @@ function colaSoltar(ev, cancelar){
   var sig = null;
   for (var i = 0; i < otras.length; i++) { var r = otras[i].getBoundingClientRect(); if (x < r.left + r.width/2) { sig = otras[i]; break; } }
   cont.insertBefore(a.el, sig);
-  var ids = [].map.call(cont.querySelectorAll('.caja-q'), function(n){ return n.getAttribute('data-q'); });
+  var ids = [].map.call(cont.querySelectorAll('.caja-q'), function(n){ return n.getAttribute('data-q'); }).filter(function(i){ return String(i).indexOf('tl:') !== 0; });   // 11/12: los del taller no se ordenan desde aquí
   [].forEach.call(cont.querySelectorAll('.caja-q .n'), function(n, k){ n.textContent = k + 1; });
   if (ids.join(',') === antes) return;
   // la página lo enseña ya en su sitio; si el bot no lo acepta, se vuelve al orden de antes
