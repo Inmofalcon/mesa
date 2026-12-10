@@ -2813,7 +2813,7 @@ function inicio(){
       return '<div class="iag' + (i ? '' : ' sig') + '" style="--c:' + (COL[x.color] || '#039be5') + '"><b>' + esc(x.hora) + '</b><span>' + esc(x.texto) + '</span></div>'; }).join('') :
       '<div class="vacio" style="font-size:12px">' + (D.agenda && D.agenda.items && D.agenda.items.length ? 'Nada más por hoy en la agenda.' : 'La agenda de hoy aún no ha llegado (se pone al día cada hora desde las 7:40).') + '</div>') + '</div>';
   }
-  var mv = T.filter(function(t){ return t.estado === 'mueve' && t.empresa !== 'bots' && !/^cv:/.test(t.id); });
+  var mv = T.filter(function(t){ return (t.estado === 'mueve' || t.en_fila) && t.empresa !== 'bots' && !/^cv:/.test(t.id); });   // 10/12: en_fila = encargo esperando turno en el taller
   var Q = D.cola && D.cola.ahora || [];
   g += '<div class="icard" data-emp="' + (pal ? 'boafe' : 'todo') + '" data-sec2="bloques"><h4>⚙️ En marcha<small>' + mv.length + '</small></h4>' +
     (mv.length || Q.length ? mv.slice(0, 5).map(function(t){ return '<div class="imv" data-iid="' + esc(t.id) + '"><i></i><span>' + esc(t.titulo) + '</span><small>' + esc(t.chip) + '</small></div>'; }).join('') +
@@ -2850,7 +2850,7 @@ function iniSergio(el){
     hzLinea() + hzHTML() + hzAbajo() +
     plgHTML('cifI', '🏠 Cartera y consultas', 'propiedades, operaciones y consultas', 0, '', empInmo(true)) + '</div>';
   // BOAFE: lo que está en marcha; plegado: pizarra de Paloma y las cifras (okeys, piezas que faltan, a cobrar)
-  var mv = T.filter(function(t){ return t.empresa === 'boafe' && (t.estado === 'mueve' || t.estado === 'rojo') && !/^cv:/.test(t.id); });
+  var mv = T.filter(function(t){ return t.empresa === 'boafe' && (t.estado === 'mueve' || t.estado === 'rojo' || t.en_fila) && !/^cv:/.test(t.id); });   // 10/12: en_fila = encargo esperando turno en el taller
   var rows = mv.map(function(t){ return '<div class="imv" data-iid="' + esc(t.id) + '"><i' + (t.estado === 'rojo' ? ' style="background:var(--r)"' : '') + '></i><span>' + esc(t.titulo) + '</span><small>' + esc(t.chip || '') + '</small></div>'; }).join('');
   var cb = '<div class="cemp cboafe"><div class="ccab" data-emp="boafe"><img src="' + LOGO_B + '" alt="BOAFE"><span class="ir">Entrar ›</span></div>' +
     plgHTML('bmar', '🎬 En marcha', mv.length ? '<b>' + mv.length + '</b>' : 'nada ahora', 0, '', rows || '<div class="vacio" style="font-size:12px">Nada en marcha ahora mismo.</div>');
