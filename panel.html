@@ -3198,7 +3198,7 @@ function hzAbajo(){   // abajo y plegado: esperando a que contesten, lo automát
   var man = (D.agenda && D.agenda.items || []).filter(function(x){ return x.dia === hzMan() && !x.todo; }), h = '';
   h += plgHTML('hzesp', '⏳ Esperando a que contesten', E.length ? '<b>' + E.length + '</b>' : 'nadie', 0, '',
     E.length ? E.map(function(x){ return '<div class="ini-it"><div class="ic">⏳</div><div class="tx"><b>' + esc(x.quien) + '</b><span>' + esc(x.que || '') + '</span></div><div class="ed">' + (x.desde ? esc(cuando(x.desde)) : '') + '</div></div>'; }).join('') : '<div class="vacio" style="font-size:12px">Nadie a quien estemos esperando.</div>');
-  h += plgHTML('hzaut', '🤖 Lo automático de hoy', Pt.length ? '<b>' + bien + '</b> bien' + (P.length - bien ? ' · ' + (P.length - bien) + ' que estoy arreglando yo' : '') + (PBm ? ' · ' + PBm + ' de BOAFE' : '') : 'aún sin partes', 0, '',
+  h += plgHTML('hzaut', '🤖 Lo automático de hoy', Pt.length ? '<b>' + bien + '</b> bien' + (P.length - bien ? ' · ' + (P.length - bien) + (PBm ? ' arreglo yo' : ' que estoy arreglando yo') : '') + (PBm ? ' · ' + PBm + ' de BOAFE' : '') : 'aún sin partes', 0, '',
     Pt.length ? P.map(filaP).join('') + (PB.length ? '<div class="hy-g"><span>De BOAFE</span><em>' + PB.length + '</em></div>' + PB.map(filaP).join('') : '')
       : '<div class="vacio" style="font-size:12px">Ninguna tarea ha dejado parte todavía hoy.</div>');
   h += plgHTML('hzman', '🌙 Mañana', man.length ? man.length + ' en la agenda' : 'nada apuntado', 0, '',
