@@ -835,6 +835,32 @@ a{color:inherit}
 .plg-todo button:active{background:#ffffff0b}
 @media (max-width:420px){.plg-t{font-size:12px;letter-spacing:.8px}.plg-h{padding:11px 12px;gap:7px}.plg-r{font-size:11px}.plg-p{padding:0 10px 10px}}
 @media (prefers-reduced-motion:reduce){.plg-c,.plg-f{transition:none}.plg-al{animation:none}}
+
+/* ---- «Hoy» de Inmofalcon en una lista (maqueta del 11/12/2026, publicada el 11/12 con el sí de Sergio) ---- */
+.hy{background:var(--caja,#151821);border:1px solid #ffffff14;border-radius:16px;padding:12px 12px 6px;margin:8px 0}
+.hy-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:2px 4px 8px}
+.hy-top b{font-size:20px;font-weight:800}.hy-top span{color:var(--d);font-size:13px}
+.hy-bar{height:6px;border-radius:6px;background:#ffffff14;overflow:hidden;margin:0 4px 10px}.hy-bar i{display:block;height:100%;background:var(--ok);border-radius:6px}
+.hy-citas{display:flex;gap:6px;flex-wrap:wrap;margin:0 4px 10px}.hy-citas span{font-size:12.5px;background:#ffffff0d;border-radius:20px;padding:4px 10px;white-space:nowrap}.hy-citas span b{color:var(--inmo,#e2b659);margin-right:5px}.hy-citas span.pas{opacity:.45;text-decoration:line-through}
+.hy-g{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--d);font-weight:800;margin:12px 4px 4px;display:flex;justify-content:space-between}
+.hy-g em{font-style:normal;font-weight:600;letter-spacing:0;text-transform:none}
+.hy-r{border-top:1px solid #ffffff10}.hy-g+.hy-r{border-top:0}
+.hy-r>summary,.hy-r>.hy-s{list-style:none;display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;padding:10px 4px;cursor:pointer;min-height:44px}
+.hy-r>summary::-webkit-details-marker{display:none}
+.hy-i{font-size:16px;text-align:center}
+.hy-t{min-width:0}.hy-t b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hy-t small{display:block;color:var(--d);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.hy-d{font-size:12px;color:var(--d);white-space:nowrap;display:flex;align-items:center;gap:6px}
+.hy-d .h{color:var(--inmo,#e2b659);font-weight:700}.hy-d .ab{font-size:11px;border:1px solid #ffffff2a;border-radius:20px;padding:4px 10px;color:var(--t,#fff)}
+.hy-r[open]>summary .ab{display:none}.hy-r[open]>summary{padding-bottom:4px}.hy-r[open]>summary .hy-t b,.hy-r[open]>summary .hy-t small{white-space:normal}
+.hy-r.hecho>summary{opacity:.45}.hy-r.hecho>summary .hy-t b{text-decoration:line-through}
+.hy-c{padding:0 4px 10px 34px}.hy-c .hz-it{display:block;padding:0;border:0}.hy-c .hz-chk,.hy-c .hz-q{display:none}
+.hy-tb{font-size:12.5px;color:#a98bff;margin:2px 0 6px}.hy-tel{display:inline-block;margin:2px 0 8px;font-size:13px;color:var(--ok);text-decoration:none;border:1px solid #35d88f55;border-radius:20px;padding:5px 12px}
+.hy-vac{color:var(--d);font-size:13px;padding:14px 4px}
+#ihDet{display:none}.yo #p-como.f-inmo #ihDet{display:block}
+.yo #p-como.f-inmo section.plg[data-plg="bandeja"],.yo #p-como.f-inmo #okMovil{display:none}
+.yo #p-como.f-inmo #ihDet section.plg{display:block}
+body.yo:has(#p-como.f-inmo.on) #lado [data-plg="linea"],body.yo:has(#p-como.f-inmo.on) #lado .orden{display:none}
 </style></head><body>
 <div class="toast" id="toast"></div>
 <div class="velo" id="velo"></div>
@@ -856,6 +882,7 @@ a{color:inherit}
     <div class="an" data-f="rojo"><svg viewBox="0 0 70 70"><circle class="f" cx="35" cy="35" r="29"/><circle class="v" id="r2" cx="35" cy="35" r="29" stroke="#ff4f62"/></svg><b id="n2">0</b><span>parados</span></div>
     <div class="an" data-f="listo"><svg viewBox="0 0 70 70"><circle class="f" cx="35" cy="35" r="29"/><circle class="v" id="r3" cx="35" cy="35" r="29" stroke="#8b90a3"/></svg><b id="n3">0</b><span>listos hoy</span></div>
    </div>
+   <div id="ihDet"></div>
    <section class="plg on ini" data-plg="bandeja"><button type="button" class="plg-h"></button><div class="plg-c"><div class="plg-in"><div class="plg-p"><div id="bandeja"></div></div></div></div></section>
    <div class="solo-movil" id="okMovil"></div>
    <div class="tabs" id="tabs"><button class="on" data-f="todo">Todo</button><button data-f="boafe">BOAFE</button><button data-f="inmo">Inmofalcon</button></div>
@@ -1311,6 +1338,7 @@ function pintar(antes){
   enlaces(); bandeja(); bloques(); okeys(); linea(antes); agenda(); vivo();
   try { colaB(); } catch (e) {}   // 04/12: «🚦 La cola»
   try { buzonB(); } catch (e) { console.error(e); }   // 06/12: «📮 Buzón» de Paloma (solo BOAFE)
+  try { ihDet(true); } catch (e) { console.error(e); }
   try { inicio(); if (!inicio._ya) { inicio._ya = 1; if (D.persona === 'Paloma') { palomaOrden(); irEmpresa('boafe'); } else pantalla('inicio'); } } catch (e) { console.error(e); }   // 06/12 (Sergio): Paloma entra directa en BOAFE   // 04/12 02:15: 🏠 portada + 🏢 oficina (la primera vez que llegan datos, se abre en Inicio)
 }
 // 07/12 (Sergio: «categorízalo, se hace pesadísima a la vista»): pizarra agrupada por cliente (modulos/pizarra.py → PZ.grupos)
@@ -2612,14 +2640,14 @@ function irEmpresa(f, ancla){
   filtro = f || 'todo'; filtroEstado = null;
   document.querySelectorAll('.tabs button').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-f') === filtro); });
   document.querySelectorAll('.an').forEach(function(x){ x.style.borderColor = ''; });
-  pantalla('como'); bloques(); empNav();
+  pantalla('como'); bloques(); empNav(); ihDet();
   if (ancla) setTimeout(function(){ plgVe(ancla, ancla === 'bloques'); }, 80);   // 04/12: abre el bloque plegable al que lleva
 }
 function empNav(){
   var el = $('empNav'); if (!el || !D) return;
   var pal = D.persona === 'Paloma';
   $('p-como').classList.toggle('f-boafe', filtro === 'boafe'); $('p-como').classList.toggle('f-inmo', filtro === 'inmo');
-  var sec = filtro === 'inmo' ? [['bandeja','📥 Bandeja'],['cartera','🏠 Propiedades y clientes']] :   // 07/12 (Sergio): solo esto en Inmofalcon
+  var sec = filtro === 'inmo' ? [['cartera','🏠 Propiedades y clientes']] :   // 07/12 (Sergio): solo esto en Inmofalcon
    
     filtro === 'boafe' ? [['semanaB','🗓 Publicaciones'],['bloques','🎬 En marcha'],['clientesB','🎯 Clientes BOAFE'],['dineroB','💶 Facturación'],['cola','🚦 La cola']] :
     [['bandeja','📥 Bandeja'],['bloques','📁 Todo lo que hay'],['hoyB','📊 Hecho hoy'],['cola','🚦 La cola'],['semanaB','🗓 Semana BOAFE'],['clientesB','🎯 Clientes BOAFE'],['dineroB','💶 Facturación BOAFE'],['equipo','🏅 Equipo'],['cartera','🏠 Propiedades']];
@@ -3062,7 +3090,7 @@ function hzMsg(x){
       '<div class="hz-b"><button type="button" class="hz-p" data-hzenv="' + esc(x.id) + '">Enviar' + (can ? ' por ' + can : '') + '</button><button type="button" data-hztar="' + esc(x.id) + '">Más tarde</button>' +
       '<button type="button" data-hzfu="' + esc(x.id) + '">No enviar</button>' + mtBoton(x, false) + '</div>' + mtChat(x)) + '</div></div>';
 }
-function hzHTML(){
+function hzHTML_antes(){
   var Z = hzDatos(), h = '', cnt = function(L){ return L.filter(function(x){ return x.hecho; }).length + ' de ' + L.length; };
   var hL = hzHoraDe(/LLAMADAS DEL D/i), hM = hzHoraDe(/MENSAJES DEL D/i);
   var pend = function(L){ return L.filter(function(x){ return !x.hecho; }).length; };
@@ -3072,6 +3100,87 @@ function hzHTML(){
   h += plgHTML('hzge', '✅ Gestiones', cnt(Z.ge), 0, 'hz', Z.ge.length ? Z.ge.map(function(x){ return hzItem(x, false); }).join('') : '<div class="vacio" style="font-size:12px">Ninguna gestión para hoy.</div>');
   return h;
 }
+
+// ---------- 11/12/2026 (Sergio, sí a la maqueta): «Hoy» de Inmofalcon en UNA lista (una línea por persona; el detalle, al tocar) ----------
+// La misma lista sale en Inicio (columna de Inmofalcon) y al «Entrar» en Inmofalcon (#ihDet), en lugar de la Bandeja (que sigue en «Todo»).
+var ihAb = {};
+document.addEventListener('toggle', function(e){ var d = e.target; if (d && d.classList && d.classList.contains('hy-r')) ihAb[d.getAttribute('data-hy')] = d.open; }, true);
+function ihNombre(t){ t = String(t || '').trim();
+  if (t && t === t.toUpperCase()) t = t.toLowerCase().replace(/(^|[\s(«"\/-])([a-záéíóúñü])/g, function(m, a, b){ return a + b.toUpperCase(); });
+  return t; }
+function ihCorta(t, n){ t = String(t || '').replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n - 1) + '…' : t; }
+function ihFusiona(ll){   // la misma persona en dos tarjetas (aviso de la agenda + llamada perdida de la bandeja): una sola fila, la de la agenda
+  var ag = ll.filter(function(x){ return x.fuente === 'agenda'; }), out = [];
+  ll.forEach(function(x){
+    if (x.fuente !== 'bandeja') { out.push(x); return; }
+    var Mg = mtDe(x.id) || {}, txt = (JSON.stringify(Mg) + ' ' + x.nota).toUpperCase(), tel = hzTel(x.quien).slice(-9);
+    var g = ag.filter(function(a){ if (a.tambien) return false;
+      var t2 = hzTel(a.quien + ' ' + a.nota).slice(-9); if (tel && t2 && tel === t2) return true;
+      var nom = String(a.quien).toUpperCase().split(/\s+/).filter(function(w){ return w.length >= 3 && !/\d/.test(w); }).slice(0, 2).join(' ');
+      return nom.length >= 9 && txt.indexOf(nom) >= 0; })[0];
+    if (g) { g.tambien = x; if ((Mg.decir || []).length > (g.decir || []).length) g.decir = Mg.decir; } else out.push(x);   // el guion más completo
+  });
+  return out;
+}
+function ihTambien(id){   // la llamada perdida de la bandeja que va dentro de la fila de este aviso de la agenda (o nada)
+  var g = ihFusiona(hzDatos().ll).filter(function(x){ return x.id === id; })[0];
+  return g && g.tambien && g.tambien.c ? g.tambien : null; }
+function ihSueltas(){   // consultas de la bandeja que no son llamada ni traen mensaje preparado: no tienen fila propia arriba y no pueden perderse
+  return ((D.bandeja || {}).consultas || []).filter(function(c){ return !bHechos[c.id] && !c.llamar && !c.respuesta && c.canal !== 'll'; }); }
+function hzVis(sel, b){   // la lista está pintada dos veces: la casilla de la tarjeta que se ha tocado o, si no, la que está a la vista
+  var c = b && b.closest ? (b.closest('.hz-it') || b.closest('.cemp')) : null, e = c ? c.querySelector(sel) : null;
+  if (e) return e;
+  var L = document.querySelectorAll(sel);
+  for (var i = 0; i < L.length; i++) if (L[i].offsetParent !== null) return L[i];
+  return L[0] || null;
+}
+function ihFila(x, tipo){
+  var ic = {ll: '📞', ms: '💬', ge: '✅', pr: '❓'}[tipo], Mg = mtDe(x.id) || {}, sub = '', der = '', extra = '';
+  var nombre = ihNombre(tipo === 'll' && x.fuente === 'bandeja' ? String(x.titulo).replace(/,?\s*llamada perdida/i, '') : x.quien);
+  if (tipo === 'ms') {
+    var can = /whatsapp/i.test(x.canal) ? 'WhatsApp' : /idealista/i.test(x.canal) ? 'Idealista' : /correo|gmail|@/i.test(x.canal) ? 'Correo' : /instagram/i.test(x.canal) ? 'Instagram' : /facebook/i.test(x.canal) ? 'Facebook' : '';
+    sub = ihCorta(hzEd[x.id] != null ? hzEd[x.id] : x.texto, 120); der = can;
+  } else if (tipo === 'll') {
+    sub = Mg.porque || (x.tambien ? 'Te llamó y no se le pudo coger' : (x.fuente === 'bandeja' ? 'Llamada perdida, sin devolver' : String(x.nota || '').replace(/^Qu[eé] decir:.*$/i, '')));
+    var tel = hzTel(x.quien + ' ' + (x.nota || '')) || (x.tambien ? hzTel(x.tambien.quien) : '');
+    if (x.tambien) extra += '<div class="hy-tb">☝️ Es la misma persona de la llamada perdida «' + esc(String(x.tambien.titulo).replace(/,?\s*llamada perdida/i, '')) + '»: una sola llamada.</div>';
+    if (tel && !x.hecho) extra += '<a class="hy-tel" href="tel:+34' + tel + '">📞 Llamar al ' + tel.replace(/(\d{3})(\d{2})(\d{2})(\d{2})/, '$1 $2 $3 $4') + '</a>';
+  } else sub = x.nota || '';
+  if (tipo !== 'ms' && /^\s*Qu[eé] decir:/i.test(x.nota || '')) x.nota = '';   // el guion ya sale entero debajo
+  if (x.hora) der = '<span class="h">' + esc(x.hora) + '</span>';
+  var boton = x.hecho ? '✓' : '<span class="ab">' + (tipo === 'ms' ? 'Ver y enviar' : tipo === 'll' ? 'Guion' : tipo === 'pr' ? 'Contestar' : 'Abrir') + '</span>';
+  return '<details class="hy-r' + (x.hecho ? ' hecho' : '') + '" data-hy="' + esc(x.id) + '"' + (ihAb[x.id] ? ' open' : '') + '><summary><span class="hy-i">' + ic + '</span>' +
+    '<span class="hy-t"><b>' + hzLetraH(x.letra) + esc(nombre) + '</b>' + (sub ? '<small>' + esc(ihCorta(sub, 140)) + '</small>' : '') + '</span>' +
+    '<span class="hy-d">' + (typeof der === 'string' && der.indexOf('<') === 0 ? der : esc(der)) + boton + '</span></summary>' +
+    '<div class="hy-c">' + extra + (tipo === 'ms' ? hzMsg(x) : hzItem(x, tipo === 'll')) + '</div></details>';
+}
+function hzHTML(){
+  var Z = hzDatos(), ll = ihFusiona(Z.ll), ms = Z.ms, su = ihSueltas();
+  var pr = Z.ge.filter(function(x){ return x.fuente === 'aviso' && /^\s*¿/.test(x.nota || ''); }), ge = Z.ge.filter(function(x){ return pr.indexOf(x) < 0; });
+  var todo = ms.concat(ll, ge, pr), hechas = todo.filter(function(x){ return x.hecho; }).length, n = todo.length + su.length;
+  var now = new Date(), hm = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
+  var citas = hzAgendaHoy().filter(function(x){ return HZ_CITA.test(String(x.texto || '').trim()) && x.hora; });
+  var h = '<div class="hy"><div class="hy-top"><b>' + (n - hechas ? (n - hechas === 1 ? 'Te toca 1 cosa' : 'Te tocan ' + (n - hechas) + ' cosas') : (n ? 'Todo hecho por hoy 🎉' : 'Hoy no hay nada apuntado')) + '</b>' +
+    (n ? '<span>' + hechas + ' de ' + n + ' hechas</span>' : '') + '</div>' +
+    (n ? '<div class="hy-bar"><i style="width:' + Math.round(100 * hechas / n) + '%"></i></div>' : '') +
+    (citas.length ? '<div class="hy-citas">' + citas.map(function(x){ return '<span' + (x.color == '8' || x.hora < hm ? ' class="pas"' : '') + '><b>' + esc(x.hora) + '</b>' + esc(ihNombre(x.texto)) + '</span>'; }).join('') + '</div>' : '');
+  var grupo = function(t, hora, L, tipo){ if (!L.length) return '';
+    var p = L.filter(function(x){ return !x.hecho; }).length;
+    return '<div class="hy-g"><span>' + t + ' · ' + (p ? p : '✓') + '</span>' + (hora ? '<em>' + esc(hora) + '</em>' : '') + '</div>' + L.map(function(x){ return ihFila(x, tipo); }).join(''); };
+  h += grupo('💬 Mensajes listos para enviar', hzHoraDe(/MENSAJES DEL D/i), ms, 'ms');
+  h += grupo('📞 Llamadas', hzHoraDe(/LLAMADAS DEL D/i), ll, 'll');
+  h += grupo('✅ Gestiones', '', ge, 'ge');
+  h += grupo('❓ Cuéntame cómo fue', '', pr, 'pr');
+  if (su.length) { var icC = {}; ((D.bandeja || {}).canales || []).forEach(function(c){ icC[c.k] = c.i; });   // se abren con la ficha de la bandeja de siempre
+    h += '<div class="hy-g"><span>📥 Sin respuesta preparada · ' + su.length + '</span></div>' + su.map(function(c){
+      return '<div class="hy-r"><div class="hy-s" data-ibq="' + esc(c.id) + '"><span class="hy-i">' + (icC[c.canal] || '📥') + '</span><span class="hy-t"><b>' + hzLetraH(hzLetra(c.quien, c.tel)) + esc(ihNombre(c.quien)) + '</b>' +
+        '<small>' + esc(ihCorta(c.mensaje || c.contexto || '', 140)) + '</small></span><span class="hy-d"><span class="ab">Abrir</span></span></div></div>'; }).join(''); }
+  if (!n) h += '<div class="hy-vac">Ni mensajes, ni llamadas, ni gestiones. Si entra algo, sale aquí solo.</div>';
+  return h + '</div>';
+}
+function ihDet(suave){ var el = $('ihDet'); if (!el || !D || D.persona === 'Paloma') return;
+  var ae = document.activeElement; if (suave && ae && el.contains(ae) && /^(TEXTAREA|INPUT)$/.test(ae.tagName)) return;   // llegan datos nuevos mientras escribe aquí dentro: no se le quita la casilla de las manos
+  el.innerHTML = '<div class="cemp cinmo" style="max-width:760px">' + hzLinea() + hzHTML() + hzAbajo() + '</div>'; if (typeof plgBoton === 'function') plgBoton(); }
 function hzLinea(){   // arriba, una línea: lo automático, bien o qué falló (partes FALLO de hoy + guardián)
   var R = D.ruido || {}, G = R.guardian || {}, mal = (R.partes || []).filter(function(p){ return p.estado === 'FALLO'; });
   var txt = mal.map(function(p){ return p.nombre; });
@@ -3080,11 +3189,11 @@ function hzLinea(){   // arriba, una línea: lo automático, bien o qué falló 
   return '<div class="hz-mal" data-hzmal="1">⛔ Ha fallado: ' + esc(txt.join(' · ')) + '</div>';
 }
 function hzAbajo(){   // abajo y plegado: esperando a que contesten, lo automático de hoy, mañana
-  var R = D.ruido || {}, E = (D.bandeja || {}).esperando || [], P = R.partes || [], bien = P.filter(function(p){ return p.estado === 'HECHO'; }).length;
+  var R = D.ruido || {}, E = (D.bandeja || {}).esperando || [], P = (R.partes || []).filter(function(p){ return p.estado === 'FALLO' || (p.empresa !== 'boafe' && !/boafe|paloma|farmacia|veluto|r[ií]zia|buccam|nabi|circo/i.test((p.nombre || '') + ' ' + (p.tarea || ''))); }), bien = P.filter(function(p){ return p.estado === 'HECHO'; }).length;
   var man = (D.agenda && D.agenda.items || []).filter(function(x){ return x.dia === hzMan() && !x.todo; }), h = '';
   h += plgHTML('hzesp', '⏳ Esperando a que contesten', E.length ? '<b>' + E.length + '</b>' : 'nadie', 0, '',
     E.length ? E.map(function(x){ return '<div class="ini-it"><div class="ic">⏳</div><div class="tx"><b>' + esc(x.quien) + '</b><span>' + esc(x.que || '') + '</span></div><div class="ed">' + (x.desde ? esc(cuando(x.desde)) : '') + '</div></div>'; }).join('') : '<div class="vacio" style="font-size:12px">Nadie a quien estemos esperando.</div>');
-  h += plgHTML('hzaut', '🤖 Lo automático de hoy', P.length ? '<b>' + bien + '</b> bien' + (P.length - bien ? ' · ' + (P.length - bien) + ' con algo' : '') : 'aún sin partes', 0, '',
+  h += plgHTML('hzaut', '🤖 Lo automático de hoy', P.length ? '<b>' + bien + '</b> bien' + (P.length - bien ? ' · ' + (P.length - bien) + ' que estoy arreglando yo' : '') : 'aún sin partes', 0, '',
     P.length ? P.map(function(p){ var c = p.estado === 'HECHO' ? 'var(--ok)' : p.estado === 'FALLO' ? 'var(--r)' : 'var(--w)';
       return '<div class="ini-it" data-ipt="' + esc(p.id) + '"><div class="ic" style="color:' + c + '">' + (p.estado === 'HECHO' ? '✓' : p.estado === 'FALLO' ? '⛔' : '⚠️') + '</div><div class="tx"><b>' + esc(p.nombre) + '</b><span>' + esc(p.resumen || '') + '</span></div><div class="ed">' + (p.t ? hhmm(p.t) : '') + '</div></div>'; }).join('')
       : '<div class="vacio" style="font-size:12px">Ninguna tarea ha dejado parte todavía hoy.</div>');
@@ -3104,7 +3213,7 @@ function hzOrdenHecha(x, como, paso, fecha, tipo){
   if (como || paso) t += 'Apúntalo en la «Última hora» del EXPEDIENTE.md del cliente o de la casa y, si es un comprador, en su fila del FICHERO (hoja Compradores: «Último contacto» y «Siguiente paso con fecha»). Si no está claro de quién es el expediente, no lo inventes: dilo en tu respuesta.';
   return t.slice(0, 3500);
 }
-function hzRepinta(){ if (typeof inicio === 'function') inicio(); }
+function hzRepinta(){ if (typeof inicio === 'function') inicio(); ihDet(); }
 document.addEventListener('input', function(ev){ var t = ev.target; if (!t || !t.getAttribute) return;
   if (t.getAttribute('data-hzt')) hzEd[t.getAttribute('data-hzt')] = t.value;
   if (t.getAttribute('data-hzq')) hzQ[t.getAttribute('data-hzq')] = t.value;
@@ -3113,18 +3222,18 @@ document.addEventListener('click', function(ev){
   if (!D || D.persona === 'Paloma') return;
   var b = ev.target.closest('[data-hzh],[data-hzno],[data-hzok],[data-hznc],[data-hzmv],[data-hzenv],[data-hztar],[data-hzfu],[data-hzmal],[data-hzmt],[data-hzpq]'); if (!b) return;
   ev.stopPropagation();
-  if (b.hasAttribute('data-hzmal')) { var pp = document.querySelector('section[data-plg="hzaut"]'); if (pp) { if (!pp.classList.contains('on')) { var hb = pp.querySelector('.plg-h'); if (hb) hb.click(); } pp.scrollIntoView({behavior: 'smooth', block: 'start'}); } return; }
+  if (b.hasAttribute('data-hzmal')) { var pp = hzVis('section[data-plg="hzaut"]', b); if (pp) { if (!pp.classList.contains('on')) { var hb = pp.querySelector('.plg-h'); if (hb) hb.click(); } pp.scrollIntoView({behavior: 'smooth', block: 'start'}); } return; }
   var id = b.getAttribute('data-hzh') || b.getAttribute('data-hzno') || b.getAttribute('data-hzok') || b.getAttribute('data-hznc') || b.getAttribute('data-hzmv') ||
     b.getAttribute('data-hzenv') || b.getAttribute('data-hztar') || b.getAttribute('data-hzfu') || b.getAttribute('data-hzmt') || b.getAttribute('data-hzpq'), x = hzBusca(id);
   if (!x) { toast('⚠️ No encuentro esta tarjeta: recarga el panel (Ctrl + F5) y vuelve a tocar'); return; }
   var tipo = hzDatos().ll.some(function(y){ return y.id === id; }) ? 'llamada' : 'gestion';
   if (b.hasAttribute('data-hzpq')) {   // 💬 Preguntar sobre esta tarjeta
-    var qi = document.querySelector('[data-hzq="' + id.replace(/"/g, '\\"') + '"]'), q = String(qi ? qi.value : hzQ[id] || '').trim();
+    var qi = hzVis('[data-hzq="' + id.replace(/"/g, '\\"') + '"]', b), q = String(qi ? qi.value : hzQ[id] || '').trim();
     if (!q && hzDatos().ge.some(function(y){ return y.id === id; })) { toast('Escribe primero lo que quieres saber'); return; }
     if (!q) { b.setAttribute('data-hzmt', id); }   // vacío = revisar el mensaje o preparar el guion (rama de abajo)
     else {
     var Zq = hzDatos(), tj = Zq.ms.some(function(y){ return y.id === id; }) ? 'mensaje' : Zq.ll.some(function(y){ return y.id === id; }) ? 'llamada' : 'gestion';
-    var tq = document.querySelector('[data-hzt="' + id.replace(/"/g, '\\"') + '"]');
+    var tq = hzVis('[data-hzt="' + id.replace(/"/g, '\\"') + '"]', b);
     var dq = {tipo: 'mentor', id: id, modo: 'pregunta', tarjeta: tj, pregunta: q.slice(0, 600), quien: x.quien || '', canal: x.canal || '', casa: x.casa || '',
               titulo: x.titulo || '', hora: x.hora || '', fuente: x.fuente || '', contexto: String(x.ult || x.nota || '').slice(0, 1200),
               texto: tj === 'mensaje' ? String(tq ? tq.value : x.texto || '').slice(0, 1500) : '', decir: (x.decir || []).join(' / ').slice(0, 900)};
@@ -3133,14 +3242,14 @@ document.addEventListener('click', function(ev){
   }
   if (b.hasAttribute('data-hzmt')) {   // 🧠 mentor: mensaje (con lo que haya ahora en la caja) o guion de la llamada
     var esMsg = hzDatos().ms.some(function(y){ return y.id === id; }), d;
-    if (esMsg) { var tam = document.querySelector('[data-hzt="' + id.replace(/"/g, '\\"') + '"]');
+    if (esMsg) { var tam = hzVis('[data-hzt="' + id.replace(/"/g, '\\"') + '"]', b);
       d = {tipo: 'mentor', id: id, modo: 'mensaje', quien: x.quien || '', canal: x.canal || '', casa: x.casa || '', fuente: x.fuente || '',
            contexto: String(x.ult || '').slice(0, 1200), texto: String(tam ? tam.value : x.texto || '').slice(0, 1500)}; }
     else d = {tipo: 'mentor', id: id, modo: 'guion', quien: x.quien || '', titulo: x.titulo || '', hora: x.hora || '', fuente: x.fuente || '',
            contexto: String(x.nota || '').slice(0, 1200), decir: (x.decir || []).join(' / ').slice(0, 900)};
     return bMandar(d, b, function(){ mtLoc[id] = Date.now()/1000; toast('🧠 ' + (esMsg ? 'El mentor lo está mirando' : 'El mentor prepara el guion') + ': en 1-3 min te sale aquí'); hzRepinta(); });
   }
-  if (b.hasAttribute('data-hzh')) { hzForm[id] = 1; hzRepinta(); var f = document.querySelector('[data-hzf="' + id.replace(/"/g, '\\"') + '"] .hz-como'); if (f) f.focus(); return; }
+  if (b.hasAttribute('data-hzh')) { hzForm[id] = 1; hzRepinta(); var f = hzVis('[data-hzf="' + id.replace(/"/g, '\\"') + '"] .hz-como'); if (f) f.focus(); return; }
   if (b.hasAttribute('data-hzno')) { delete hzForm[id]; return hzRepinta(); }
   if (b.hasAttribute('data-hzok')) {
     var fm = b.closest('.hz-form'), como = fm.querySelector('.hz-como').value.trim(), paso = fm.querySelector('.hz-paso').value.trim(), fecha = fm.querySelector('.hz-fecha').value;
@@ -3151,7 +3260,11 @@ document.addEventListener('click', function(ev){
     if (x.fuente === 'parte' && !como && !paso) return fin();
     if (x.fuente === 'aviso') return bMandar({tipo: 'mesa', l: x.o.l, i: x.o.i, d: 'a', h: '', c: ''}, b, function(){ okLoc[x.o.id] = {k: 'ok', t: '👍 Entendido'};
       if (como || paso) mandarAlBot({tipo: 'orden', texto: hzOrdenHecha(x, como, paso, fecha, tipo)}); fin(); });
-    return bMandar({tipo: 'orden', texto: hzOrdenHecha(x, como, paso, fecha, tipo)}, b, fin);
+    var tb = x.fuente === 'agenda' ? ihTambien(id) : null;   // 11/12: fila fusionada (aviso + llamada perdida de la misma persona): «Hecha» cierra las dos
+    return bMandar({tipo: 'orden', texto: hzOrdenHecha(x, como, paso, fecha, tipo)}, b, function(){
+      if (tb) { bHechos[tb.c.id] = 1; hzMarca(tb.id, {k: 'hecha', t: '✓ Hecha ' + hhmm(Date.now()/1000) + ' (con su aviso de la agenda)'});
+        if (!enTelegram) mandarAlBot({tipo: 'bandeja', id: tb.c.id, accion: 'hecho'}); }   // dentro de Telegram solo sale UN mensaje por toque (la página se cierra): ahí queda tachada en este aparato
+      fin(); });
   }
   if (b.hasAttribute('data-hznc')) {
     var t1 = '📞 Llamada SIN respuesta (desde el panel, Sergio): «' + x.titulo + '»' + (x.hora ? ' de hoy a las ' + x.hora : '') + '. ' +
@@ -3161,10 +3274,10 @@ document.addEventListener('click', function(ev){
   }
   if (b.hasAttribute('data-hzmv')) {
     var t2 = '➡️ Mover a mañana (desde el panel, Sergio): el aviso de hoy de las ' + x.hora + ' «' + x.titulo + '» pásalo al siguiente día laborable, a la misma hora si está libre (si no, la primera media hora libre sin solapar), sin cambiar nada más.';
-    return bMandar({tipo: 'orden', texto: t2}, b, function(){ hzMarca(id, {k: 'mover', t: '➡️ Movida a mañana'}); toast('Se pasa a mañana'); hzRepinta(); });
+    return bMandar({tipo: 'orden', texto: t2}, b, function(){ var tm = ihTambien(id); hzMarca(id, {k: 'mover', t: '➡️ Movida a mañana'}); if (tm) { bHechos[tm.c.id] = 1; hzMarca(tm.id, {k: 'mover', t: '➡️ Mañana, con su aviso de la agenda'}); } toast('Se pasa a mañana'); hzRepinta(); });
   }
   if (b.hasAttribute('data-hzenv')) {
-    var ta = document.querySelector('[data-hzt="' + id.replace(/"/g, '\\"') + '"]'), txt = (ta ? ta.value : x.texto).replace(/\r/g, '').trim(), ed = txt !== String(x.texto).replace(/\r/g, '').trim();
+    var ta = hzVis('[data-hzt="' + id.replace(/"/g, '\\"') + '"]', b), txt = (ta ? ta.value : x.texto).replace(/\r/g, '').trim(), ed = txt !== String(x.texto).replace(/\r/g, '').trim();
     if (!txt) { toast('✏️ Escribe el mensaje'); return; }
     if (ed && txt.length > 1000) { toast('⚠️ Muy largo para mandarlo editado (máximo 1000 letras)'); return; }
     if (!b._seguro) { b._seguro = true; var et = b.textContent; b.textContent = '¿Seguro? Toca otra vez'; b.style.background = 'var(--w)';
