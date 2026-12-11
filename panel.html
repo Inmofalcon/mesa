@@ -963,22 +963,22 @@ function montH(m){ var d = new Date(m*1000), hoy = new Date(); var hm = ('0'+d.g
   return ['dom','lun','mar','mié','jue','vie','sáb'][d.getDay()] + ' ' + hm; }
 function montajeHTML(t){
   var m = t.montaje, h = '', now = Date.now()/1000;
-  if (m.ahora) { var mm = (now - m.ahora)/60; h += '<span class="' + colorReloj(mm) + '">🔧 ' + (m.pausa ? 'en pausa, lleva ' : 'montando: ') + dur(mm) + '</span>'; }
-  (m.rondas || []).slice(-3).reverse().forEach(function(r){ var mm = (r.a - r.de)/60; h += '<span class="' + colorReloj(mm) + '">⏱ montaje ' + (r.v ? esc(r.v) + ': ' : '') + dur(mm) + ' <small style="font-weight:400">(' + montH(r.de) + ')</small></span>'; });
+  if (m.ahora) { var mm = (now - m.ahora)/60; h += '<span class="' + colorReloj(mm) + '">🔧 ' + (m.pausa ? 'montaje en pausa, lleva ' : 'montándolo ahora: ') + dur(mm) + '</span>'; }
+  if (false) (m.rondas || []).slice(-3).reverse().forEach(function(r){ var mm = (r.a - r.de)/60; h += '<span class="' + colorReloj(mm) + '">⏱ montaje ' + (r.v ? esc(r.v) + ': ' : '') + dur(mm) + ' <small style="font-weight:400">(' + montH(r.de) + ')</small></span>'; });
   return h ? '<div class="reloj" data-reloj="' + esc(t.id) + '">' + h + '</div>' : '';
 }
 function montajeDet(t){
   var m = t.montaje, now = Date.now()/1000, rs = m.rondas || [];
-  var h = '<div class="dreloj"><h4>⏱ Tiempo de montaje · objetivo 15-20 min por versión</h4>';
+  var h = '<div class="dreloj"><h4>⏱ Lo que tardé en montar cada versión (objetivo: 15-20 min)</h4>';
   if (m.ahora) h += '<div class="fila ahora"><span>🔧 ' + (m.pausa ? 'En pausa (falta memoria)' : 'Montando ahora') + ' <small style="color:var(--d)">desde ' + montH(m.ahora) + '</small></span><b class="' + colorReloj((now-m.ahora)/60) + '" style="padding:0 6px;border-radius:8px">' + dur((now-m.ahora)/60) + '</b></div>';
   rs.slice().reverse().forEach(function(r, i){
-    h += '<div class="fila"><span>· Vuelta ' + (rs.length - i) + ' <small style="color:var(--d)">' + montH(r.de) + '–' + hhmm(r.a) + (r.junto ? ' · junto con otro vídeo' : '') + '</small></span><b class="' + colorReloj((r.a-r.de)/60) + '" style="padding:0 6px;border-radius:8px">' + dur((r.a-r.de)/60) + '</b></div>';
+    h += '<div class="fila"><span>· ' + (r.v ? esc(r.v) : 'Versión ' + (rs.length - i)) + ' <small style="color:var(--d)">' + montH(r.de) + '–' + hhmm(r.a) + (r.junto ? ' · junto con otro vídeo' : '') + '</small></span><b class="' + colorReloj((r.a-r.de)/60) + '" style="padding:0 6px;border-radius:8px">' + dur((r.a-r.de)/60) + '</b></div>';
   });
-  if (!m.ahora && !rs.length) h += '<p class="nota">No hay ninguna vuelta de montaje medida de este vídeo en los últimos 7 días.</p>';
-  return h + '<p class="nota" style="margin-top:6px">Cada vuelta cuenta desde que el taller o el ordenador se pone con el encargo hasta que sale la versión. Lo que se espera a Paloma o en la fila no cuenta.</p></div>';
+  if (!m.ahora && !rs.length) h += '<p class="nota">La versión que tiene ahora no se pudo medir.</p>';
+  return h + '<p class="nota" style="margin-top:6px">Cuenta solo el tiempo de montaje: desde que me pongo con el encargo hasta que sale la versión. Lo que se espera a Paloma no cuenta.</p></div>';
 }
 function relojHTML(t){
-  if (t.montaje) return montajeHTML(t);
+  if (t.montaje) return t.montaje.ahora ? montajeHTML(t) : '';   // 11/12 21:15 Sergio: en la tarjeta, reloj SOLO mientras se monta; los tiempos de cada versión, al pulsar
   var r = t.reloj; if (!r) return '';
   var c = calcReloj(r), h;
   if (!c) h = '<span class="rs">⏱ sin dato</span>';
@@ -1098,8 +1098,8 @@ var ORDEN = {rojo:0, mueve:1, quieto:2, listo:3};
 var hoy0 = new Date(); hoy0.setHours(0,0,0,0);
 function visible(t){ return filtro === 'todo' || t.empresa === filtro; }
 function tarjeta(t, i){
-  var ps = '';
-  if (t.pasos) {
+  var ps = '', esVid = String(t.id || '').indexOf('bv:') === 0;   // 11/12 21:15 Sergio: en los vídeos, ni barra de pasos ni «Paso 4 de 6» (no se entendía)
+  if (t.pasos && !esVid) {
     ps = '<div class="pasos">' + t.pasos.map(function(x, k){
       var e = (t.pasos_e || [])[k] || '', c = e;
       if (k === t.paso && e !== 'h' && e !== 's') c = t.espera ? 'aw' : (t.estado === 'rojo' ? 'ar' : (t.estado === 'mueve' ? 'a' : 'aq'));
@@ -1111,7 +1111,8 @@ function tarjeta(t, i){
     ps = '<div class="barra"><i style="width:' + pc + '%;background:' + (bx.n >= bx.max ? 'var(--r)' : pc >= 75 ? 'var(--w)' : 'var(--ok)') + '"></i></div>';
   }
   var pie = t.barra ? (t.barra.n + ' de ' + t.barra.max + ' mensajes' + (t.barra.n >= t.barra.max ? ' · <b>toca relevo</b>' : '')) : t.dinero ? '<span class="dinero">💶 ' + esc(t.dinero) + '</span>' : esc(t.quien || '');
-  if (t.pasos) {
+  if (esVid) pie = '';
+  if (t.pasos && !esVid) {
     var hechos = (t.pasos_e || []).filter(function(e){ return e === 'h' || e === 's'; }).length, pct = Math.round(hechos / t.pasos.length * 100);
     var np = t.pasos.length;   // 04/12: vídeos 6 pasos; stories, carruseles, fotos y dossieres 5
     pie = t.paso < np ? 'Paso ' + (t.paso + 1) + ' de ' + np + ' · <b>' + esc(t.pasos[t.paso]) + '</b> · ' + pct + ' %' :
@@ -1120,7 +1121,7 @@ function tarjeta(t, i){
   var desde = t.desde ? (t.espera && String(t.id||'').indexOf('bv:') === 0 ? 'enviado a ' + esc(t.espera) + ' ' + cuando(t.desde) : t.espera ? 'esperando a ' + esc(t.espera) + ' desde ' + cuando(t.desde) + ' · ' + hace(t.desde) : t.estado === 'rojo' ? 'parado desde ' + cuando(t.desde) + ' · ' + hace(t.desde) : (t.estado === 'mueve' ? 'desde ' + cuando(t.desde) : cuando(t.desde))) : '';
   return '<div class="tj ' + esc(t.estado) + (t.espera ? ' espera' : '') + '" style="animation-delay:' + (i*40) + 'ms" data-id="' + esc(t.id) + '"><div class="av"><div class="c"></div><div class="b" style="background:' + esc(t.color || '#5b8cff') + '"></div></div>' +
     '<div class="cuerpo"><div class="tt"><b>' + esc(t.titulo) + '</b><span class="chip c-' + esc(t.chip_tipo || 'd') + '">' + esc(t.chip) + '</span></div>' +
-    '<div class="sub">' + (t.pasos ? esc(t.quien) + ' · ' : '') + esc(t.sub) + '</div>' + (t.aviso ? '<div class="avisov">' + esc(t.aviso) + '</div>' : '') + ps + relojHTML(t) +
+    '<div class="sub">' + (t.pasos && !esVid ? esc(t.quien) + ' · ' : '') + esc(t.sub) + '</div>' + (t.aviso ? '<div class="avisov">' + esc(t.aviso) + '</div>' : '') + ps + relojHTML(t) +
     ((t.ventana || t.pc_id) && t.puede_cerrar ? '<div style="margin:8px 0 2px"><span class="btn si" style="display:inline-block;padding:6px 12px;font-size:13px">' +   // 04/12 01:20 Sergio: el botón, A LA VISTA (antes solo en el detalle)
       (t.trabajando ? '⏳ Trabajando: se cierra al acabar' : '✅ Recapitula y cierra') + '</span></div>' : '') +
     '<div class="hora"><span>' + pie + '</span><span>' + desde + '</span></div></div></div>';
@@ -1627,7 +1628,7 @@ function abre(id){
   var t = (D.tarjetas || []).filter(function(x){ return x.id === id; })[0]; if (!t) return;
   $('dh').textContent = t.titulo;
   $('dq').textContent = (t.quien ? t.quien + ' · ' : '') + t.chip + (t.desde ? ' · ' + cuando(t.desde) + ' (' + hace(t.desde) + ')' : '');
-  $('dlp').innerHTML = t.pasos ? '<div class="lp" style="grid-template-columns:repeat(' + t.pasos.length + ',1fr)">' + t.pasos.map(function(x, k){
+  $('dlp').innerHTML = t.pasos && String(t.id).indexOf('bv:') !== 0 ? '<div class="lp" style="grid-template-columns:repeat(' + t.pasos.length + ',1fr)">' + t.pasos.map(function(x, k){
     var e = (t.pasos_e || [])[k] || ''; if (k === t.paso && e === '') e = t.estado === 'rojo' ? 'ar' : 'a';
     return '<div><i class="' + e + '"></i>' + esc(x) + '</div>'; }).join('') + '</div>' +
     ((t.pasos_e || []).indexOf('s') >= 0 ? '<p class="nota">' + (String(t.id).indexOf('bp:') === 0 ? 'Rayado = paso que no deja huella propia en los archivos: su tiempo va junto con el paso de al lado.' : 'Rayado = paso que el sistema viejo (antes del 03/12) no tenía.') + '</p>' : '') : '';
