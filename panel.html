@@ -1497,8 +1497,9 @@ function colaB(){
       (pausa ? (j.pausa_manual ? 'Pausado: deja pasar al primero de la cola y sigue solo' : 'Pausado para que el portátil respire') : 'Desde las ' + esc(cuando(j.desde)) + ' · lleva <b style="display:inline">' + dur((now - j.desde)/60) + '</b>') +
       (j.tipo === 'grafica' ? '<div>Recorte con IA: va solo</div>' : (j.carril_corto ? '<div>Por el carril rápido</div>' : '')) +
       (j.origen === 'taller' ? '<div>' + (pausa ? 'Sigue solo en cuanto el portátil baje' : j.haciendo ? 'Vídeo del taller · ahora: ' + esc(j.haciendo) : 'Vídeo del taller') + '</div>' : '') +
+      (j.origen === 'ordenador' ? '<div>🖥 Lo hace el ordenador' + (j.haciendo ? ' · ahora: ' + esc(j.haciendo) : '') + '</div>' : '') +   // 11/12/2026 (Sergio: «y en cola no?»): vídeos de una conversación del ordenador
       '<div class="barra-q' + (pausa ? ' pausa' : '') + '"></div>' +
-      (!mueve || j.origen === 'taller' ? '' : pausa ? (j.pausa_manual ? '<button class="qbtn" data-qp="reanudar" data-qid="' + esc(j.id) + '">▶ Reanudar</button>' : '') :
+      (!mueve || j.origen === 'taller' || j.origen === 'ordenador' ? '' : pausa ? (j.pausa_manual ? '<button class="qbtn" data-qp="reanudar" data-qid="' + esc(j.id) + '">▶ Reanudar</button>' : '') :
         j.no_pausar ? '<div class="qr">Render: no se puede pausar a medias</div>' :
         E.length ? '<button class="qbtn" data-qp="pausar" data-qid="' + esc(j.id) + '">⏸ Pausar y dejar pasar</button>' : '') + '</div>';
   }).join('');
