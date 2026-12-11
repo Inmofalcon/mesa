@@ -964,7 +964,7 @@ function montH(m){ var d = new Date(m*1000), hoy = new Date(); var hm = ('0'+d.g
 function montajeHTML(t){
   var m = t.montaje, h = '', now = Date.now()/1000;
   if (m.ahora) { var mm = (now - m.ahora)/60; h += '<span class="' + colorReloj(mm) + '">🔧 ' + (m.pausa ? 'en pausa, lleva ' : 'montando: ') + dur(mm) + '</span>'; }
-  (m.rondas || []).slice(-3).reverse().forEach(function(r){ var mm = (r.a - r.de)/60; h += '<span class="' + colorReloj(mm) + '">⏱ ' + dur(mm) + ' <small style="font-weight:400">(' + montH(r.de) + ')</small></span>'; });
+  (m.rondas || []).slice(-3).reverse().forEach(function(r){ var mm = (r.a - r.de)/60; h += '<span class="' + colorReloj(mm) + '">⏱ montaje ' + (r.v ? esc(r.v) + ': ' : '') + dur(mm) + ' <small style="font-weight:400">(' + montH(r.de) + ')</small></span>'; });
   return h ? '<div class="reloj" data-reloj="' + esc(t.id) + '">' + h + '</div>' : '';
 }
 function montajeDet(t){
@@ -1117,7 +1117,7 @@ function tarjeta(t, i){
     pie = t.paso < np ? 'Paso ' + (t.paso + 1) + ' de ' + np + ' · <b>' + esc(t.pasos[t.paso]) + '</b> · ' + pct + ' %' :
       (t.espera ? np + ' de ' + np + ' · 100 % · <b>falta el okey de ' + esc(t.espera) + '</b>' : np + ' de ' + np + ' · <b>terminado</b> · 100 %');
   }
-  var desde = t.desde ? (t.espera ? 'esperando a ' + esc(t.espera) + ' desde ' + cuando(t.desde) + ' · ' + hace(t.desde) : t.estado === 'rojo' ? 'parado desde ' + cuando(t.desde) + ' · ' + hace(t.desde) : (t.estado === 'mueve' ? 'desde ' + cuando(t.desde) : cuando(t.desde))) : '';
+  var desde = t.desde ? (t.espera && String(t.id||'').indexOf('bv:') === 0 ? 'enviado a ' + esc(t.espera) + ' ' + cuando(t.desde) : t.espera ? 'esperando a ' + esc(t.espera) + ' desde ' + cuando(t.desde) + ' · ' + hace(t.desde) : t.estado === 'rojo' ? 'parado desde ' + cuando(t.desde) + ' · ' + hace(t.desde) : (t.estado === 'mueve' ? 'desde ' + cuando(t.desde) : cuando(t.desde))) : '';
   return '<div class="tj ' + esc(t.estado) + (t.espera ? ' espera' : '') + '" style="animation-delay:' + (i*40) + 'ms" data-id="' + esc(t.id) + '"><div class="av"><div class="c"></div><div class="b" style="background:' + esc(t.color || '#5b8cff') + '"></div></div>' +
     '<div class="cuerpo"><div class="tt"><b>' + esc(t.titulo) + '</b><span class="chip c-' + esc(t.chip_tipo || 'd') + '">' + esc(t.chip) + '</span></div>' +
     '<div class="sub">' + (t.pasos ? esc(t.quien) + ' · ' : '') + esc(t.sub) + '</div>' + (t.aviso ? '<div class="avisov">' + esc(t.aviso) + '</div>' : '') + ps + relojHTML(t) +
