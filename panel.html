@@ -853,7 +853,7 @@ a{color:inherit}
 .hy-d{font-size:12px;color:var(--d);white-space:nowrap;display:flex;align-items:center;gap:6px}
 .hy-d .h{color:var(--inmo,#e2b659);font-weight:700}.hy-d .ab{font-size:11px;border:1px solid #ffffff2a;border-radius:20px;padding:4px 10px;color:var(--t,#fff)}
 .hy-r[open]>summary .ab{display:none}.hy-r[open]>summary{padding-bottom:4px}.hy-r[open]>summary .hy-t b,.hy-r[open]>summary .hy-t small{white-space:normal}
-.hy-r.hecho>summary{opacity:.45}.hy-r.hecho>summary .hy-t b{text-decoration:line-through}
+.hy-r.dup[open]>summary .hy-t small{display:none}.hy-r.hecho>summary{opacity:.45}.hy-r.hecho>summary .hy-t b{text-decoration:line-through}
 .hy-c{padding:0 4px 10px 34px}.hy-c .hz-it{display:block;padding:0;border:0}.hy-c .hz-chk,.hy-c .hz-q{display:none}
 .hy-tb{font-size:12.5px;color:#a98bff;margin:2px 0 6px}.hy-tel{display:inline-block;margin:2px 0 8px;font-size:13px;color:var(--ok);text-decoration:none;border:1px solid #35d88f55;border-radius:20px;padding:5px 12px}
 .hy-vac{color:var(--d);font-size:13px;padding:14px 4px}
@@ -3148,8 +3148,9 @@ function ihFila(x, tipo){
   } else sub = x.nota || '';
   if (tipo !== 'ms' && /^\s*Qu[eé] decir:/i.test(x.nota || '')) x.nota = '';   // el guion ya sale entero debajo
   if (x.hora) der = '<span class="h">' + esc(x.hora) + '</span>';
+  var dup = tipo === 'ms' || (!!sub && !!x.nota && String(sub) === String(x.nota));   // 11/12: abierta, ese mismo texto ya sale debajo (la nota o el mensaje)
   var boton = x.hecho ? '✓' : '<span class="ab">' + (tipo === 'ms' ? 'Ver y enviar' : tipo === 'll' ? 'Guion' : tipo === 'pr' ? 'Contestar' : 'Abrir') + '</span>';
-  return '<details class="hy-r' + (x.hecho ? ' hecho' : '') + '" data-hy="' + esc(x.id) + '"' + (ihAb[x.id] ? ' open' : '') + '><summary><span class="hy-i">' + ic + '</span>' +
+  return '<details class="hy-r' + (x.hecho ? ' hecho' : '') + (dup ? ' dup' : '') + '" data-hy="' + esc(x.id) + '"' + (ihAb[x.id] ? ' open' : '') + '><summary><span class="hy-i">' + ic + '</span>' +
     '<span class="hy-t"><b>' + hzLetraH(x.letra) + esc(nombre) + '</b>' + (sub ? '<small>' + esc(ihCorta(sub, 140)) + '</small>' : '') + '</span>' +
     '<span class="hy-d">' + (typeof der === 'string' && der.indexOf('<') === 0 ? der : esc(der)) + boton + '</span></summary>' +
     '<div class="hy-c">' + extra + (tipo === 'ms' ? hzMsg(x) : hzItem(x, tipo === 'll')) + '</div></details>';
@@ -3189,13 +3190,16 @@ function hzLinea(){   // arriba, una línea: lo automático, bien o qué falló 
   return '<div class="hz-mal" data-hzmal="1">⛔ Ha fallado: ' + esc(txt.join(' · ')) + '</div>';
 }
 function hzAbajo(){   // abajo y plegado: esperando a que contesten, lo automático de hoy, mañana
-  var R = D.ruido || {}, E = (D.bandeja || {}).esperando || [], P = (R.partes || []).filter(function(p){ return p.estado === 'FALLO' || (p.empresa !== 'boafe' && !/boafe|paloma|farmacia|veluto|r[ií]zia|buccam|nabi|circo/i.test((p.nombre || '') + ' ' + (p.tarea || ''))); }), bien = P.filter(function(p){ return p.estado === 'HECHO'; }).length;
+  var R = D.ruido || {}, E = (D.bandeja || {}).esperando || [], Pt = R.partes || [], P = Pt.filter(function(p){ return p.estado === 'FALLO' || (p.empresa !== 'boafe' && !/boafe|paloma|farmacia|veluto|r[ií]zia|buccam|nabi|circo/i.test((p.nombre || '') + ' ' + (p.tarea || ''))); }), bien = P.filter(function(p){ return p.estado === 'HECHO'; }).length;
+  // 11/12/2026 (al publicar la lista nueva): los partes de BOAFE no salían ya en ningún sitio del panel de Sergio. Siguen aquí, en su grupo, debajo.
+  var PB = Pt.filter(function(p){ return P.indexOf(p) < 0; }), PBm = PB.filter(function(p){ return p.estado !== 'HECHO'; }).length;
+  function filaP(p){ var c = p.estado === 'HECHO' ? 'var(--ok)' : p.estado === 'FALLO' ? 'var(--r)' : 'var(--w)';
+    return '<div class="ini-it" data-ipt="' + esc(p.id) + '"><div class="ic" style="color:' + c + '">' + (p.estado === 'HECHO' ? '✓' : p.estado === 'FALLO' ? '⛔' : '⚠️') + '</div><div class="tx"><b>' + esc(p.nombre) + '</b><span>' + esc(p.resumen || '') + '</span></div><div class="ed">' + (p.t ? hhmm(p.t) : '') + '</div></div>'; }
   var man = (D.agenda && D.agenda.items || []).filter(function(x){ return x.dia === hzMan() && !x.todo; }), h = '';
   h += plgHTML('hzesp', '⏳ Esperando a que contesten', E.length ? '<b>' + E.length + '</b>' : 'nadie', 0, '',
     E.length ? E.map(function(x){ return '<div class="ini-it"><div class="ic">⏳</div><div class="tx"><b>' + esc(x.quien) + '</b><span>' + esc(x.que || '') + '</span></div><div class="ed">' + (x.desde ? esc(cuando(x.desde)) : '') + '</div></div>'; }).join('') : '<div class="vacio" style="font-size:12px">Nadie a quien estemos esperando.</div>');
-  h += plgHTML('hzaut', '🤖 Lo automático de hoy', P.length ? '<b>' + bien + '</b> bien' + (P.length - bien ? ' · ' + (P.length - bien) + ' que estoy arreglando yo' : '') : 'aún sin partes', 0, '',
-    P.length ? P.map(function(p){ var c = p.estado === 'HECHO' ? 'var(--ok)' : p.estado === 'FALLO' ? 'var(--r)' : 'var(--w)';
-      return '<div class="ini-it" data-ipt="' + esc(p.id) + '"><div class="ic" style="color:' + c + '">' + (p.estado === 'HECHO' ? '✓' : p.estado === 'FALLO' ? '⛔' : '⚠️') + '</div><div class="tx"><b>' + esc(p.nombre) + '</b><span>' + esc(p.resumen || '') + '</span></div><div class="ed">' + (p.t ? hhmm(p.t) : '') + '</div></div>'; }).join('')
+  h += plgHTML('hzaut', '🤖 Lo automático de hoy', Pt.length ? '<b>' + bien + '</b> bien' + (P.length - bien ? ' · ' + (P.length - bien) + ' que estoy arreglando yo' : '') + (PBm ? ' · ' + PBm + ' de BOAFE' : '') : 'aún sin partes', 0, '',
+    Pt.length ? P.map(filaP).join('') + (PB.length ? '<div class="hy-g"><span>De BOAFE</span><em>' + PB.length + '</em></div>' + PB.map(filaP).join('') : '')
       : '<div class="vacio" style="font-size:12px">Ninguna tarea ha dejado parte todavía hoy.</div>');
   h += plgHTML('hzman', '🌙 Mañana', man.length ? man.length + ' en la agenda' : 'nada apuntado', 0, '',
     man.length ? man.map(function(x){ return '<div class="ini-it"><div class="ic">' + esc(x.hora || '·') + '</div><div class="tx"><b>' + esc(x.texto) + '</b>' + (x.nota ? '<span>' + esc(x.nota) + '</span>' : '') + '</div></div>'; }).join('')
