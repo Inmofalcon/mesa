@@ -955,7 +955,30 @@ function calcReloj(r){
           espTot: (r.esp_s || 0)/60, actual: actual, cerrado: !!r.fin};
 }
 function colorReloj(m){ return m <= 15 ? 'rv' : m <= 20 ? 'ra' : 'rr'; }
+// 11/12/2026 (Sergio: «solo me interesa el tiempo de montaje tuyo, de versión en versión»): en los vídeos, solo el MONTAJE de cada
+// vuelta (de que el taller o el ordenador se pone a que acaba). Ni esperas a Paloma, ni fila, ni relojes que corren solos de noche.
+function montH(m){ var d = new Date(m*1000), hoy = new Date(); var hm = ('0'+d.getHours()).slice(-2) + ':' + ('0'+d.getMinutes()).slice(-2);
+  if (d.toDateString() === hoy.toDateString()) return hm;
+  var ay = new Date(hoy); ay.setDate(hoy.getDate()-1); if (d.toDateString() === ay.toDateString()) return 'ayer ' + hm;
+  return ['dom','lun','mar','mié','jue','vie','sáb'][d.getDay()] + ' ' + hm; }
+function montajeHTML(t){
+  var m = t.montaje, h = '', now = Date.now()/1000;
+  if (m.ahora) { var mm = (now - m.ahora)/60; h += '<span class="' + colorReloj(mm) + '">🔧 ' + (m.pausa ? 'en pausa, lleva ' : 'montando: ') + dur(mm) + '</span>'; }
+  (m.rondas || []).slice(-3).reverse().forEach(function(r){ var mm = (r.a - r.de)/60; h += '<span class="' + colorReloj(mm) + '">⏱ ' + dur(mm) + ' <small style="font-weight:400">(' + montH(r.de) + ')</small></span>'; });
+  return h ? '<div class="reloj" data-reloj="' + esc(t.id) + '">' + h + '</div>' : '';
+}
+function montajeDet(t){
+  var m = t.montaje, now = Date.now()/1000, rs = m.rondas || [];
+  var h = '<div class="dreloj"><h4>⏱ Tiempo de montaje · objetivo 15-20 min por versión</h4>';
+  if (m.ahora) h += '<div class="fila ahora"><span>🔧 ' + (m.pausa ? 'En pausa (falta memoria)' : 'Montando ahora') + ' <small style="color:var(--d)">desde ' + montH(m.ahora) + '</small></span><b class="' + colorReloj((now-m.ahora)/60) + '" style="padding:0 6px;border-radius:8px">' + dur((now-m.ahora)/60) + '</b></div>';
+  rs.slice().reverse().forEach(function(r, i){
+    h += '<div class="fila"><span>· Vuelta ' + (rs.length - i) + ' <small style="color:var(--d)">' + montH(r.de) + '–' + hhmm(r.a) + (r.junto ? ' · junto con otro vídeo' : '') + '</small></span><b class="' + colorReloj((r.a-r.de)/60) + '" style="padding:0 6px;border-radius:8px">' + dur((r.a-r.de)/60) + '</b></div>';
+  });
+  if (!m.ahora && !rs.length) h += '<p class="nota">No hay ninguna vuelta de montaje medida de este vídeo en los últimos 7 días.</p>';
+  return h + '<p class="nota" style="margin-top:6px">Cada vuelta cuenta desde que el taller o el ordenador se pone con el encargo hasta que sale la versión. Lo que se espera a Paloma o en la fila no cuenta.</p></div>';
+}
 function relojHTML(t){
+  if (t.montaje) return montajeHTML(t);
   var r = t.reloj; if (!r) return '';
   var c = calcReloj(r), h;
   if (!c) h = '<span class="rs">⏱ sin dato</span>';
@@ -968,6 +991,7 @@ function relojHTML(t){
   return '<div class="reloj" data-reloj="' + esc(t.id) + '">' + h + '</div>';
 }
 function relojDet(t){
+  if (t.montaje) return montajeDet(t);
   var r = t.reloj; if (!r) return '';
   var h = '<div class="dreloj"><h4>⏱ Reloj · objetivo 15-20 min por pieza</h4>';
   if (r.sin) return h + '<p>Sin dato. ' + esc(r.sin) + '</p></div>';
