@@ -3020,7 +3020,21 @@ function hzDatos(){
       letra: hzLetra(c.quien, c.tel), m: m, hecho: !!m});
   });
   var Lg = (typeof luego === 'function') ? luego() : {}, ahora = Date.now();
+  // 14/12/2026 (Sergio: «ni siquiera está actualizado»; salían 16 cosas y eran 6): (1) un okey de hace más de 3 días ya no es «de hoy»
+  // (igual que la bandeja, DIAS_ATRAS); las preguntas «¿Qué tal la llamada…?» del cierre, 36 h. Siguen en la pestaña Okeys.
+  // (2) la misma persona (mismo teléfono) no sale dos veces: si la bandeja ya trae su mensaje, el okey sobra; entre okeys, el más nuevo.
+  var t9 = function(s){ return hzTel(s).slice(-9); }, telMs = {};
+  ms.forEach(function(x){ var t = t9((x.c && x.c.tel) || x.tel || x.quien); if (t) telMs[t] = 1; });
+  var okNuevo = {};
+  (D.okeys || []).forEach(function(o){ if (!o.mio || o.empresa === 'boafe' || o.solo_aviso) return; var t = t9(o.destino + ' ' + o.quien);
+    if (t && (!okNuevo[t] || (o.desde || 0) > (okNuevo[t].desde || 0))) okNuevo[t] = o; });
   (D.okeys || []).forEach(function(o){
+    if (!M['ok:' + o.id] && o.desde && okVivo(o)) {
+      var edad = ahora / 1000 - o.desde, preg = o.solo_aviso && /^\s*¿/.test(o.texto || o.contexto || '');
+      if (edad > (preg ? 36 : 72) * 3600) return;
+    }
+    if (o.mio && o.empresa !== 'boafe' && !o.solo_aviso && !M['ok:' + o.id]) { var tq = t9(o.destino + ' ' + o.quien);
+      if (tq && (telMs[tq] || (okNuevo[tq] && okNuevo[tq] !== o))) return; }
     if (o.mio && o.solo_aviso && o.empresa !== 'boafe') {   // avisos de la mesa («Entendido»): son gestiones; «Hecha» = Entendido
       var ma = M['ok:' + o.id]; if (!okVivo(o) && !ma) return;
       ge.push({id: 'ok:' + o.id, fuente: 'aviso', o: o, hora: '', titulo: o.quien, quien: o.quien, nota: o.texto || o.contexto || '', decir: [], m: ma, hecho: !okVivo(o) || !!ma});
