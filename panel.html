@@ -861,6 +861,9 @@ a{color:inherit}
 .yo #p-como.f-inmo section.plg[data-plg="bandeja"],.yo #p-como.f-inmo #okMovil{display:none}
 .yo #p-como.f-inmo #ihDet section.plg{display:block}
 body.yo:has(#p-como.f-inmo.on) #lado [data-plg="linea"],body.yo:has(#p-como.f-inmo.on) #lado .orden{display:none}
+/* 14/12/2026 «Inmofalcon sencillo» (sí de Sergio): dentro de Inmofalcon, la página nueva (modulos/inmo_sencillo.py) en lugar de la sala de ventas */
+.yo #p-como.f-inmo.isx-on section.plg[data-plg="cartera"]{display:none}
+#ihDet .isx-hoy{margin:-8px 0 18px}#ihDet .isx-hoy .cemp{margin:0}#ihDet .isx-cargando{color:var(--d);font-size:13px;padding:18px 4px}
 </style></head><body>
 <div class="toast" id="toast"></div>
 <div class="velo" id="velo"></div>
@@ -2250,7 +2253,7 @@ function cxCargar(){
     .then(function(r){ return r.ok ? r : fetch('panel/' + ID + 'c.bin?v=' + v, {cache: 'no-store'}); })
     .then(function(r){ if (!r.ok) throw new Error('nodata'); return r.arrayBuffer(); })
     .then(function(buf){ var u = new Uint8Array(buf); return clave.then(function(k){ return crypto.subtle.decrypt({name: 'AES-GCM', iv: u.slice(0, 12)}, k, u.slice(12)); }); })
-    .then(function(dat){ CXD = JSON.parse(new TextDecoder().decode(dat)); cxV = v; cxCargando = ''; cartera(); })
+    .then(function(dat){ CXD = JSON.parse(new TextDecoder().decode(dat)); cxV = v; cxCargando = ''; cartera(); try { ihDet(true); } catch (e) {} })
     .catch(function(){ cxCargando = ''; });
 }
 var SEMC = {v: 'var(--ok)', a: 'var(--w)', r: 'var(--r)'}, SEMT = {v: 'Se mueve', a: 'Contactos sin visitas', r: 'Parada'};
@@ -2673,7 +2676,7 @@ function empNav(){
   var el = $('empNav'); if (!el || !D) return;
   var pal = D.persona === 'Paloma';
   $('p-como').classList.toggle('f-boafe', filtro === 'boafe'); $('p-como').classList.toggle('f-inmo', filtro === 'inmo');
-  var sec = filtro === 'inmo' ? [['cartera','🏠 Propiedades y clientes']] :   // 07/12 (Sergio): solo esto en Inmofalcon
+  var sec = filtro === 'inmo' ? (isxDatos() ? [] : [['cartera','🏠 Propiedades y clientes']]) :   // 07/12 (Sergio): solo esto en Inmofalcon
    
     filtro === 'boafe' ? [['semanaB','🗓 Publicaciones'],['bloques','🎬 En marcha'],['clientesB','🎯 Clientes BOAFE'],['dineroB','💶 Facturación'],['cola','🚦 La cola']] :
     [['bandeja','📥 Bandeja'],['bloques','📁 Todo lo que hay'],['hoyB','📊 Hecho hoy'],['cola','🚦 La cola'],['semanaB','🗓 Semana BOAFE'],['clientesB','🎯 Clientes BOAFE'],['dineroB','💶 Facturación BOAFE'],['equipo','🏅 Equipo'],['cartera','🏠 Propiedades']];
@@ -3219,9 +3222,40 @@ function hzHTML(){
   if (!n) h += '<div class="hy-vac">Ni mensajes, ni llamadas, ni gestiones. Si entra algo, sale aquí solo.</div>';
   return h + '</div>';
 }
+// 14/12/2026 (Sergio, a la maqueta «Inmofalcon sencillo»: «sí, yo creo que así algo mejor»): al «Entrar» en Inmofalcon sale la página
+// nueva (casas, gente que preguntó por ellas, estrategia del jefe de ventas, captación), que llega hecha en la cartera (CXD.sencillo,
+// modulos/inmo_sencillo.py). La lista de siempre (mensajes listos, llamadas, gestiones, bandeja) sigue ENTERA debajo de
+// «💬 N mensajes por contestar ›», que la abre y la cierra. La página nueva solo se repinta cuando cambian sus datos (no se cierran
+// las casas abiertas); la lista, en cada refresco, como antes. Sin la página nueva (si fallara), la lista de antes tal cual.
+var isxAb = false, isxV = '';
+function isxDatos(){ return (CXD && CXD.sencillo && CXD.sencillo.html) ? CXD.sencillo : null; }
+function isxCuenta(){ try { var Z = hzDatos(); return {ms: Z.ms.filter(function(x){ return !x.hecho; }).length + ihSueltas().length,
+  otras: ihFusiona(Z.ll).concat(Z.ge).filter(function(x){ return !x.hecho; }).length}; } catch (e) { return null; } }
 function ihDet(suave){ var el = $('ihDet'); if (!el || !D || D.persona === 'Paloma') return;
   var ae = document.activeElement; if (suave && ae && el.contains(ae) && /^(TEXTAREA|INPUT)$/.test(ae.tagName)) return;   // llegan datos nuevos mientras escribe aquí dentro: no se le quita la casilla de las manos
-  el.innerHTML = '<div class="cemp cinmo" style="max-width:760px">' + hzLinea() + hzHTML() + hzAbajo() + '</div>'; if (typeof plgBoton === 'function') plgBoton(); }
+  try { if (D.cartera_v && !CXD) cxCargar(); } catch (e) {}
+  var S = isxDatos(), lista = '<div class="cemp cinmo" style="max-width:760px">' + hzLinea() + hzHTML() + hzAbajo() + '</div>';
+  var antes = $('p-como').classList.contains('isx-on'); $('p-como').classList.toggle('isx-on', !!S);
+  if (antes !== !!S) try { empNav(); } catch (e) {}
+  if (!S) {
+    isxV = '';
+    el.innerHTML = (D.cartera_v && !CXD) ? '<div class="isx-cargando">Cargando las casas de Inmofalcon…</div>' : lista;
+    if (typeof plgBoton === 'function') plgBoton(); return; }
+  if (isxV !== cxV || !$('isxHoy')) {   // datos nuevos de la página: se pinta entera, con las casas que estaban abiertas, abiertas
+    var ab = Array.prototype.map.call(el.querySelectorAll('.isx details'), function(d){ return d.open; });
+    el.innerHTML = '<style>' + S.css + '</style>' + S.html.replace('<!--ISX_HOY-->', '<div id="isxHoy" class="isx-hoy"></div>');
+    var Ds = el.querySelectorAll('.isx details'); if (isxV && ab.length === Ds.length) ab.forEach(function(o, i){ Ds[i].open = o; });
+    isxV = cxV; }
+  var hoy = $('isxHoy'); hoy.innerHTML = lista; hoy.style.display = isxAb ? '' : 'none';
+  var n = isxCuenta();
+  if (n) {
+    el.querySelectorAll('b[data-isx-nmsg]').forEach(function(b){ b.textContent = n.ms; });
+    el.querySelectorAll('a[data-isx-msg]').forEach(function(a){ a.textContent = '💬 ' + n.ms + (n.ms === 1 ? ' mensaje' : ' mensajes') + ' por contestar' +
+      (n.otras ? ' · ' + n.otras + (n.otras === 1 ? ' llamada o gestión' : ' llamadas y gestiones') : '') + (isxAb ? ' ▴' : ' ›'); }); }
+  if (typeof plgBoton === 'function') plgBoton(); }
+document.addEventListener('click', function(ev){ var a = ev.target && ev.target.closest ? ev.target.closest('#ihDet [data-isx-msg]') : null; if (!a) return;
+  ev.preventDefault(); isxAb = !isxAb; ihDet();
+  if (isxAb) { var h = $('isxHoy'); if (h) setTimeout(function(){ h.scrollIntoView({behavior: 'smooth', block: 'start'}); }, 30); } });
 function hzLinea(){   // arriba, una línea: lo automático, bien o qué falló (partes FALLO de hoy + guardián)
   var R = D.ruido || {}, G = R.guardian || {}, mal = (R.partes || []).filter(function(p){ return p.estado === 'FALLO'; });
   var txt = mal.map(function(p){ return p.nombre; });
