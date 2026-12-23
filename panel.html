@@ -2122,11 +2122,11 @@ function dineroB(){
   var est = function(n){ return n === 0 ? 'hecho' : n === 1 ? (facturado ? 'hecho' : Z.dia >= 20 ? 'ahora' : '') : n === 2 ? (cobrado ? 'hecho' : facturado ? 'ahora' : '') : ''; };
   h += '<div class="fdci"><h3>' + esc(Z.mes) + '</h3><div class="fdbig">' + dnE(prev) + '</div><p>a cobrar este mes de ' + C.length + ' clientes' + ((Z.variables || []).length ? ' (+ ' + esc(dnY(Z.variables)) + ' si hay espectáculo)' : '') + ' · cobrado ' + dnE(Z.cobrado || 0) + '</p>' +
     '<div class="fdtl"><div class="st hecho"><i></i><b>1 ' + esc(Z.mes.slice(0, 3)) + '</b>empieza el mes</div>' +
-    '<div class="st ' + (facturado ? 'hecho' : 'ahora') + '"><i></i><b>Hoy, ' + Z.dia + '</b>' + (facturado ? 'facturado' : 'trabajando') + '</div>' +
+    '<div class="st ' + (facturado ? 'hecho' : 'ahora') + '"><i></i><b>' + (Z.adelantado ? 'Hoy' : 'Hoy, ' + Z.dia) + '</b>' + (Z.adelantado ? 'mes anterior cobrado' : facturado ? 'facturado' : 'trabajando') + '</div>' +
     '<div class="st ' + est(1) + '"><i></i><b>20 ' + esc(Z.mes.slice(0, 3)) + '</b>se facturan las ' + C.length + '</div>' +
     '<div class="st ' + est(2) + '"><i></i><b>28-' + Z.dias_mes + ' ' + esc(Z.mes.slice(0, 3)) + '</b>se cobra</div></div></div>';
   if (P.length) h += '<div class="fdmal">⚠️ <b>Nos deben ' + dnE(P.reduce(function(a, p){ return a + (p.base || 0); }, 0)) + ':</b> ' + P.map(function(p){ return '<span data-dnp="' + p.n + '">' + esc(p.cliente) + ' (factura ' + p.n + (p.vencida ? ', fuera de plazo' : '') + ')</span> <button class="fdcob" data-fdcob="' + p.n + '">✓ Cobrado</button>'; }).join(', ') + '</div>';
-  else { var E = Z.entrado || {}, EF = E.facturas || [], ant = (Z.meses || []).filter(function(m){ return m.fact; }).slice(-1)[0];
+  else { var E = Z.entrado || {}, EF = E.facturas || [], ant = Z.anterior || (Z.meses || []).filter(function(m){ return m.fact; }).slice(-1)[0];
     h += '<div class="fdok">✓ <b>Nadie nos debe nada.</b>' + (ant && ant.cob != null && ant.cob >= ant.fact ? ' ' + esc(BC_MES[ant.m - 1] || ant.mes).replace(/^./, function(c){ return c.toUpperCase(); }) + ' cobrado entero (' + dnE(ant.fact) + ').' : '') +
       (EF.length ? ' Lo último entró el ' + esc(EF[EF.length - 1].cobrada) + ' (' + esc(dnY(EF.map(function(f){ return f.cliente; }).filter(function(v, i, a){ return a.indexOf(v) === i; }))) + ').' : '') + '</div>'; }
   h += '<table class="fdtab"><thead><tr><th>Cliente</th><th>Cómo paga</th><th>Factura</th><th class="n">Cuota</th></tr></thead><tbody>' + C.map(function(c, i){
@@ -2164,8 +2164,8 @@ function dineroB(){
     var sumQ = function(a, b){ return M.filter(function(m){ return m.m >= a && m.m <= b; }).reduce(function(s, m){ return s + (m.fact || 0); }, 0); };
     var mesN = new Date().getMonth() + 1, qa = Math.ceil(mesN / 3);
     cols = [1, 2, 3, 4].map(function(q){ var v = T[q + 'T'] != null && !M.some(function(m){ return m.m > 3 * q - 3 && m.m <= 3 * q && m.fact; }) ? T[q + 'T'] : sumQ(3 * q - 2, 3 * q);
-      var pv = q === qa && !(C.length && C.every(function(c){ return c.estado !== 'por facturar'; })) ? prev : 0;
-      return {t: q + 'T', v: v, p: pv, s: T[q + 'T'] != null && v === T[q + 'T'] ? 'gestoría' : q === qa ? 'con ' + Z.mes + ' previsto' : 'facturas'}; }).filter(function(c){ return c.v || c.p; });
+      var pv = q === qa && !Z.adelantado && !(C.length && C.every(function(c){ return c.estado !== 'por facturar'; })) ? prev : 0;
+      return {t: q + 'T', v: v, p: pv, s: T[q + 'T'] != null && v === T[q + 'T'] ? 'gestoría' : q === qa && !Z.adelantado ? 'con ' + Z.mes + ' previsto' : 'facturas'}; }).filter(function(c){ return c.v || c.p; });
   } else cols = M.map(function(m, i){ var cur = i === M.length - 1 && !m.fact; return {t: m.mes, v: m.fact || 0, p: cur ? prev : 0, i: i, s: cur ? 'previsto' : m.cob == null ? 'cobro sin apuntar' : m.cob >= m.fact ? 'cobrado ✓' : 'cobrado ' + dnE(m.cob), c: cur ? '' : m.cob == null ? 'w' : 'v'}; });
   var mx = Math.max.apply(null, cols.map(function(c){ return c.v + c.p; }).concat([1])), anio = cols.reduce(function(s, c){ return s + c.v; }, 0);
   h += '<div class="fdgh"><b>' + Z.anio + '</b><div class="fdsw"><button data-fdv="trim" class="' + (fdVista === 'trim' ? 'on' : '') + '">Por trimestre</button><button data-fdv="mes" class="' + (fdVista === 'mes' ? 'on' : '') + '">Por mes</button></div></div>' +
@@ -2173,7 +2173,7 @@ function dineroB(){
       return '<div class="col"' + (c.i != null && c.v ? ' data-dnm="' + c.i + '"' : '') + '><div class="v">' + dnE(c.v + c.p).replace(' €', '') + '</div>' + (c.p ? '<div class="b prev" style="height:' + (100 * c.p / mx) + '%"></div>' : '') + (c.v ? '<div class="b" style="height:' + (100 * c.v / mx) + '%"></div>' : '') + '</div>'; }).join('') +
     (fdVista === 'mes' ? '<div class="dntip" id="dntip"></div>' : '') + '</div>' +
     '<div class="fdlab">' + cols.map(function(c){ return '<div>' + esc(c.t) + '<small class="' + (c.c || '') + '">' + esc(c.s) + '</small></div>'; }).join('') + '</div>' +
-    '<p class="dnnota">Facturado en ' + Z.anio + ': <b>' + dnE(anio) + '</b>' + (prev && !facturado ? ' (+ ' + dnE(prev) + ' previstos este mes, rayado)' : '') + '. De enero a junio solo hay el total de cada trimestre (la gestoría). ' +
+    '<p class="dnnota">Facturado en ' + Z.anio + ': <b>' + dnE(anio) + '</b>' + (prev && !facturado && !Z.adelantado ? ' (+ ' + dnE(prev) + ' previstos este mes, rayado)' : '') + '. De enero a junio solo hay el total de cada trimestre (la gestoría). ' +
     (fdVista === 'mes' ? 'Toca un mes para ver sus facturas.' : '') + (Z.act ? ' Sale de CONTABILIDAD.md (cambiado ' + esc(cuando(Z.act)) + ').' : '') + '</p>';
   el.innerHTML = h + '</div>';
 }
@@ -2735,9 +2735,9 @@ function empInmo(sinCab){
 }
 function empBoafe(sinCab){
   var S = D.semana || {}, CJ = S.cajas || {}, ok = CJ.okey || [], ed = CJ.editar || [], Cl = D.clientes || {}, kc = Cl.cifras || {}, Z = D.dinero && !D.dinero.error ? D.dinero : null, ab = empAb.boafe, d = '';
-  var hoyT = new Date(); hoyT.setHours(0, 0, 0, 0);   // 05/12: gris = aún no toca; rojo = toca mandarla (3 días antes) o se pasó; verde = facturada
-  var fEst = function(c){ if (c.estado !== 'por facturar') return 'v'; var f = new Date((c.cuando_t || '') + 'T00:00:00'); return isNaN(f) || (f - hoyT) / 86400000 <= 3 ? 'r' : 'g'; };
-  var FCOL = {v: 'var(--ok)', r: 'var(--r)', g: 'var(--d)'}, nRojas = Z ? (Z.clientes || []).filter(function(c){ return fEst(c) === 'r'; }).length : 0;
+  var hoyT = new Date(); hoyT.setHours(0, 0, 0, 0);   // 05/12: gris = aún no toca; rojo = toca mandarla (3 días antes) o se pasó; amarillo = hecha sin cobrar; verde = cobrada (24/12)
+  var fEst = function(c){ if (c.estado === 'cobrado') return 'v'; if (c.estado !== 'por facturar') return 'w'; var f = new Date((c.cuando_t || '') + 'T00:00:00'); return isNaN(f) || (f - hoyT) / 86400000 <= 3 ? 'r' : 'g'; };
+  var FCOL = {v: 'var(--ok)', w: 'var(--w)', r: 'var(--r)', g: 'var(--d)'}, nRojas = Z ? (Z.clientes || []).filter(function(c){ return fEst(c) === 'r'; }).length : 0;
   var fila = function(x, st){ return '<div class="er"><i class="ed" style="background:' + (x.col || 'var(--boafe)') + '"></i><div class="et2"><b>' + esc(x.t) + '</b><small>' + esc((x.cn || '') + (x.s ? ' · ' + x.s : '')) + '</small></div><span class="ec">' + st + '</span></div>'; };
   if (ab === 'okey') d = eDesp(ok.map(function(x){ return fila(x, 'falta okey'); }).join('') + ed.map(function(x){ return fila(x, 'en edición'); }).join(''), 'Nada esperando.');
   if (ab === 'faltan') d = eDesp((Cl.items || []).filter(function(x){ return x.grupo === 'activo'; }).sort(function(a, b){ return (b.faltan || 0) - (a.faltan || 0); }).map(function(x){
@@ -2746,7 +2746,7 @@ function empBoafe(sinCab){
       (o ? '<div class="ebar"><i style="width:' + pc + '%;background:' + (x.faltan ? 'var(--w)' : 'var(--ok)') + '"></i></div>' : '') + '</div><span class="ec">' + (x.faltan ? 'faltan ' + x.faltan : (o ? '✓ al día' : '')) + '</span></div>'; }).join(''), 'Sin clientes activos.');
   if (ab === 'cobrar' && Z) d = eDesp((Z.clientes || []).map(function(c){ var hecho = c.estado !== 'por facturar', fe = fEst(c);
     return '<div class="er"><i class="ed" style="background:' + FCOL[fe] + '"></i><div class="et2"><b>' + esc(c.cliente) + '</b><small>' + (hecho ? (c.estado === 'cobrado' ? 'Cobrada' : 'Facturada, sin cobrar') : 'Factura por enviar') + ' · ' + esc(c.que === 'cargo' ? 'cargo el ' : 'vence el ') + esc(c.cuando) + (c.aviso ? ' · ⚠ ' + esc(c.aviso) : '') + '</small></div><span class="ec" style="color:' + FCOL[fe] + '">' + clbEur(c.base || 0) + '</span></div>'; }).join('') +
-    '<div class="bctx" style="margin-top:6px">Base sin IVA. Gris: aún no toca. Rojo: toca mandar la factura (3 días antes) o ya se pasó. Verde: facturada. De CONTABILIDAD.md y los contratos.</div>', 'Sin contratos este mes.');
+    '<div class="bctx" style="margin-top:6px">Base sin IVA. Gris: aún no toca. Rojo: toca mandar la factura (3 días antes) o ya se pasó. Amarillo: factura hecha, sin cobrar. Verde: cobrada. De CONTABILIDAD.md y los contratos.</div>', 'Sin contratos este mes.');
   return '<div class="iemp boafe">' + (sinCab ? '' : '<div class="ih" data-emp="boafe"><h3><img class="elogo" src="' + LOGO_B + '" alt="BOAFE"></h3><span class="ir">Entrar ›</span></div>') + '<div class="icf">' +
     eTile('boafe', 'okey', ok.length ? 'w' : 'v', ok.length, 'piezas esperan okey', ed.length ? ed.length + ' en edición' : '') +
     eTile('boafe', 'faltan', kc.faltan ? 'w' : 'v', kc.faltan != null ? kc.faltan : '–', 'piezas que faltan este mes', '') +
@@ -2846,10 +2846,11 @@ function inicio(){
     '<div class="' + (pz.length ? 'v' : '') + '"><b>' + pz.length + '</b><span>piezas en marcha</span></div>' +
     '<div class="' + (Cl.faltan ? 'w' : '') + '"><b>' + (Cl.faltan != null ? Cl.faltan : '–') + '</b><span>piezas que faltan este mes</span></div>' +
     (function(){ var Z = D.dinero && !D.dinero.error ? D.dinero : null, nP = (Cl.cobros || []).length;   // 04/12 (Sergio): «este mes y el anterior en pequeño»; ganado = por fecha de factura
-      var M = Z && Z.meses || [], ant = M.length > 1 ? M[M.length - 2] : null;
-      return '<div class="' + (Z ? 'v' : '') + '"><b>' + (Z ? clbEur(Z.facturado || 0) : '–') + '</b><span>' + (Z ? 'ganado en ' + esc(Z.mes) + ' · previsto ' + clbEur(Z.previsto || 0) : 'ganado este mes') +
+      var M = Z && Z.meses || [], ant = Z && Z.anterior || null;
+      var PZ = Z && Z.pendientes || [], sumP = PZ.reduce(function(a, p){ return a + (p.base || 0); }, 0);   // 24/12 (Sergio): en grande lo COBRADO; lo facturado sin cobrar, aparte
+      return '<div class="' + (Z ? (PZ.length ? 'w' : 'v') : '') + '"><b>' + (Z ? clbEur(Z.cobrado || 0) : '–') + '</b><span>' + (Z ? 'cobrado en ' + esc(Z.mes) + ' de ' + clbEur(Z.previsto || 0) + ' previstos' : 'cobrado este mes') +
         (ant && ant.fact != null ? '<br><i style="font-style:normal;opacity:.75">' + esc(ant.mes) + ': ' + clbEur(ant.fact) + (ant.cob != null ? (ant.cob >= ant.fact ? ' · cobrado' : ' · faltan ' + clbEur(ant.fact - ant.cob)) : '') + '</i>' : '') +
-        (nP ? ' · <i style="color:var(--r);font-style:normal">' + nP + ' sin cobrar (' + clbEur(cob) + ')</i>' : '') + '</span></div></div>'; })() + iniDinero() +
+        (Z ? (PZ.length ? ' · <i style="color:var(--r);font-style:normal">' + PZ.length + ' sin cobrar de ' + esc(dnY(PZ.map(function(p){ return p.de; }).filter(function(v, i, a){ return v && a.indexOf(v) === i; }))) + ' (' + clbEur(sumP) + ')</i>' : '') : nP ? ' · <i style="color:var(--r);font-style:normal">' + nP + ' sin cobrar (' + clbEur(cob) + ')</i>' : '') + '</span></div></div>'; })() + iniDinero() +
     (pz.length ? '<div class="ipz">' + pz.slice(0, 3).map(function(t){ return '<div class="p" data-iid="' + esc(t.id) + '"><b>' + esc(t.titulo) + '</b>' + relojHTML(t) + '</div>'; }).join('') + (pz.length > 3 ? '<div class="p" style="color:var(--d)">y ' + (pz.length - 3) + ' más</div>' : '') + '</div>' : '') + '</div>';
   var inm = '';
   if (!pal) {
