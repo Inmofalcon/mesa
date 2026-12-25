@@ -1962,7 +1962,7 @@ function clientesB(){
       '<div class="cfgf" data-cfgf="' + esc(n) + '" hidden><input type="date" min="' + hoy + '"><input type="time" step="1800"><button class="cfb si" data-cfgok="' + esc(n) + '">Guardar</button><small>la hora, si se sabe</small></div>';
     var urg = (c.n7 - c.l7) * 10 + av.length, on = !!cfAb[n];
     return {u: urg, h: '<div class="cff' + (on ? ' on' : '') + '" data-cfn="' + esc(n) + '" style="--cc:' + c.col + '"><div class="cfnm">' +
-      (LG[n] ? '<img class="cflg" src="' + LG[n] + '" alt="">' : '<span class="cflg cfin">' + esc(n.slice(0, 1)) + '</span>') + '<div><b>' + esc(n) + '</b><span class="cftag" style="background:' + (c.q === 'Tere' ? '#5ec8e5' : '#ff8fc7') + '">' + esc(c.q || '') + '</span>' +
+      (LG[n] ? '<img class="cflg" src="' + LG[n] + '" alt="">' : '<span class="cflg cfin">' + esc(n.slice(0, 1)) + '</span>') + '<div><b>' + esc(n) + '</b>' + (c.q ? '<span class="cftag" style="background:' + (c.q === 'Tere' ? '#5ec8e5' : '#ff8fc7') + '">' + esc(c.q) + '</span>' : '') +
       (av.length ? '<div>' + av.map(function(a){ return '<span class="cfic ' + a[0] + '">' + a[1] + '</span>'; }).join('') + '</div>' : '') + '</div></div>' +
       '<div class="cfmes"><div class="cfbar">' + ['subida', 'programada', 'hecha'].map(function(s){ return '<i style="width:' + (tot ? 100 * m[s] / tot : 0) + '%;background:' + CF_ST[s] + '"></i>'; }).join('') + '</div>' +
       '<div class="cfbt"><b>' + m.subida + '</b> de ' + tot + ' subidas' + (obj ? ' · contrato: ' + obj.obj + ' al mes' + (tot > obj.obj ? ' · <span class="cfam">el calendario tiene ' + (tot - obj.obj) + ' más</span>' : '') : '') + '</div></div>' +
