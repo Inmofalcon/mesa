@@ -2130,10 +2130,10 @@ function dineroB(){
     h += '<div class="fdok">✓ <b>Nadie nos debe nada.</b>' + (ant && ant.cob != null && ant.cob >= ant.fact ? ' ' + esc(BC_MES[ant.m - 1] || ant.mes).replace(/^./, function(c){ return c.toUpperCase(); }) + ' cobrado entero (' + dnE(ant.fact) + ').' : '') +
       (EF.length ? ' Lo último entró el ' + esc(EF[EF.length - 1].cobrada) + ' (' + esc(dnY(EF.map(function(f){ return f.cliente; }).filter(function(v, i, a){ return a.indexOf(v) === i; }))) + ').' : '') + '</div>'; }
   h += '<table class="fdtab"><thead><tr><th>Cliente</th><th>Cómo paga</th><th>Factura</th><th class="n">Cuota</th></tr></thead><tbody>' + C.map(function(c, i){
-    var fa = (c.facturas || []).length ? c.facturas.map(function(f){ return 'nº ' + f.n; }).join(', ') + '<small class="' + (c.estado === 'cobrado' ? 'v' : c.vencido ? 'r' : '') + '">' + (c.estado === 'cobrado' ? '✓ cobrada' : c.vencido ? 'fuera de plazo' : 'sin cobrar') + '</small>' +
+    var fa = (c.facturas || []).length ? c.facturas.map(function(f){ return 'nº ' + f.n; }).join(', ') + '<small class="' + (c.estado === 'cobrado' ? 'v' : 'r') + '">' + (c.estado === 'cobrado' ? '✓ cobrada' : c.vencido ? 'fuera de plazo' : 'sin cobrar') + '</small>' +
       (c.estado !== 'cobrado' ? c.facturas.filter(function(f){ return !f.cobrada; }).map(function(f){ return '<button class="fdcob" data-fdcob="' + f.n + '">Marcar pagada' + (c.facturas.length > 1 ? ' ' + f.n : '') + '</button>'; }).join('') : '') : '<span class="fdd">el 20</span>';
     return '<tr data-dnc="' + i + '"><td>' + (LG[c.cliente] ? '<img class="fdlg" src="' + LG[c.cliente] + '" alt="">' : '') + '<b>' + esc(c.cliente) + '</b>' + (c.aviso ? '<small class="w">⚠ ' + esc(c.aviso) + '</small>' : '') + '</td>' +
-      '<td>' + esc(String(c.forma || '').replace('de momento, ', '')) + '<small>' + esc(c.que === 'cargo' ? 'cargo el ' : 'vence el ') + esc(c.cuando || '') + '</small></td><td>' + fa + '</td><td class="n">' + (c.base != null ? dnE(c.base) : 'sin dato') + '</td></tr>'; }).join('') +
+      '<td>' + esc(String(c.forma || '').replace('de momento, ', '')) + '<small>' + esc(c.que === 'cargo' ? 'cargo el ' : 'vence el ') + esc(c.cuando || '') + '</small></td><td>' + fa + '</td><td class="n"' + (c.estado === 'cobrado' ? ' style="color:var(--ok)"' : c.estado === 'facturado' ? ' style="color:var(--r)"' : '') + '>' + (c.base != null ? dnE(c.base) : 'sin dato') + '</td></tr>'; }).join('') +
     '<tr class="tot"><td colspan="3">Total BOAFE</td><td class="n">' + dnE(prev) + '</td></tr></tbody></table>';
   var nota = []; if ((Z.tere || []).length) nota.push(esc(dnY(Z.tere.map(function(t){ return t.cliente + (t.base ? ' (' + dnE(t.base) + ')' : ''); }))) + ' los cobra Tere directamente: no entran aquí.');
   if ((Z.variables || []).length) nota.push(esc(dnY(Z.variables)) + ' va por espectáculo.');
@@ -2180,7 +2180,7 @@ function dineroB(){
 document.addEventListener('click', function(ev){ var b = ev.target.closest('[data-fdv]'); if (!b) return; fdVista = b.getAttribute('data-fdv'); dineroB(); });
 function dnTabla(F){
   return '<table class="dnt"><tr><th>Nº</th><th>Cliente</th><th>Sin IVA</th><th>En cuenta</th><th>Cobrada</th></tr>' + F.map(function(f){
-    return '<tr><td>' + f.n + '</td><td>' + esc(f.cliente || '') + '</td><td>' + dnE(f.base) + '</td><td>' + (f.total != null ? dnE(f.total) : 'sin dato') + '</td><td>' + (f.cobrada ? esc(f.cobrada) : '<span style="color:var(--d)">' + (f.sd ? 's/d' : 'no') + '</span>') + '</td></tr>'; }).join('') + '</table>';
+    return '<tr><td>' + f.n + '</td><td>' + esc(f.cliente || '') + '</td><td>' + dnE(f.base) + '</td><td>' + (f.total != null ? dnE(f.total) : 'sin dato') + '</td><td>' + (f.cobrada ? '<span style="color:var(--ok)">' + esc(f.cobrada) + '</span>' : '<span style="color:var(--' + (f.sd ? 'd' : 'r') + ')">' + (f.sd ? 's/d' : 'no') + '</span>') + '</td></tr>'; }).join('') + '</table>';
 }
 function dnAbre(tipo, i){
   var Z = D && D.dinero; if (!Z) return;
@@ -2232,7 +2232,7 @@ function iniDinero(){   // resumen en la tarjeta de BOAFE del Inicio
   var prev = Z.previsto || 0, pc = prev ? Math.min(100, 100 * (Z.cobrado || 0) / prev) : 0, pf = prev ? Math.min(100, 100 * (Z.facturado || 0) / prev) : 0;
   var P = Z.pendientes || [], venc = P.filter(function(p){ return p.vencida; }).length, E = Z.entrado || {};
   var sig = (Z.clientes || []).filter(function(c){ return c.estado !== 'cobrado'; })[0], l = [];
-  if (P.length) l.push('<span class="' + (venc ? 'r' : 'w') + '">' + P.length + ' sin cobrar' + (venc ? ' fuera de plazo' : '') + '</span>');
+  if (P.length) l.push('<span class="' + 'r' + '">' + P.length + ' sin cobrar' + (venc ? ' fuera de plazo' : '') + '</span>');
   if ((E.facturas || []).length) l.push('entró ' + dnE(E.base) + ' de ' + esc(dnY(E.facturas.map(function(f){ return f.de; }).filter(function(v, i, a){ return a.indexOf(v) === i; }))));
   if (sig) l.push('próximo: ' + esc(sig.cliente) + ' ' + esc(sig.cuando) + (sig.aviso ? ' <span class="w">⚠</span>' : ''));
   return '<div class="idn" data-emp="boafe" data-sec2="dineroB"><div class="idn1"><span>💶 Cobrado de ' + esc(Z.mes) + '</span><b>' + dnE(Z.cobrado) + ' <small>de ' + dnE(prev) + '</small></b></div>' +
@@ -2735,9 +2735,9 @@ function empInmo(sinCab){
 }
 function empBoafe(sinCab){
   var S = D.semana || {}, CJ = S.cajas || {}, ok = CJ.okey || [], ed = CJ.editar || [], Cl = D.clientes || {}, kc = Cl.cifras || {}, Z = D.dinero && !D.dinero.error ? D.dinero : null, ab = empAb.boafe, d = '';
-  var hoyT = new Date(); hoyT.setHours(0, 0, 0, 0);   // 05/12: gris = aún no toca; rojo = toca mandarla (3 días antes) o se pasó; amarillo = hecha sin cobrar; verde = cobrada (24/12)
-  var fEst = function(c){ if (c.estado === 'cobrado') return 'v'; if (c.estado !== 'por facturar') return 'w'; var f = new Date((c.cuando_t || '') + 'T00:00:00'); return isNaN(f) || (f - hoyT) / 86400000 <= 3 ? 'r' : 'g'; };
-  var FCOL = {v: 'var(--ok)', w: 'var(--w)', r: 'var(--r)', g: 'var(--d)'}, nRojas = Z ? (Z.clientes || []).filter(function(c){ return fEst(c) === 'r'; }).length : 0;
+  var hoyT = new Date(); hoyT.setHours(0, 0, 0, 0);   // 05/12: gris = aún no toca; amarillo = toca mandarla (3 días antes) o se pasó; rojo = hecha sin cobrar; verde = cobrada (Sergio 25/12)
+  var fEst = function(c){ if (c.estado === 'cobrado') return 'v'; if (c.estado !== 'por facturar') return 'r'; var f = new Date((c.cuando_t || '') + 'T00:00:00'); return isNaN(f) || (f - hoyT) / 86400000 <= 3 ? 'w' : 'g'; };
+  var FCOL = {v: 'var(--ok)', w: 'var(--w)', r: 'var(--r)', g: 'var(--d)'}, nMandar = Z ? (Z.clientes || []).filter(function(c){ return fEst(c) === 'w'; }).length : 0, nDeben = Z ? (Z.clientes || []).filter(function(c){ return fEst(c) === 'r'; }).length : 0;
   var fila = function(x, st){ return '<div class="er"><i class="ed" style="background:' + (x.col || 'var(--boafe)') + '"></i><div class="et2"><b>' + esc(x.t) + '</b><small>' + esc((x.cn || '') + (x.s ? ' · ' + x.s : '')) + '</small></div><span class="ec">' + st + '</span></div>'; };
   if (ab === 'okey') d = eDesp(ok.map(function(x){ return fila(x, 'falta okey'); }).join('') + ed.map(function(x){ return fila(x, 'en edición'); }).join(''), 'Nada esperando.');
   if (ab === 'faltan') d = eDesp((Cl.items || []).filter(function(x){ return x.grupo === 'activo'; }).sort(function(a, b){ return (b.faltan || 0) - (a.faltan || 0); }).map(function(x){
@@ -2746,11 +2746,11 @@ function empBoafe(sinCab){
       (o ? '<div class="ebar"><i style="width:' + pc + '%;background:' + (x.faltan ? 'var(--w)' : 'var(--ok)') + '"></i></div>' : '') + '</div><span class="ec">' + (x.faltan ? 'faltan ' + x.faltan : (o ? '✓ al día' : '')) + '</span></div>'; }).join(''), 'Sin clientes activos.');
   if (ab === 'cobrar' && Z) d = eDesp((Z.clientes || []).map(function(c){ var hecho = c.estado !== 'por facturar', fe = fEst(c);
     return '<div class="er"><i class="ed" style="background:' + FCOL[fe] + '"></i><div class="et2"><b>' + esc(c.cliente) + '</b><small>' + (hecho ? (c.estado === 'cobrado' ? 'Cobrada' : 'Facturada, sin cobrar') : 'Factura por enviar') + ' · ' + esc(c.que === 'cargo' ? 'cargo el ' : 'vence el ') + esc(c.cuando) + (c.aviso ? ' · ⚠ ' + esc(c.aviso) : '') + '</small></div><span class="ec" style="color:' + FCOL[fe] + '">' + clbEur(c.base || 0) + '</span></div>'; }).join('') +
-    '<div class="bctx" style="margin-top:6px">Base sin IVA. Gris: aún no toca. Rojo: toca mandar la factura (3 días antes) o ya se pasó. Amarillo: factura hecha, sin cobrar. Verde: cobrada. De CONTABILIDAD.md y los contratos.</div>', 'Sin contratos este mes.');
+    '<div class="bctx" style="margin-top:6px">Base sin IVA. Gris: aún no toca. Amarillo: toca mandar la factura. Rojo: sin cobrar. Verde: cobrada. De CONTABILIDAD.md y los contratos.</div>', 'Sin contratos este mes.');
   return '<div class="iemp boafe">' + (sinCab ? '' : '<div class="ih" data-emp="boafe"><h3><img class="elogo" src="' + LOGO_B + '" alt="BOAFE"></h3><span class="ir">Entrar ›</span></div>') + '<div class="icf">' +
     eTile('boafe', 'okey', ok.length ? 'w' : 'v', ok.length, 'piezas esperan okey', ed.length ? ed.length + ' en edición' : '') +
     eTile('boafe', 'faltan', kc.faltan ? 'w' : 'v', kc.faltan != null ? kc.faltan : '–', 'piezas que faltan este mes', '') +
-    eTile('boafe', 'cobrar', nRojas ? 'r' : Z && Z.facturado >= Z.previsto ? 'v' : '', Z ? eMil(Z.previsto || 0) : '–', 'a cobrar en ' + (Z ? esc(Z.mes) : 'el mes'), Z ? (nRojas ? nRojas + ' factura' + (nRojas > 1 ? 's' : '') + ' por mandar · ' : '') + 'facturado ' + eMil(Z.facturado || 0) : '') + '</div>' + d + '</div>';
+    eTile('boafe', 'cobrar', nDeben ? 'r' : nMandar ? 'w' : Z && Z.facturado >= Z.previsto ? 'v' : '', Z ? eMil(Z.previsto || 0) : '–', 'a cobrar en ' + (Z ? esc(Z.mes) : 'el mes'), Z ? (nDeben ? nDeben + ' sin cobrar · ' : '') + (nMandar ? nMandar + ' factura' + (nMandar > 1 ? 's' : '') + ' por mandar · ' : '') + 'facturado ' + eMil(Z.facturado || 0) : '') + '</div>' + d + '</div>';
 }
 document.addEventListener('click', function(ev){
   var x = ev.target.closest('[data-etile]');
