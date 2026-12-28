@@ -888,7 +888,7 @@ body.yo:has(#p-como.f-inmo.on) #lado [data-plg="linea"],body.yo:has(#p-como.f-in
    <div id="ihDet"></div>
    <section class="plg on ini" data-plg="bandeja"><button type="button" class="plg-h"></button><div class="plg-c"><div class="plg-in"><div class="plg-p"><div id="bandeja"></div></div></div></div></section>
    <div class="solo-movil" id="okMovil"></div>
-   <div class="tabs" id="tabs"><button class="on" data-f="todo">Todo</button><button data-f="boafe">BOAFE</button></div>
+   <div class="tabs" id="tabs"><button class="on" data-f="todo">Todo</button><button data-f="boafe">BOAFE</button><button data-f="inmo">Inmofalcon</button></div>
    <section class="plg on ini" data-plg="bloques"><button type="button" class="plg-h"></button><div class="plg-c"><div class="plg-in"><div class="plg-p"><div id="bloques"></div></div></div></div></section>
    <section class="plg on ini" data-plg="hoyB"><button type="button" class="plg-h"></button><div class="plg-c"><div class="plg-in"><div class="plg-p"><div id="hoyB"></div></div></div></div></section>
    <section class="plg on ini" data-plg="cola"><button type="button" class="plg-h"></button><div class="plg-c"><div class="plg-in"><div class="plg-p"><div id="cola"></div></div></div></div></section>
@@ -930,14 +930,16 @@ var K = (P.get('k') || '').replace(/[^A-Za-z0-9_-]/g, '');
 var $ = function(id){ return document.getElementById(id); };
 var PASOS = ['Encargo','Hoja','Demo','Okey','Montaje','Revisión'];
 var lineaToda = false;
-// 28/12/2026 (Sergio: «desayuda más que ayuda» y «pues sí» a quitarla): la parte de Inmofalcon NO se enseña en su panel; lo suyo se le
+// 28/12/2026 (Sergio: «desayuda más que ayuda» y «pues sí» a quitarla): las casas de Inmofalcon NO se enseñan en su panel; lo suyo se le
 // cuenta en la terminal y las citas están en Google Calendar. No se borra nada: con SIN_INMO = false vuelve todo como estaba.
-var SIN_INMO = true;
+var SIN_INMO = false;   // 29/12/2026 (Sergio): vuelven Inicio y la pestaña de las casas, con los datos puestos al día (inmo_sencillo.lo_ultimo)
 function sinInmo(d){
-  if (!SIN_INMO || !d || d.persona === 'Paloma') return d;
-  d.tarjetas = (d.tarjetas || []).filter(function(t){ return t.empresa !== 'inmo'; });
-  d.okeys = (d.okeys || []).filter(function(o){ return o.empresa !== 'inmo'; });
-  d.agenda = null; d.bandeja = null; d.cartera_v = null;
+  if (!d || d.persona === 'Paloma') return d;
+  // 29/12/2026 (Sergio: «has quitado lo de inicio también, habíamos quedado en las propiedades»): fuera SOLO las casas. Inicio lleva su
+  // columna de Inmofalcon (llamadas, mensajes, gestiones, agenda). Los okeys de más de 3 días no se enseñan: eran mensajes ya pasados.
+  var lim = Date.now() / 1000 - 72 * 3600;
+  d.okeys = (d.okeys || []).filter(function(o){ return o.empresa !== 'inmo' || !o.desde || o.desde > lim; });
+  if (SIN_INMO) { d.tarjetas = (d.tarjetas || []).filter(function(t){ return t.empresa !== 'inmo'; }); d.cartera_v = null; }
   return d;
 }
 var D = null, ultimoIV = '', filtro = 'todo', filtroEstado = null, abiertos = {}, vistosEv = null, clave = null;
@@ -2617,8 +2619,8 @@ function oficina(){
     if (cv || vs) h += '<details class="ofdet" id="ofDet"' + (ofDetAb ? ' open' : '') + '><summary>🖥 Conversaciones y ventanas abiertas · ' + r.convs + ' · para ver si hay que recapitular y cerrar alguna</summary>' +   // 05/12 (Sergio): plegado
       '<div class="ofz ofz-pc"><div class="ofzh"><h3>Abierto ahora · ordenador y bots</h3><small>cada mesa es una conversación o una ventana</small></div>' + cv + vs + '</div></details>';
   }
-  if (!pal && !SIN_INMO) h += '<div class="ofz ofz-inmo" id="ofzInmo"><div class="ofzh"><h3>Inmofalcon · oficina</h3><small>' + cuenta('inmo') + '</small></div><div class="ofg">' +
-    G.filter(function(g){ return g.z === 'inmo'; }).map(ofPuesto).join('') + '</div></div>';
+  if (!pal) h += '<div class="ofz ofz-inmo" id="ofzInmo"><div class="ofzh"><h3>Inmofalcon · oficina</h3><small>' + cuenta('inmo') + '</small></div><div class="ofg">' +
+    G.filter(function(g){ return g.z === 'inmo' && !(SIN_INMO && g.id === 'ventas'); }).map(ofPuesto).join('') + '</div></div>';
   h += '<div class="ofz ofz-boafe"><div class="ofzh"><h3>BOAFE · estudio</h3><small>' + cuenta('boafe') + '</small></div><div class="ofg">' +
     G.filter(function(g){ return g.z === 'boafe'; }).map(ofPuesto).join('') + '</div>' +
     (pal ? (function(){ var v = ofVentanas('Paloma'); return v ? '<div class="ofzh" style="margin-top:10px"><h3>Tus ventanas del bot</h3></div>' + v : ''; })() : '') + '</div>';
@@ -2676,7 +2678,7 @@ function palomaOrden(){   // 06/12/2026 (Sergio): a Paloma, como en la vista BOA
 }
 function irEmpresa(f, ancla){
   if (D && D.persona === 'Paloma') f = 'boafe';
-  if (SIN_INMO && f === 'inmo') f = 'boafe';
+  if (SIN_INMO && f === 'inmo') { if (ancla !== 'bandeja') return pantalla('inicio'); f = 'todo'; }   // sin página de casas: la bandeja está en «Todo»
   filtro = f || 'todo'; filtroEstado = null;
   document.querySelectorAll('.tabs button').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-f') === filtro); });
   document.querySelectorAll('.an').forEach(function(x){ x.style.borderColor = ''; });
@@ -2918,9 +2920,9 @@ function iniSergio(el){
   if ($('probB')) $('probB').innerHTML = probHTML();
   if ($('pendS')) $('pendS').innerHTML = pendHTML();
   // INMOFALCON: lo automático, llamadas, mensajes, gestiones; plegado: esperando, lo automático de hoy, mañana y las cifras
-  var ci = '<div class="cemp cinmo"><div class="ccab" data-emp="inmo"><img src="' + LOGO_I + '" alt="Inmofalcon"><span class="ir">Entrar ›</span></div>' +
+  var ci = '<div class="cemp cinmo"><div class="ccab"' + (SIN_INMO ? ' style="cursor:default"' : ' data-emp="inmo"') + '><img src="' + LOGO_I + '" alt="Inmofalcon">' + (SIN_INMO ? '' : '<span class="ir">Entrar ›</span>') + '</div>' +
     hzLinea() + hzHTML() + hzAbajo() +
-    plgHTML('cifI', '🏠 Cartera y consultas', 'propiedades, operaciones y consultas', 0, '', empInmo(true)) + '</div>';
+    (SIN_INMO ? '' : plgHTML('cifI', '🏠 Cartera y consultas', 'propiedades, operaciones y consultas', 0, '', empInmo(true))) + '</div>';
   // BOAFE: lo que está en marcha; plegado: pizarra de Paloma y las cifras (okeys, piezas que faltan, a cobrar)
   var mv = T.filter(function(t){ return t.empresa === 'boafe' && (t.estado === 'mueve' || t.estado === 'rojo' || t.en_fila) && !/^cv:/.test(t.id); });   // 10/12: en_fila = encargo esperando turno en el taller
   var rows = mv.map(function(t){ return '<div class="imv" data-iid="' + esc(t.id) + '"><i' + (t.estado === 'rojo' ? ' style="background:var(--r)"' : '') + '></i><span>' + esc(t.titulo) + '</span><small>' + esc(t.chip || '') + '</small></div>'; }).join('');
@@ -2929,7 +2931,7 @@ function iniSergio(el){
   var PZ = T.filter(function(t){ return t.id === 'pizarra:paloma'; })[0];
   if (PZ && (PZ.detalle || []).length) cb += plgHTML('ipiz', '📌 Pizarra de Paloma', '<b>' + PZ.detalle.length + '</b> pendientes', 0, '', '<div class="pzr">' + pizGrupos(PZ) + '</div>');
   cb += plgHTML('cifB', '💶 Piezas, okeys y cobros', 'lo de este mes', 0, '', empBoafe(true)) + '</div>';
-  el.innerHTML = '<div class="c2emp"' + (SIN_INMO ? ' style="grid-template-columns:1fr"' : '') + '>' + (SIN_INMO ? '' : ci) + cb + '</div>';
+  el.innerHTML = '<div class="c2emp">' + ci + cb + '</div>';
   oficina();
   empNav();
   plgBoton();
@@ -3530,7 +3532,6 @@ function hoyB(){
   if (!D || !D.hoy || filtroEstado || filtro === 'boafe' || D.persona === 'Paloma') { el.innerHTML = ''; return; }   // 05/12 23:45 (Sergio): no aporta en BOAFE
   var L = hoyItems(), T = L.filter(function(x){ return x.e !== 'equipo'; });
   var emps = D.persona === 'Paloma' ? [['boafe','BOAFE','#ff7eb3']] : [['boafe','BOAFE','#ff7eb3'], ['inmo','Inmofalcon','#d9b15c']];
-  if (SIN_INMO) emps = emps.filter(function(g){ return g[0] !== 'inmo'; });
   if (filtro !== 'todo' && D.persona !== 'Paloma') emps = emps.filter(function(g){ return g[0] === filtro; });
   if (!emps.length) { el.innerHTML = ''; return; }
   var mios = T.filter(function(x){ return emps.some(function(g){ return g[0] === x.e; }); });
