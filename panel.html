@@ -888,7 +888,7 @@ body.yo:has(#p-como.f-inmo.on) #lado [data-plg="linea"],body.yo:has(#p-como.f-in
    <div id="ihDet"></div>
    <section class="plg on ini" data-plg="bandeja"><button type="button" class="plg-h"></button><div class="plg-c"><div class="plg-in"><div class="plg-p"><div id="bandeja"></div></div></div></div></section>
    <div class="solo-movil" id="okMovil"></div>
-   <div class="tabs" id="tabs"><button class="on" data-f="todo">Todo</button><button data-f="boafe">BOAFE</button><button data-f="inmo">Inmofalcon</button></div>
+   <div class="tabs" id="tabs"><button class="on" data-f="todo">Todo</button><button data-f="boafe">BOAFE</button></div>
    <section class="plg on ini" data-plg="bloques"><button type="button" class="plg-h"></button><div class="plg-c"><div class="plg-in"><div class="plg-p"><div id="bloques"></div></div></div></div></section>
    <section class="plg on ini" data-plg="hoyB"><button type="button" class="plg-h"></button><div class="plg-c"><div class="plg-in"><div class="plg-p"><div id="hoyB"></div></div></div></div></section>
    <section class="plg on ini" data-plg="cola"><button type="button" class="plg-h"></button><div class="plg-c"><div class="plg-in"><div class="plg-p"><div id="cola"></div></div></div></div></section>
@@ -930,6 +930,16 @@ var K = (P.get('k') || '').replace(/[^A-Za-z0-9_-]/g, '');
 var $ = function(id){ return document.getElementById(id); };
 var PASOS = ['Encargo','Hoja','Demo','Okey','Montaje','Revisión'];
 var lineaToda = false;
+// 28/12/2026 (Sergio: «desayuda más que ayuda» y «pues sí» a quitarla): la parte de Inmofalcon NO se enseña en su panel; lo suyo se le
+// cuenta en la terminal y las citas están en Google Calendar. No se borra nada: con SIN_INMO = false vuelve todo como estaba.
+var SIN_INMO = true;
+function sinInmo(d){
+  if (!SIN_INMO || !d || d.persona === 'Paloma') return d;
+  d.tarjetas = (d.tarjetas || []).filter(function(t){ return t.empresa !== 'inmo'; });
+  d.okeys = (d.okeys || []).filter(function(o){ return o.empresa !== 'inmo'; });
+  d.agenda = null; d.bandeja = null; d.cartera_v = null;
+  return d;
+}
 var D = null, ultimoIV = '', filtro = 'todo', filtroEstado = null, abiertos = {}, vistosEv = null, clave = null;
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function hhmm(t){ return new Date(t*1000).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}); }
@@ -1073,7 +1083,7 @@ function cargar(){
 }
 function refrescar(primera){
   cargar().then(function(d){
-    if (d) { var antes = D; D = d; pintar(antes); }
+    if (d) { var antes = D; D = sinInmo(d); pintar(antes); }
     else if (D) vivo();
   }).catch(function(e){
     if (primera || !D) {
@@ -2607,7 +2617,7 @@ function oficina(){
     if (cv || vs) h += '<details class="ofdet" id="ofDet"' + (ofDetAb ? ' open' : '') + '><summary>🖥 Conversaciones y ventanas abiertas · ' + r.convs + ' · para ver si hay que recapitular y cerrar alguna</summary>' +   // 05/12 (Sergio): plegado
       '<div class="ofz ofz-pc"><div class="ofzh"><h3>Abierto ahora · ordenador y bots</h3><small>cada mesa es una conversación o una ventana</small></div>' + cv + vs + '</div></details>';
   }
-  if (!pal) h += '<div class="ofz ofz-inmo" id="ofzInmo"><div class="ofzh"><h3>Inmofalcon · oficina</h3><small>' + cuenta('inmo') + '</small></div><div class="ofg">' +
+  if (!pal && !SIN_INMO) h += '<div class="ofz ofz-inmo" id="ofzInmo"><div class="ofzh"><h3>Inmofalcon · oficina</h3><small>' + cuenta('inmo') + '</small></div><div class="ofg">' +
     G.filter(function(g){ return g.z === 'inmo'; }).map(ofPuesto).join('') + '</div></div>';
   h += '<div class="ofz ofz-boafe"><div class="ofzh"><h3>BOAFE · estudio</h3><small>' + cuenta('boafe') + '</small></div><div class="ofg">' +
     G.filter(function(g){ return g.z === 'boafe'; }).map(ofPuesto).join('') + '</div>' +
@@ -2666,6 +2676,7 @@ function palomaOrden(){   // 06/12/2026 (Sergio): a Paloma, como en la vista BOA
 }
 function irEmpresa(f, ancla){
   if (D && D.persona === 'Paloma') f = 'boafe';
+  if (SIN_INMO && f === 'inmo') f = 'boafe';
   filtro = f || 'todo'; filtroEstado = null;
   document.querySelectorAll('.tabs button').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-f') === filtro); });
   document.querySelectorAll('.an').forEach(function(x){ x.style.borderColor = ''; });
@@ -2683,7 +2694,7 @@ function empNav(){
   if (!pal) sec = sec.filter(function(s){ return ['hoyB', 'cola', 'equipo'].indexOf(s[0]) < 0; });   // 05/12: esos tres ya están en Inicio
   sec = sec.filter(function(s){ return s[0] === '@agenda' ? !!D.agenda : s[0] === 'cola' ? !!D.cola : s[0] === 'bandeja' ? !!D.bandeja : s[0] === 'equipo' ? !!D.equipo : s[0] === 'cartera' ? !!D.cartera_v : s[0] === 'dineroB' ? !!D.dinero : true; });
   el.innerHTML = '<div class="enav"><button class="evol" data-ini="1">‹ Inicio</button>' + (pal ? '<div class="esw"><button class="on" data-emp="boafe">🎬 BOAFE</button></div>' :
-    '<div class="esw">' + [['inmo','🏠 Inmofalcon'],['boafe','🎬 BOAFE'],['todo','Todo']].map(function(b){ return '<button data-emp="' + b[0] + '" class="' + (filtro === b[0] ? 'on' : '') + '">' + b[1] + '</button>'; }).join('') + '</div>') +
+    '<div class="esw">' + [['inmo','🏠 Inmofalcon'],['boafe','🎬 BOAFE'],['todo','Todo']].filter(function(b){ return !SIN_INMO || b[0] !== 'inmo'; }).map(function(b){ return '<button data-emp="' + b[0] + '" class="' + (filtro === b[0] ? 'on' : '') + '">' + b[1] + '</button>'; }).join('') + '</div>') +
     '</div><div class="esec">' + sec.map(function(s){ return '<button data-sec="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</div>';
 }
 function iniNec(){   // lo que te necesita: okeys, consultas que nos tocan (rojo > 2 h), lo parado nuestro; Paloma: lo que falta de su okey
@@ -2918,7 +2929,7 @@ function iniSergio(el){
   var PZ = T.filter(function(t){ return t.id === 'pizarra:paloma'; })[0];
   if (PZ && (PZ.detalle || []).length) cb += plgHTML('ipiz', '📌 Pizarra de Paloma', '<b>' + PZ.detalle.length + '</b> pendientes', 0, '', '<div class="pzr">' + pizGrupos(PZ) + '</div>');
   cb += plgHTML('cifB', '💶 Piezas, okeys y cobros', 'lo de este mes', 0, '', empBoafe(true)) + '</div>';
-  el.innerHTML = '<div class="c2emp">' + ci + cb + '</div>';
+  el.innerHTML = '<div class="c2emp"' + (SIN_INMO ? ' style="grid-template-columns:1fr"' : '') + '>' + (SIN_INMO ? '' : ci) + cb + '</div>';
   oficina();
   empNav();
   plgBoton();
@@ -3519,6 +3530,7 @@ function hoyB(){
   if (!D || !D.hoy || filtroEstado || filtro === 'boafe' || D.persona === 'Paloma') { el.innerHTML = ''; return; }   // 05/12 23:45 (Sergio): no aporta en BOAFE
   var L = hoyItems(), T = L.filter(function(x){ return x.e !== 'equipo'; });
   var emps = D.persona === 'Paloma' ? [['boafe','BOAFE','#ff7eb3']] : [['boafe','BOAFE','#ff7eb3'], ['inmo','Inmofalcon','#d9b15c']];
+  if (SIN_INMO) emps = emps.filter(function(g){ return g[0] !== 'inmo'; });
   if (filtro !== 'todo' && D.persona !== 'Paloma') emps = emps.filter(function(g){ return g[0] === filtro; });
   if (!emps.length) { el.innerHTML = ''; return; }
   var mios = T.filter(function(x){ return emps.some(function(g){ return g[0] === x.e; }); });
