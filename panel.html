@@ -470,6 +470,10 @@ a{color:inherit}
 .plcita{font-size:12px;border-radius:10px;padding:6px 8px;margin:0 0 5px;background:#ffd16618;color:#ffe2a0}
 .plcita.falta{background:#ffb43d26}
 .plcita small{display:block;color:var(--w);font-weight:700;margin-top:2px}
+.plhs{margin:0 0 8px;padding:0 0 7px;border-bottom:1px solid #ffffff1f}.plhs .pht{font-size:11px;color:var(--d);font-weight:700;margin-bottom:2px}
+.plh{display:flex;align-items:center;gap:6px;font-size:11.5px;line-height:20px;white-space:nowrap}.plh i{flex:none;width:9px;height:9px;border-radius:50%;border:2px solid var(--sc);box-sizing:border-box}
+.plh i.lleno{background:var(--sc)}.plh b{flex:none;font-weight:700}.plh span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--d)}.plh em{flex:none;font-style:normal;font-weight:700;color:var(--sc)}
+.plhf{font-size:11px;color:var(--d);line-height:1.4;margin-top:3px}.pldots i.ph{width:6px;height:6px;border-radius:50%;background:transparent!important;border:1.5px solid var(--sc);box-sizing:border-box;align-self:center}
 .plpie{font-size:11px;color:var(--d);margin:8px 0 0;line-height:1.45}
 .plsave{position:sticky;bottom:70px;z-index:5;display:flex;gap:8px;align-items:center;background:#20242f;border:1px solid #c9ccd8;border-radius:14px;padding:8px 10px;margin:10px 0 0;box-shadow:0 6px 24px #0008}
 .plsave span{flex:1;font-size:13px;font-weight:700}
@@ -3656,6 +3660,15 @@ function plRes(){   // resumen de la cabecera plegada
   var n = plCuenta(L.filter(function(x){ return x.id.slice(0, 10) >= P.hoy; }));
   return (h && h.p.length ? 'hoy ' + h.p.length + ' publicaci' + (h.p.length > 1 ? 'ones' : 'ón') + ' · ' : '') + (n.sin ? '<b>' + n.sin + ' sin hacer</b> esta semana' : 'semana al día');
 }
+// 30/12/2026 (Paloma): las historias, arriba del día y en una línea fina; no cuentan como publicaciones.
+var PL_HT = {programada: 'programada', subida: 'subida', hecha: 'a mano', sin: 'sin hacer'};
+function plHist(d){
+  var S = (d && d.s) || [], F = (d && d.sf) || []; if (!S.length && !F.length) return '';
+  return '<div class="plhs"><div class="pht">Historias' + (S.length ? ' · ' + S.length : '') + '</div>' + S.map(function(x){
+    var e = PL_ST[x.e] || PL_ST.sin, der = x.e === 'hecha' ? 'la sube ' + (x.q || 'alguien') : (x.h ? x.h + ' ' : '') + (x.e === 'programada' && x.h ? '✓' : PL_HT[x.e]);
+    return '<div class="plh" style="--sc:' + e.c + '" title="' + esc(x.cn + ' · ' + x.t + ' · ' + (x.h ? x.h + ' · ' : '') + PL_HT[x.e] + (x.q ? ' · ' + x.q : '')) + '"><i class="' + (x.e === 'subida' ? 'lleno' : '') + '"></i><b>' + esc(x.cn) + '</b><span>' + esc(x.t) + '</span><em>' + esc(der) + '</em></div>'; }).join('') +
+    (F.length ? '<div class="plhf">Sin nada apuntado: ' + esc(F.map(function(x){ return x.cn + (x.q ? ' (' + x.q + ')' : ''); }).join(', ')) + '</div>' : '') + '</div>';
+}
 function planHTML(){
   var P = D && D.semana && D.semana.plan; if (!P) return '';
   if (P.error) return '<div class="plav rojo">Las publicaciones de BOAFE no se han podido montar: ' + esc(P.error) + '</div>';
@@ -3680,14 +3693,14 @@ function planHTML(){
         var dd = M[f], fuera = plD(f).getMonth() !== m0.getMonth(), Lp = dd ? dd.p : [];
         if (!fuera) L = L.concat(Lp);
         fila += '<td class="' + (fuera ? 'fuera' : '') + (f === P.hoy ? ' hoy' : '') + '"><span class="pln">' + plD(f).getDate() + ((citas[f] || []).length ? ' 🎬' : '') + '</span><span class="pldots">' +
-          Lp.map(function(x){ var tl = plTarde(x, f); return '<i' + (tl ? ' class="tl"' : '') + ' style="background:' + (tl ? '#ff5c6c' : PL_ST[plEst(x)].c) + '" title="' + esc(x.cn + ' · ' + (tl ? 'va tarde: tenía que estar hecha' : PL_ST[plEst(x)].t)) + '"></i>'; }).join('') + '</span></td>';
+          Lp.map(function(x){ var tl = plTarde(x, f); return '<i' + (tl ? ' class="tl"' : '') + ' style="background:' + (tl ? '#ff5c6c' : PL_ST[plEst(x)].c) + '" title="' + esc(x.cn + ' · ' + (tl ? 'va tarde: tenía que estar hecha' : PL_ST[plEst(x)].t)) + '"></i>'; }).join('') + ((dd && dd.s) || []).map(function(x){ return '<i class="ph" style="--sc:' + (PL_ST[x.e] || PL_ST.sin).c + '" title="' + esc('Historia · ' + x.cn + ' · ' + PL_HT[x.e]) + '"></i>'; }).join('') + '</span></td>';
         f = plMas(f, 1);
       }
       cuerpo += '<tr data-plsem="' + plMas(f, -7) + '">' + fila + '</tr>';
     }
     h += plLeyenda(L, 'Publicaciones del mes');
     h += '<table class="plmes"><thead><tr>' + PL_DS.map(function(x){ return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>' + cuerpo + '</tbody></table>';
-    h += '<div class="plpie">Toca una semana para verla de cerca.</div>';
+    h += '<div class="plpie">Cuadrado, publicación; circulito, historia. Toca una semana para verla de cerca.</div>';
   } else {
     var lu = plLunes(plRef), dom = plMas(lu, 6), a = plD(lu), b = plD(dom);
     titulo = a.getDate() + (a.getMonth() !== b.getMonth() ? ' ' + PL_MES[a.getMonth()].slice(0, 3) : '') + ' al ' + b.getDate() + ' ' + PL_MES[b.getMonth()].slice(0, 3);
@@ -3699,8 +3712,8 @@ function planHTML(){
       var fj = plMas(lu, j), dj = M[fj], Pj = dj ? dj.p : [], Cj = citas[fj] || [], dt = plD(fj);
       L = L.concat(Pj);
       var nsin = Pj.filter(function(x){ return plEst(x) === 'sin'; }).length;
-      dias += '<div class="pld' + (fj === P.hoy ? ' hoy' : '') + (fj < P.hoy ? ' pas' : '') + (Pj.length || Cj.length ? '' : ' vac') + '"><h6>' + (fj === P.hoy ? 'Hoy · ' : '') + PL_DS[j] + ' ' + dt.getDate() +
-        '<small>' + (Pj.length ? Pj.length + ' publicaci' + (Pj.length > 1 ? 'ones' : 'ón') + (nsin && fj >= P.hoy ? ' · <b' + (fj <= plMas(P.hoy, 2) ? ' class="pltr"' : '') + '>' + nsin + ' sin hacer</b>' : '') : 'nada sale') + '</small></h6>' +
+      dias += '<div class="pld' + (fj === P.hoy ? ' hoy' : '') + (fj < P.hoy ? ' pas' : '') + (Pj.length || Cj.length || ((dj && dj.s) || []).length ? '' : ' vac') + '"><h6>' + (fj === P.hoy ? 'Hoy · ' : '') + PL_DS[j] + ' ' + dt.getDate() +
+        '<small>' + (Pj.length ? Pj.length + ' publicaci' + (Pj.length > 1 ? 'ones' : 'ón') + (nsin && fj >= P.hoy ? ' · <b' + (fj <= plMas(P.hoy, 2) ? ' class="pltr"' : '') + '>' + nsin + ' sin hacer</b>' : '') : ((dj && dj.s) || []).length ? 'solo historias' : 'nada sale') + '</small></h6>' + plHist(dj) +
         Cj.map(function(c){ return '<div class="plcita' + (c.falta ? ' falta' : '') + '">🎬 ' + (c.hora ? esc(c.hora) + ' · ' : '') + '<b>' + esc(c.cn) + '</b> ' + esc(c.que) + (c.falta ? '<small>Falta confirmar: ' + esc(c.falta) + '</small>' : '') + '</div>'; }).join('') +
         Pj.map(function(x){ var e = plEst(x), tl = plTarde(x, fj);
           return '<div class="plpub' + (tl ? ' tarde' : '') + '" style="--cc:' + esc(x.col) + '">' + (tl ? '<span class="pltarde" title="Tocaba tenerla el ' + PL_DS[(j + 5) % 7] + '">⏰</span>' : '') + '<div class="plq"><b>' + esc(x.cn) + (x.q ? ' <span class="plqn" style="--pc:' + ((P.personas || {})[x.q] || '#bbb') + '">' + esc(x.q) + '</span>' : '') + '</b>' + (x.t ? '<small>' + esc(x.t) + '</small>' : '') + '</div>' +
@@ -3708,7 +3721,7 @@ function planHTML(){
     }
     h += plLeyenda(L, 'Publicaciones de la semana');
     h += '<div class="plsemana">' + dias + '</div>';
-    h += '<div class="plpie">Toca el estado de una publicación para cambiarlo: sin hacer → hecha → programada → subida. Cada publicación, hecha 2 días antes (lo del jueves, el martes; lo del domingo, el viernes): si no, sale en rojo. Lo que ya pasó sale como subida; lo que Tere marca en el Notion se ve solo.</div>';
+    h += '<div class="plpie">Historias: azul con ✓, programada; naranja, hecha y hay que subirla a mano; gris, sin hacer; verde, subida. Toca el estado de una publicación para cambiarlo: sin hacer → hecha → programada → subida. Cada publicación, hecha 2 días antes (lo del jueves, el martes; lo del domingo, el viernes): si no, sale en rojo. Lo que ya pasó sale como subida; lo que Tere marca en el Notion se ve solo.</div>';
   }
   var nC = Object.keys(plCambio).length;
   if (nC) h += '<div class="plsave"><span>' + nC + ' cambio' + (nC > 1 ? 's' : '') + ' sin guardar</span><button type="button" class="no" id="plNo">Deshacer</button><button type="button" class="si" id="plSi">Guardar</button></div>';
