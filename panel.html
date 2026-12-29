@@ -868,6 +868,21 @@ body.yo:has(#p-como.f-inmo.on) #lado [data-plg="linea"],body.yo:has(#p-como.f-in
 /* 14/12/2026 «Inmofalcon sencillo» (sí de Sergio): dentro de Inmofalcon, la página nueva (modulos/inmo_sencillo.py) en lugar de la sala de ventas */
 .yo #p-como.f-inmo.isx-on section.plg[data-plg="cartera"]{display:none}
 #ihDet .isx-hoy{margin:-8px 0 18px}#ihDet .isx-hoy .cemp{margin:0}#ihDet .isx-cargando{color:var(--d);font-size:13px;padding:18px 4px}
+/* 30/12/2026 (Sergio): en el ordenador, dentro de BOAFE, el calendario ocupa todo el ancho (los 7 días de una tirada) y la columna de la derecha baja debajo de él */
+@media (min-width:1200px){
+ .wrap:has(#p-como.on.f-boafe){max-width:1900px;grid-auto-flow:row dense;row-gap:0}
+ .wrap:has(#p-como.on.f-boafe)>.principal,.wrap #p-como.on.f-boafe{display:contents}
+ .wrap:has(#p-como.on.f-boafe)>.principal>*{grid-column:1/-1;min-width:0}
+ .wrap #p-como.on.f-boafe>*{grid-column:1;order:2;min-width:0}
+ .wrap #p-como.on.f-boafe>#empNav,.wrap #p-como.on.f-boafe>section[data-plg="semanaB"]{grid-column:1/-1;order:0}
+ .wrap:has(#p-como.on.f-boafe)>.lado{grid-column:2;grid-row:auto/span 40;order:1;position:static;height:0}
+ .f-boafe .plsemana{grid-template-columns:repeat(7,minmax(0,1fr))}
+ .f-boafe .plh b{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}.f-boafe .plh span{flex:1 1000 0}
+ .f-boafe .pld h6{flex-wrap:wrap;gap:0 6px}
+ .f-boafe .plpub{flex-wrap:wrap;gap:5px 6px}.f-boafe .plq{flex:1 1 0}.f-boafe .plpub .plst2{margin-left:auto;padding:2px 9px;font-size:11px}
+ .f-boafe .plpub:not(.tarde) .plq,.f-boafe .plpub.tarde .plq{flex-basis:calc(100% - 30px)}
+ .f-boafe .plq small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+}
 </style></head><body>
 <div class="toast" id="toast"></div>
 <div class="velo" id="velo"></div>
@@ -3716,7 +3731,7 @@ function planHTML(){
         '<small>' + (Pj.length ? Pj.length + ' publicaci' + (Pj.length > 1 ? 'ones' : 'ón') + (nsin && fj >= P.hoy ? ' · <b' + (fj <= plMas(P.hoy, 2) ? ' class="pltr"' : '') + '>' + nsin + ' sin hacer</b>' : '') : ((dj && dj.s) || []).length ? 'solo historias' : 'nada sale') + '</small></h6>' + plHist(dj) +
         Cj.map(function(c){ return '<div class="plcita' + (c.falta ? ' falta' : '') + '">🎬 ' + (c.hora ? esc(c.hora) + ' · ' : '') + '<b>' + esc(c.cn) + '</b> ' + esc(c.que) + (c.falta ? '<small>Falta confirmar: ' + esc(c.falta) + '</small>' : '') + '</div>'; }).join('') +
         Pj.map(function(x){ var e = plEst(x), tl = plTarde(x, fj);
-          return '<div class="plpub' + (tl ? ' tarde' : '') + '" style="--cc:' + esc(x.col) + '">' + (tl ? '<span class="pltarde" title="Tocaba tenerla el ' + PL_DS[(j + 5) % 7] + '">⏰</span>' : '') + '<div class="plq"><b>' + esc(x.cn) + (x.q ? ' <span class="plqn" style="--pc:' + ((P.personas || {})[x.q] || '#bbb') + '">' + esc(x.q) + '</span>' : '') + '</b>' + (x.t ? '<small>' + esc(x.t) + '</small>' : '') + '</div>' +
+          return '<div class="plpub' + (tl ? ' tarde' : '') + '" style="--cc:' + esc(x.col) + '">' + (tl ? '<span class="pltarde" title="Tocaba tenerla el ' + PL_DS[(j + 5) % 7] + '">⏰</span>' : '') + '<div class="plq"><b>' + esc(x.cn) + (x.q ? ' <span class="plqn" style="--pc:' + ((P.personas || {})[x.q] || '#bbb') + '">' + esc(x.q) + '</span>' : '') + '</b>' + (x.t ? '<small title="' + esc(x.t) + '">' + esc(x.t) + '</small>' : '') + '</div>' +
             '<button type="button" class="plst2' + (plCambio[x.id] ? ' cambia' : '') + '" style="--sc:' + PL_ST[e].c + '" data-pk="' + esc(x.id) + '" title="Toca para pasar al siguiente estado">' + PL_ST[e].t + (e === 'programada' && x.via ? '<small style="display:block;font-size:.72em;opacity:.85">' + esc(x.via) + '</small>' : '') + '</button></div>'; }).join('') + '</div>';
     }
     h += plLeyenda(L, 'Publicaciones de la semana');
