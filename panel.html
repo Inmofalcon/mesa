@@ -883,6 +883,12 @@ body.yo:has(#p-como.f-inmo.on) #lado [data-plg="linea"],body.yo:has(#p-como.f-in
  .f-boafe .plpub:not(.tarde) .plq,.f-boafe .plpub.tarde .plq{flex-basis:calc(100% - 30px)}
  .f-boafe .plq small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 }
+/* 30/12/2026 (Sergio: «debería ser igual el ancho del panel de Inmofalcon que el de BOAFE»): mismo ancho; la columna de la derecha, debajo */
+@media (min-width:1200px){
+ .wrap:has(#p-como.on.f-inmo){max-width:1900px}
+ .wrap:has(#p-como.on.f-inmo)>.principal,.wrap:has(#p-como.on.f-inmo)>.lado{grid-column:1/-1;min-width:0}
+ .wrap:has(#p-como.on.f-inmo)>.lado{position:static}
+}
 </style></head><body>
 <div class="toast" id="toast"></div>
 <div class="velo" id="velo"></div>
