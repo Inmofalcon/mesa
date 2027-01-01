@@ -889,7 +889,125 @@ body.yo:has(#p-como.f-inmo.on) #lado [data-plg="linea"],body.yo:has(#p-como.f-in
  .wrap:has(#p-como.on.f-inmo)>.principal,.wrap:has(#p-como.on.f-inmo)>.lado{grid-column:1/-1;min-width:0}
  .wrap:has(#p-como.on.f-inmo)>.lado{position:static}
 }
+/* ===== BOAFE más ligero (01/01/2027) · 1 y 2 ===== */
+.plx{display:none!important}.ab>.plq .plx,.ab>.plst2 .plx,.ab>.plx,.plx.si{display:inline!important}.ab>.plst2 .plx.bl{display:block!important}
+.plq small.plm{cursor:pointer}.plpub:not(.ab) small.plm::after{content:"\A0…";color:var(--d)}
+.pl2 .plpub.ab .plq small{display:block!important;-webkit-line-clamp:none;overflow:visible}
+.pl2 .plt1{cursor:pointer}.plhf.plt1::after{content:" ›"}.ab>.plt1::after{content:" ▴"!important}
+.plsemana>.pld{display:flex;flex-direction:column}.plsemana>.pld>.plpub{order:2;flex-shrink:0}.plsemana>.pld>.plpub.tarde{order:1}
+.pld.pas .plpub:not(.ab) .plq small{display:block!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pld.pas .plpub.st-subida:not(.ab){flex-wrap:nowrap!important}.pld.pas .plpub.st-subida:not(.ab)>.plq{flex:1 1 0!important}
+.pld.pas .plpub.st-subida:not(.ab)>.plst2{border:0;padding:2px 4px!important;font-size:14px!important}
+.wrap:has(#p-como.on.f-boafe) .linea .ev{cursor:pointer}.wrap:has(#p-como.on.f-boafe) .linea .ev:not(.ab)>span:last-child{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:700px){
+ .plsemana:has(>.pld.hoy)>.pld.todo:not(.ab)>:not(h6){display:none}.pld.todo>h6{cursor:pointer}.plsemana:has(>.pld.hoy)>.pld.todo:not(.ab)>h6{margin:0}
+ .plsemana:has(>.pld.hoy)>.pld.todo:not(.ab)>h6 small::after{content:" · todo subido ✓ ›";color:var(--ok);font-weight:700}
+ .plbar{gap:6px;flex-wrap:nowrap}.plsw2 button{padding:6px 9px}.plnav{gap:3px}.plnav b{min-width:0;font-size:12.5px;white-space:nowrap}.plnav button{width:26px}.plhoyb{padding:0 9px}
+}
+/* ===== solo el 2 ===== */
+.e2 .plhoy3{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 12px}
+.e2 .plhoy3>div{flex:1 1 200px;min-width:0;border-radius:14px;padding:9px 13px;background:color-mix(in srgb,var(--sc) 13%,transparent);border:1px solid color-mix(in srgb,var(--sc) 45%,transparent);cursor:pointer}
+.e2 .plhoy3 b{font-size:19px;color:var(--sc);margin-right:5px}.e2 .plhoy3 span{font-size:13.5px;font-weight:700}.e2 .plhoy3 small{display:block;font-size:12px;color:var(--t);opacity:.85;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.e2 .plq b img{width:20px;height:20px;border-radius:50%;object-fit:cover;vertical-align:-5px;margin-right:6px}.e2 [data-ficha]{cursor:pointer}
+.e2 .pld{padding:10px}.e2 .plsemana{gap:10px}.e2 .pld.hoy h6{font-size:17px}.e2 .pld.pas{background:transparent}
+.e2 .pld.pas .plpub.st-subida:not(.ab){background:transparent;border-left:0;padding:3px 0;margin:0 0 2px;gap:4px}
+.e2 .pld.pas .plpub.st-subida:not(.ab) .plqn{display:none}
+@media (max-width:700px){.e2 .plhoy3{gap:6px;margin-bottom:8px}.e2 .plhoy3>div{flex:1 1 40%;padding:6px 10px}.e2 .plhoy3>div:first-child{flex-basis:100%}.e2 .plhoy3 b{font-size:17px}.e2 .plhoy3 span{font-size:12.5px}.e2 .plsemana{gap:6px}.e2 .pld.todo:not(.ab){padding:6px 10px}}
+@media (min-width:1200px){.f-boafe .e2 .plsemana{grid-template-columns:var(--cols)}}
+/* historias: su propio bloque, morado */
+.plhs2{order:0;background:#b48cff14;border:1px solid #b48cff3d;border-radius:12px;padding:7px 8px;margin:0 0 9px}
+.plhs2 .pht2{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:#d3bdff}.plhs2 .pht2 small{font-weight:700;font-size:11.5px;color:var(--ok);margin-left:auto;white-space:nowrap}
+.plhs2 .plt1{cursor:pointer}.plhs2 .plt1::after,.plf>.plt1::after,.plpie.plt1::after{content:"›";color:var(--d);font-weight:700;margin-left:2px}.plhs2.ab>.plt1::after{content:"▴"!important}
+.plhs2.pleg{padding:5px 8px}.plhs2.pleg:not(.ab)>:not(.pht2){display:none}
+.plhl{display:flex;align-items:center;gap:7px;padding:5px 0 0;margin-top:5px;border-top:1px solid #b48cff26;cursor:pointer;min-width:0}
+.plhl .plhq{flex:1;min-width:0}.plhl b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.plhl b img,.plfi b img{width:16px;height:16px;border-radius:50%;object-fit:cover;vertical-align:-3px;margin-right:5px}
+.plhl span{display:block;font-size:11.5px;color:#d7d9e2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.plhl em{flex:none;font-style:normal;font-size:12px;font-weight:800;color:var(--sc);white-space:nowrap}
+.plmi{flex:none;width:30px;height:42px;border-radius:7px;object-fit:cover;background:#ffffff14}.plpub>.plmi{width:36px;height:50px}
+.plpt{order:1;font-size:12px;font-weight:800;color:var(--d);margin:0 0 5px}.e2 .plsemana>.pld>.plpt{order:0}
+.plhs2 .pht2 span{white-space:nowrap}.plmv{display:none}
+@media (max-width:700px){.plmv{display:inline}}
+@media (min-width:701px){.plhs2.pleg .pht2{flex-wrap:wrap;gap:0 6px;position:relative;padding-right:10px}.plhs2.pleg .pht2 small{margin:0;flex:1 0 100%;padding-left:24px}.plhs2.pleg>.plt1::after{position:absolute;right:0;top:8px}
+ .plhl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 7px}.plhl>.plmi{grid-row:1/3}.plhl>.plhq,.plhl>em{grid-column:2}.plhl>em{text-align:right;font-size:11.5px}
+ .e2 .pld:not(.pas) .plpub:not(.ab){display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 8px;align-items:start}.e2 .pld:not(.pas) .plpub:not(.ab)>.plmi{grid-column:1;grid-row:1/3}.e2 .pld:not(.pas) .plpub:not(.ab)>.pltarde{grid-column:1;grid-row:1}.e2 .pld:not(.pas) .plpub:not(.ab)>.plq{grid-column:2}.e2 .pld:not(.pas) .plpub:not(.ab)>.plst2{grid-column:2;justify-self:end;margin-top:3px}}
+.wrap:has(#p-como.on.f-boafe) .linea .ev{align-items:flex-start}
+@media (max-width:700px){.wrap .cf2 .cfkp>div{display:block;padding:8px 9px;min-width:0}.wrap .plpg{grid-template-columns:1fr 1fr}.plf>.plft b{white-space:nowrap}#p-como.f-boafe .cinta .rio:not(:has(.caja-q)){min-height:0;padding-bottom:8px}#p-como.f-boafe .cinta .rio:not(:has(.caja-q)) *{min-height:0;height:auto}}
+/* la ficha al tocar: poca letra */
+.plfi{order:9;flex:1 1 100%;display:flex;gap:9px;margin:4px 0 6px;padding:8px;border-radius:12px;background:#0000003d;cursor:default;min-width:0}
+.plfi>img,.plfi>.plsi{flex:none;width:64px;height:96px;border-radius:9px;object-fit:cover;background:#ffffff10}.plfi>.plsi{display:grid;place-items:center;align-content:center;gap:4px;font-size:9.5px;color:var(--d)}.plsi img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.plfi>div:last-child{flex:1;min-width:0}.plfi .pltt{font-size:13px;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25}
+.plfi .ples{font-size:12px;font-weight:700;color:var(--sc);margin:3px 0 6px}
+.plfi a.plbt,.plfi .plfa{display:inline-block;border-radius:9px;padding:5px 9px;font-size:12px;font-weight:800;text-decoration:none}.plfi a.plbt{background:#fff;color:#0d0f15}.plfi .plfa{background:#ffb43d22;color:#ffd08a;padding:4px 8px}
+.plfi .plvt{display:block;background:none;border:0;padding:5px 0 0;color:var(--d);font:inherit;font-size:11.5px;text-decoration:underline;cursor:pointer}.plfi .pltx{display:none;font-size:12px;line-height:1.45;color:#d7d9e2;white-space:pre-line;overflow-wrap:anywhere;margin-top:5px}.plfi.tx .pltx{display:block}
+.plpub.ab{flex-wrap:wrap}.wrap .pl2 .plpub.ab .plq small,.wrap .pl2 .plpub.ab>.plmi,.plhl.ab>.plmi,.plhl.ab .plhq span{display:none!important}.plfi{flex-wrap:wrap}.plfi>div:last-child{flex:1 1 104px!important}
+.pld.mal{border-color:#ff4f6299!important;background:#ff4f6212!important}.pld h6 small .plmal{color:#ff8a96;font-weight:800}
+.pld.pas.mal .plpub:not(.st-subida){background:#ff4f621f;border-left-color:#ff4f62}
+/* bloques de abajo */
+.plf{border:1px solid var(--l);border-radius:14px;margin:0 0 8px;background:#ffffff06}.plf>.plft{display:flex;align-items:center;gap:8px;padding:11px 13px;font-size:13.5px;font-weight:700;cursor:pointer}.plf>.plft b{margin-left:auto;font-size:15px}.plf:not(.ab)>.plfc{display:none}.plf>.plfc{padding:0 10px 10px}.plf.ab>.plt1::after{content:"▴"!important}
+.plf.sua{border:0;background:none;margin:0 0 4px}.plf.sua>.plft{padding:3px 0;font-size:12px;color:var(--d);font-weight:600}.plf.sua>.plfc{padding:0}
+.plfc .fdimp{margin:0;border:0;padding:0;background:none}.plfc .fdimp>h3{display:none}.plfc .fdgh{margin-top:0}
+.plbr{height:9px;border-radius:6px;background:#ffffff14;overflow:hidden;margin:9px 0 11px}.plbr i{display:block;height:100%;background:var(--ok);border-radius:6px}
+.plpg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:7px}.plpg>div{display:flex;align-items:center;gap:8px;background:#ffffff0a;border:1px solid var(--pc,var(--l));border-radius:12px;padding:7px 9px;cursor:pointer;min-width:0}.plpg img,.plpg i.ini{width:28px;height:28px;border-radius:50%;object-fit:cover;background:#fff;flex:none}
+.plpg b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.plpg small{display:block;font-size:11.5px;color:var(--pt,var(--d));font-weight:700;white-space:nowrap}
+.pl7{display:flex;gap:3px;margin-bottom:4px}.pl7 i{flex:1;max-width:17px;height:17px;border-radius:5px;background:#ffffff0d;font-style:normal;font-size:9.5px;font-weight:800;display:grid;place-items:center;color:#ffffff55}.pl7 i.si{color:#0d0f15}.pl7 i.no{background:transparent;border:1.5px dashed #ff8a96;color:#ff8a96;box-sizing:border-box}
+.cf2 .cff:not(.on) .plx{display:none!important}.cf2 .cff.on .plx{display:inline!important}.cf2 .cff:not(.on) .cfgr small:not(.cfam){display:none}.cf2 .cff{padding:8px 12px}.cf2 .cfkp>div{padding:7px 12px;display:flex;align-items:center;gap:8px}.cf2 .cfkp b{font-size:18px;white-space:nowrap}
+.wrap:has(#p-como.on.f-boafe) .tj{padding:9px 12px}.tj img.avl{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none;background:#fff}
+#p-como.f-boafe .cinta .caja-q>div:not(.barra-q){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#p-como.f-boafe .cinta .caja-q.ab>div,#p-como.f-boafe .cinta .caja-q.ab b{white-space:normal}
+@media (min-width:701px){#p-como.f-boafe .cinta:not(:has(.rio .caja-q)) .rio{flex:0 0 150px}#p-como.f-boafe .cinta:not(:has(.rio .caja-q)) .maq{flex:1;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}#p-como.f-boafe .cinta:not(:has(.rio .caja-q)) .maq>.zt{flex:1 0 100%;margin:0}#p-como.f-boafe .cinta:not(:has(.rio .caja-q)) .maq>.caja-q{flex:1 1 190px;max-width:260px}}
+#p-como.f-boafe .cola>.bh{display:none}
+.wrap:has(#p-como.on.f-boafe) .linea:not(.ab) .ev.obf{display:none}.wrap:has(#p-como.on.f-boafe) .linea .ev.oculto:not(.obf){display:flex}.plin{display:none}.wrap:has(#p-como.on.f-boafe) .linea .plin{display:block}.wrap:has(#p-como.on.f-boafe) .linea #lineaMas{display:none}
+.wrap:has(#p-como.on.f-boafe) #ord:not(:focus){height:44px;min-height:0}
+.plsec>.plse{display:flex;justify-content:space-between;cursor:pointer;border:1px solid var(--l);border-radius:11px;padding:10px 12px;margin:8px 0;color:var(--t)}.plsec>.plse::after{content:"›"}.plsec.ab>.plse::after{content:"▴"}.plsec:not(.ab)>:not(.plse){display:none}
+#p-como.f-boafe[data-est="2"] .an{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 6px;border-radius:12px}#p-como.f-boafe[data-est="2"] .an svg{display:none}
+#p-como.f-boafe[data-est="2"] .an b{margin:0;height:auto;font-size:15px}
 </style></head><body>
+/* ===== BOAFE versión 3 (01/01/2027, Sergio: «muchísima info, mucha letra») · va encima de la 2 · lo tocado (.ab) se ve como en la 2 ===== */
+.pl2 .plhoy3 small{display:none!important}.pl2 .plhoy3>div{display:flex!important;align-items:center;gap:8px;justify-content:center;padding:9px 8px!important}
+.pl2 .plpt,.pl2 .pld>h6 .plmv{display:none!important}
+.pl2 .plcita{font-size:0!important;padding:1px 2px!important;background:none!important;border:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pl2 .plcita b{font-size:11.5px!important;font-weight:600;color:#d9b65c!important}.pl2 .plcita b::before{content:"🎬 "}
+/* publicaciones: una línea */
+.pl2 .plpub:not(.ab){display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:8px;padding:8px 9px!important;min-height:0!important;position:relative}
+.pl2 .plpub:not(.ab) .plmi,.pl2 .plpub:not(.ab) .plqn,.pl2 .plpub:not(.ab) .pltarde{display:none!important}
+.pl2 .plpub:not(.ab) .plq{flex:1 1 0!important;min-width:0;padding:0!important;margin:0!important}
+.pl2 .plpub:not(.ab) .plq b{display:flex!important;align-items:center;gap:7px;white-space:nowrap;overflow:hidden;margin:0!important}
+.pl2 .plpub:not(.ab) .plq b>span:first-of-type{overflow:hidden;text-overflow:ellipsis}
+.pl2 .plpub:not(.ab) .plq b img{width:22px!important;height:22px!important;margin:0!important;flex-shrink:0}
+.pl2 .plpub:not(.ab) .plq small{display:none!important}
+.pl2 .pld.hoy .plpub:not(.ab) .plq small{display:block!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;padding-left:29px;opacity:.62;font-size:11px!important;-webkit-line-clamp:none!important}
+.pl2 .plpub:not(.ab)>.plst2{border:0!important;background:none!important;padding:0!important;margin:0!important;flex:0 0 auto!important;width:auto!important;font-size:12px!important;align-self:center!important}
+/* días pasados: solo logos */
+.pl2 .pld.pas:not(:has(.plpub.ab)){display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-content:flex-start;gap:8px}
+.pl2 .pld.pas:not(:has(.plpub.ab))>h6,.pl2 .pld.pas:not(:has(.plpub.ab))>.plhs2,.pl2 .pld.pas:not(:has(.plpub.ab))>.plcita{flex:0 0 100%;box-sizing:border-box;margin:0!important}
+.pl2 .pld.pas:not(:has(.plpub.ab))>.plpub.st-subida{padding:0!important;border:0!important;background:none!important;box-shadow:none!important;flex:0 0 32px!important;width:32px;height:32px;margin:0!important;overflow:visible}
+.pl2 .pld.pas:not(:has(.plpub.ab))>.plpub.st-subida .plq b img{width:32px!important;height:32px!important}
+.pl2 .pld.pas:not(:has(.plpub.ab))>.plpub.st-subida .plq b span{display:none!important}
+.pl2 .pld.pas:not(:has(.plpub.ab))>.plpub.st-subida .plq b:not(:has(img))::before{content:"B";width:32px;height:32px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-weight:800;font-size:14px;flex-shrink:0}
+.pl2 .pld.pas:not(:has(.plpub.ab))>.plpub.st-subida .plq small{display:none!important}
+.pl2 .pld.pas:not(:has(.plpub.ab))>.plpub.st-subida>.plst2{position:absolute;right:-4px;bottom:-4px;width:15px!important;height:15px;border-radius:50%;background:#1fbf75!important;color:#fff!important;font-size:9px!important;display:grid!important;place-items:center;line-height:1}
+/* historias: logos con su hora; al tocar, como en la 2 */
+.pl2 .plhs2:not(.ab):not(:has(.plhl.ab)){display:flex!important;flex-wrap:wrap;gap:7px;padding:8px 9px!important}
+.pl2 .plhs2:not(.ab):not(:has(.plhl.ab))>.pht2{flex:0 0 100%;margin:0!important;padding:0!important;border:0!important;font-size:11px!important;display:flex;align-items:center;gap:5px}
+.pl2 .plhs2:not(.ab):not(:has(.plhl.ab))>.pht2 small{display:none!important}
+.pl2 .plhs2.pleg:not(.ab)>.pht2::after{content:"✓"!important;color:var(--ok)!important;margin-left:auto!important}
+.pl2 .pld:not(.pas) .plhs2:not(.ab):not(:has(.plhl.ab))>.plhl{display:flex!important;flex-direction:column;align-items:center;gap:3px;padding:0!important;border:0!important;margin:0!important;width:38px;min-height:0!important;background:none!important}
+.pl2 .pld:not(.pas) .plhs2:not(.ab):not(:has(.plhl.ab))>.plhl .plmi,.pl2 .pld:not(.pas) .plhs2:not(.ab):not(:has(.plhl.ab))>.plhl .plhq>span{display:none!important}
+.pl2 .pld:not(.pas) .plhs2:not(.ab):not(:has(.plhl.ab))>.plhl .plhq{flex:none!important;padding:0!important;margin:0!important;width:30px}
+.pl2 .pld:not(.pas) .plhs2:not(.ab):not(:has(.plhl.ab))>.plhl b{font-size:0!important;display:block!important;margin:0!important;line-height:0}
+.pl2 .pld:not(.pas) .plhs2:not(.ab):not(:has(.plhl.ab))>.plhl b img{width:30px!important;height:30px!important;margin:0!important;box-shadow:0 0 0 2px var(--sc)}
+.pl2 .pld:not(.pas) .plhs2:not(.ab):not(:has(.plhl.ab))>.plhl em{font-size:10px!important;margin:0!important;white-space:nowrap;position:static!important}
+.pl2 .plhs2:not(.ab):not(:has(.plhl.ab))>[data-abre^=f]:not(.ab){display:none!important}
+/* ===== bloques de abajo (Sergio 01/01: «todo el panel, no solo la agenda») ===== */
+.wrap:has(#p-como.on.f-boafe) .tj .sub,.wrap:has(#p-como.on.f-boafe) .tj .hora,.wrap:has(#p-como.on.f-boafe) .tj .reloj{display:none!important}
+.wrap:has(#p-como.on.f-boafe) .tj{padding:10px 12px!important;align-items:center!important;min-height:0!important}.wrap:has(#p-como.on.f-boafe) .tj .avl{width:32px!important;height:32px!important}.wrap:has(#p-como.on.f-boafe) .tj .tt{margin:0!important;align-items:center!important}
+#bloques .bh,#cola .bh,#cola .plf.sua{display:none!important}
+#clientesB .cfkp,#clientesB .cfley,#clientesB .cfcab{display:none!important}
+#clientesB .cff:not(.ab):not(.on):not(.abierta) .cfp7 small,#clientesB .cff:not(.ab):not(.on):not(.abierta) .cfgr small{display:none!important}
+#clientesB .cff{padding-top:10px!important;padding-bottom:10px!important}
+#dineroB .fdci>p,#dineroB .fdtl{display:none!important}
+#cola .hechos:has(.qr),#cola .rio:has(.qr){display:none!important}#cola .cinta:has(.hechos .qr):has(.rio .qr){display:block!important}
+/* Inmofalcon: fuera de cada día lo que hago solo (sigue en «Lo que hago solo todos los días») · Inicio: una línea por suceso */
+.pantalla.f-inmo .ixa-a:not(:has(.ixa-mal)),.pantalla.f-inmo .ixa-a p:not(.ixa-mal){display:none!important}
+#linea .ev:not(.ab)>span:last-child{display:-webkit-box!important;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+
 <div class="toast" id="toast"></div>
 <div class="velo" id="velo"></div>
 <div class="det" id="det"><div class="agarre"></div><h3 id="dh"></h3><div class="q" id="dq"></div><div id="dlp"></div><div id="dp"></div><div style="margin-top:12px" id="db"></div></div>
@@ -1159,7 +1277,8 @@ function tarjeta(t, i){
       (t.espera ? np + ' de ' + np + ' · 100 % · <b>falta el okey de ' + esc(t.espera) + '</b>' : np + ' de ' + np + ' · <b>terminado</b> · 100 %');
   }
   var desde = t.desde ? (t.espera && String(t.id||'').indexOf('bv:') === 0 ? (t.espera === 'Sergio' ? 'versión hecha ' : 'enviado a ' + esc(t.espera) + ' ') + cuando(t.desde) : t.espera ? 'esperando a ' + esc(t.espera) + ' desde ' + cuando(t.desde) + ' · ' + hace(t.desde) : t.estado === 'rojo' ? 'parado desde ' + cuando(t.desde) + ' · ' + hace(t.desde) : (t.estado === 'mueve' ? 'desde ' + cuando(t.desde) : cuando(t.desde))) : '';
-  return '<div class="tj ' + esc(t.estado) + (t.espera ? ' espera' : '') + '" style="animation-delay:' + (i*40) + 'ms" data-id="' + esc(t.id) + '"><div class="av"><div class="c"></div><div class="b" style="background:' + esc(t.color || '#5b8cff') + '"></div></div>' +
+  var cnT = t.empresa === 'boafe' ? Object.keys((D.clientes || {}).logos || {}).filter(function(n){ return plNm(t.titulo).indexOf(plNm(n)) === 0; })[0] : '';
+  return '<div class="tj ' + esc(t.estado) + (t.espera ? ' espera' : '') + '" style="animation-delay:' + (i*40) + 'ms" data-id="' + esc(t.id) + '">' + (cnT ? '<img class="avl" alt="" src="' + esc(plLg(cnT)) + '">' : '<div class="av"><div class="c"></div><div class="b" style="background:' + esc(t.color || '#5b8cff') + '"></div></div>') +
     '<div class="cuerpo"><div class="tt"><b>' + esc(t.titulo) + '</b><span class="chip c-' + esc(t.chip_tipo || 'd') + '">' + esc(t.chip) + '</span></div>' +
     '<div class="sub">' + (t.pasos && !esVid ? esc(t.quien) + ' · ' : '') + esc(t.sub) + '</div>' + (t.aviso ? '<div class="avisov">' + esc(t.aviso) + '</div>' : '') + ps + relojHTML(t) +
     ((t.ventana || t.pc_id) && t.puede_cerrar ? '<div style="margin:8px 0 2px"><span class="btn si" style="display:inline-block;padding:6px 12px;font-size:13px">' +   // 04/12 01:20 Sergio: el botón, A LA VISTA (antes solo en el detalle)
@@ -1325,10 +1444,11 @@ function abreOk(id){
 function linea(antes){
   var vist = {}; (antes && antes.linea || []).forEach(function(e){ vist[e.t + e.texto] = 1; });
   var nuevos = [], LL = D.linea || [];
-  $('linea').innerHTML = (LL.map(function(e, i){
+  var nB = 0, nI = 0;
+  $('linea').innerHTML = (LL.map(function(e, i){ var ob = plInt(e) || nB >= 6; if (ob) nI++; else nB++;
     var n = antes && !vist[e.t + e.texto]; if (n) nuevos.push(e);
-    return '<div class="ev' + (n ? ' nuevo' : '') + (i >= 6 && !lineaToda ? ' oculto' : '') + '" style="--ev:' + esc(e.color) + '"><span class="h">' + esc(cuando(e.t)) + '</span><span><b>' + esc(e.quien) + '</b> · ' + esc(e.texto) + '</span></div>';
-  }).join('') + (LL.length > 6 && !lineaToda ? '<button class="mas" id="lineaMas" style="margin-top:6px">Ver las ' + (LL.length - 6) + ' anteriores</button>' : '')) ||
+    return '<div class="ev' + (n ? ' nuevo' : '') + (i >= 6 && !lineaToda ? ' oculto' : '') + (ob ? ' obf' : '') + '" style="--ev:' + esc(e.color) + '"><span class="h">' + esc(cuando(e.t)) + '</span><span><b>' + esc(e.quien) + '</b> · ' + esc(e.texto) + '</span></div>';
+  }).join('') + (LL.length > 6 && !lineaToda ? '<button class="mas" id="lineaMas" style="margin-top:6px">Ver las ' + (LL.length - 6) + ' anteriores</button>' : '') + (nI ? '<button class="mas plin" data-t="Ver todo (' + nI + ' más)" style="margin-top:6px">' + ($('linea').classList.contains('ab') ? 'Ocultar lo interno' : 'Ver todo (' + nI + ' más)') + '</button>' : '')) ||
     '<div class="vacio">Hoy todavía no ha pasado nada.</div>';
   if (nuevos.length) toast('✨ <b>' + esc(nuevos[0].quien) + '</b> · ' + esc(nuevos[0].texto.slice(0, 90)));
 }
@@ -1589,7 +1709,7 @@ function colaB(){
   }).join('') + '</div></div>';
   var h = '<div class="cola"><div class="bh"><span class="pt" style="background:var(--ok)"></span><h2>🚦 La cola</h2><small>' +
     A.length + ' en marcha · ' + E.length + ' esperando' + (AY.length ? ' · ' + AY.length + ' con ayudante' : '') + '</small></div>' +
-    '<p class="qi">Lo pesado (los vídeos del taller, sacar vídeos, recortar personas) va con turno para que el portátil no se ahogue. Aquí ves qué está cargando el ordenador ahora, qué espera y para quién.</p>' +
+    plfA('qi', 'ⓘ Cómo funciona', '').replace('plf', 'plf sua') + '<p class="qi">Lo pesado (los vídeos del taller, sacar vídeos, recortar personas) va con turno para que el portátil no se ahogue. Aquí ves qué está cargando el ordenador ahora, qué espera y para quién.</p><p class="qpie">⚡ corto: pasa delante de los largos · en rojo: más de 15 min esperando</p></div></div>' +
     (Q.carga && Q.carga.pausados ? '<p class="qi" style="color:var(--w)">🫁 El portátil iba muy cargado: he dejado ' + Q.carga.pausados + (Q.carga.pausados > 1 ? ' cosas' : ' cosa') + ' en pausa un momento. Sigue solo en cuanto baje; no tienes que hacer nada.</p>' : '') +
     ((Q.sueltos || []).length ? '<p class="qi">🖥 Fuera de turno, lanzado desde una conversación del ordenador: ' + esc(Q.sueltos.join(', ')) + '</p>' : '') + ayH +
     '<div class="cinta">' +
@@ -1598,8 +1718,8 @@ function colaB(){
       '<div class="maq' + (A.length ? '' : ' libre') + '"><div class="zt"><i></i>En el portátil</div>' + (maq || '<p class="qr">Libre</p>') + '</div>' +
       '<div class="rio"><div class="zt">← Esperando turno</div><div class="cajas">' + (cajas || '<p class="qr">Nada esperando</p>') + '</div><div class="banda"></div></div>' +
     '</div>' +
-    '<p class="qpie">⚡ corto: pasa delante de los largos · en rojo: más de 15 min esperando' + (mueve && E.length > 1 ? ' · arrastra las cajas para cambiar el orden' : '') +
-      (grafVa && E.some(function(j){ return j.tipo !== 'corto'; }) ? ' · los largos esperan a que acabe el recorte' : '') + '</p></div>';
+    '<p class="qpie">' + (mueve && E.length > 1 ? 'Arrastra las cajas para cambiar el orden' : '') +
+      (grafVa && E.some(function(j){ return j.tipo !== 'corto'; }) ? ' Los largos esperan a que acabe el recorte' : '') + '</p></div>';
   // las cajas se desplazan a su sitio nuevo (cinta -> portátil -> terminados) en vez de saltar
   var antes = {};
   [].forEach.call(el.querySelectorAll('[data-q]'), function(n){ antes[n.getAttribute('data-q')] = n.getBoundingClientRect(); });
@@ -1967,10 +2087,10 @@ function cfDatos(){   // por cliente: estados del mes, próximos 7 días y la pr
   var P = ((D.semana || {}).plan) || {}, hoy = cfLoc(new Date()), mes = hoy.slice(0, 7), h7 = new Date(); h7.setDate(h7.getDate() + 6); h7 = cfLoc(h7);
   var R = {};
   (P.dias || []).forEach(function(d){ (d.p || []).forEach(function(x){
-    var r = R[x.cn] || (R[x.cn] = {cn: x.cn, col: x.col, q: x.q, mes: {sin: 0, hecha: 0, programada: 0, subida: 0}, n7: 0, l7: 0, prox: ''});
+    var r = R[x.cn] || (R[x.cn] = {cn: x.cn, col: x.col, q: x.q, mes: {sin: 0, hecha: 0, programada: 0, subida: 0}, n7: 0, l7: 0, prox: '', d7: {}});
     var e = 'sin'; try { e = plEst(x); } catch (er) { e = x.e; } if (!PL_ST[e]) e = 'sin';
     if (d.f.slice(0, 7) === mes) r.mes[e]++;
-    if (d.f >= hoy && d.f <= h7) { r.n7++; if (e !== 'sin') r.l7++; else if (!r.prox) r.prox = d.f; }
+    if (d.f >= hoy && d.f <= h7) { r.n7++; if (r.d7[d.f] !== 'sin') r.d7[d.f] = e; if (e !== 'sin') r.l7++; else if (!r.prox) r.prox = d.f; }
   }); });
   return {R: R, citas: P.citas || [], hoy: hoy};
 }
@@ -2002,8 +2122,8 @@ function clientesB(){
       (LG[n] ? '<img class="cflg" src="' + LG[n] + '" alt="">' : '<span class="cflg cfin">' + esc(n.slice(0, 1)) + '</span>') + '<div><b>' + esc(n) + '</b>' + (c.q ? '<span class="cftag" style="background:' + (c.q === 'Tere' ? '#5ec8e5' : '#ff8fc7') + '">' + esc(c.q) + '</span>' : '') +
       (av.length ? '<div>' + av.map(function(a){ return '<span class="cfic ' + a[0] + '">' + a[1] + '</span>'; }).join('') + '</div>' : '') + '</div></div>' +
       '<div class="cfmes"><div class="cfbar">' + ['subida', 'programada', 'hecha'].map(function(s){ return '<i style="width:' + (tot ? 100 * m[s] / tot : 0) + '%;background:' + CF_ST[s] + '"></i>'; }).join('') + '</div>' +
-      '<div class="cfbt"><b>' + m.subida + '</b> de ' + tot + ' subidas' + (obj ? ' · contrato: ' + obj.obj + ' al mes' + (tot > obj.obj ? ' · <span class="cfam">el calendario tiene ' + (tot - obj.obj) + ' más</span>' : '') : '') + '</div></div>' +
-      '<div class="cfp7 ' + (c.n7 && !c.l7 ? 'r' : c.l7 === c.n7 ? 'v' : '') + '">' + (c.n7 ? c.l7 + ' de ' + c.n7 + ' listas' : 'nada en 7 días') + '<small>' + (c.prox ? 'la 1.ª sin hacer: ' + cfDia(c.prox) : c.n7 ? 'todo listo' : '') + '</small></div>' +
+      '<div class="cfbt"><b>' + m.subida + '</b> de ' + tot + ' subidas' + (obj ? '<span class="plx"> · contrato: ' + obj.obj + ' al mes' + (tot > obj.obj ? ' · <span class="cfam">el calendario tiene ' + (tot - obj.obj) + ' más</span>' : '') + '</span>' : '') + '</div></div>' +
+      '<div class="cfp7 ' + (c.n7 && !c.l7 ? 'r' : c.l7 === c.n7 ? 'v' : '') + '">' + pl7(c, hoy) + (c.n7 ? c.l7 + ' de ' + c.n7 + ' listas' : 'nada en 7 días') + '<small>' + (c.prox === hoy ? 'falta la de hoy' : c.prox ? 'falta la del ' + cfDia(c.prox) : c.n7 ? '7 días cubiertos, todo listo' : '') + '</small></div>' +
       '<div class="cfgr">' + grab + '</div><div class="cfdet">' + det + '</div></div>'};
   }).sort(function(a, b){ return b.u - a.u; });
   var otros = X.items.filter(function(x){ return !R[x.nombre]; }), grp = function(g){ return otros.filter(function(x){ return x.grupo === g; }).map(function(x){ return esc(x.nombre); }); };
@@ -2016,7 +2136,7 @@ function clientesB(){
     '<div class="' + (nPap ? 'w' : 'v') + '"><b>' + nPap + '</b><span>papeles por resolver (contratos, SEPA)</span></div></div>' +
     '<div class="cfley"><span><i style="background:#35d88f"></i>subida</span><span><i style="background:#5b8cff"></i>programada</span><span><i style="background:#ffb43d"></i>hecha</span><span><i style="background:#ffffff22"></i>sin hacer</span><span class="cfley2">lo más urgente arriba · toca un cliente para ver más</span></div>' +
     '<div class="cfcab"><div>Cliente</div><div>' + esc(k.mes || 'Este mes') + '</div><div>Próx. 7 días</div><div>Grabación</div></div>' +
-    filas.map(function(f){ return f.h; }).join('') + (o.length ? '<div class="cfotros">' + o.join(' · ') + '</div>' : '') + '</div>';
+    filas.map(function(f){ return f.h; }).join('') + (o.length ? plfA('otros', 'Otros ' + otros.length + ' clientes y propuestas', '').replace('plf', 'plf sua') + '<div class="cfotros" style="margin-top:2px">' + o.join(' · ') + '</div></div></div>' : '') + '</div>';
 }
 document.addEventListener('click', function(ev){   // 06/12 (Sergio): los tres botones de BOAFE, por el mismo camino que «Guardar» del calendario
   var b = ev.target.closest('[data-cfidea],[data-cfgrab],[data-cfgok],[data-fdcob]'); if (!b) return;
@@ -2083,7 +2203,7 @@ function clbAbre(id){
       (d.m === 'n' ? 'sin dato' + (d.v ? ' · ' + esc(d.v) : '') : esc(d.v)) + (d.f ? '<small>' + esc(d.f) + '</small>' : '') + '</div>' +
       (d.m === 'n' ? '<button class="clbap" data-clap="' + esc(x.nombre + '|' + d.k) + '">apuntar</button>' : '') + '</div>'; }).join('') +
     (x.ruta ? '<p class="nota" style="margin-top:8px">Archivo: ' + esc(x.ruta) + '</p>' : '');
-  $('dp').innerHTML = p;
+  $('dp').innerHTML = p; plPliega();
   $('db').innerHTML = '<button class="btn no" id="cerrar">Cerrar</button>';
   $('det').classList.add('ver'); $('velo').classList.add('ver'); $('det').scrollTop = 0; $('cerrar').onclick = cierra;
 }
@@ -2157,7 +2277,7 @@ function dineroB(){
   var C = Z.clientes || [], prev = Z.previsto || 0, P = Z.pendientes || [], LG = (D.clientes || {}).logos || {}, I = Z.impuestos, h = '<div class="dn fd2">';
   var facturado = C.length && C.every(function(c){ return c.estado !== 'por facturar'; }), cobrado = C.length && C.every(function(c){ return c.estado === 'cobrado'; });
   var est = function(n){ return n === 0 ? 'hecho' : n === 1 ? (facturado ? 'hecho' : Z.dia >= 20 ? 'ahora' : '') : n === 2 ? (cobrado ? 'hecho' : facturado ? 'ahora' : '') : ''; };
-  h += '<div class="fdci"><h3>' + esc(Z.mes) + '</h3><div class="fdbig">' + dnE(Z.cobrado || 0) + '</div><p>cobrados de ' + dnE(prev) + ' de ' + C.length + ' clientes' + ((Z.variables || []).length ? ' (+ ' + esc(dnY(Z.variables)) + ' si hay espectáculo)' : '') + '</p>' +
+  h += '<div class="fdci"><h3>' + esc(Z.mes) + '</h3><div class="fdbig">' + dnE(Z.cobrado || 0) + '</div><p>cobrados de ' + dnE(prev) + ' de ' + C.length + ' clientes' + ((Z.variables || []).length ? ' (+ ' + esc(dnY(Z.variables)) + ' si hay espectáculo)' : '') + '</p>' + plPaga(C, Z) +
     '<div class="fdtl"><div class="st hecho"><i></i><b>1 ' + esc(Z.mes.slice(0, 3)) + '</b>empieza el mes</div>' +
     '<div class="st ' + (facturado ? 'hecho' : 'ahora') + '"><i></i><b>' + (Z.adelantado ? 'Hoy' : 'Hoy, ' + Z.dia) + '</b>' + (Z.adelantado ? 'mes anterior cobrado' : facturado ? 'facturado' : 'trabajando') + '</div>' +
     '<div class="st ' + est(1) + '"><i></i><b>20 ' + esc(Z.mes.slice(0, 3)) + '</b>se facturan las ' + C.length + '</div>' +
@@ -2166,7 +2286,7 @@ function dineroB(){
   else { var E = Z.entrado || {}, EF = E.facturas || [], ant = Z.anterior || (Z.meses || []).filter(function(m){ return m.fact; }).slice(-1)[0];
     h += '<div class="fdok">✓ <b>Nadie nos debe nada.</b>' + (ant && ant.cob != null && ant.cob >= ant.fact ? ' ' + esc(BC_MES[ant.m - 1] || ant.mes).replace(/^./, function(c){ return c.toUpperCase(); }) + ' cobrado entero (' + dnE(ant.fact) + ').' : '') +
       (EF.length ? ' Lo último entró el ' + esc(EF[EF.length - 1].cobrada) + ' (' + esc(dnY(EF.map(function(f){ return f.cliente; }).filter(function(v, i, a){ return a.indexOf(v) === i; }))) + ').' : '') + '</div>'; }
-  h += '<table class="fdtab"><thead><tr><th>Cliente</th><th>Cómo paga</th><th>Factura</th><th class="n">Cuota</th></tr></thead><tbody>' + C.map(function(c, i){
+  h += plfA('fd1', '💳 Cuotas y facturas, una a una', dnE(prev)) + '<table class="fdtab"><thead><tr><th>Cliente</th><th>Cómo paga</th><th>Factura</th><th class="n">Cuota</th></tr></thead><tbody>' + C.map(function(c, i){
     var fa = (c.facturas || []).length ? c.facturas.map(function(f){ return 'nº ' + f.n; }).join(', ') + '<small class="' + (c.estado === 'cobrado' ? 'v' : 'r') + '">' + (c.estado === 'cobrado' ? '✓ cobrada' : c.vencido ? 'fuera de plazo' : 'sin cobrar') + '</small>' +
       (c.estado !== 'cobrado' ? c.facturas.filter(function(f){ return !f.cobrada; }).map(function(f){ return '<button class="fdcob" data-fdcob="' + f.n + '">Marcar pagada' + (c.facturas.length > 1 ? ' ' + f.n : '') + '</button>'; }).join('') : '') : '<span class="fdd">el 20</span>';
     return '<tr data-dnc="' + i + '"><td>' + (LG[c.cliente] ? '<img class="fdlg" src="' + LG[c.cliente] + '" alt="">' : '') + '<b>' + esc(c.cliente) + '</b>' + (c.aviso ? '<small class="w">⚠ ' + esc(c.aviso) + '</small>' : '') + '</td>' +
@@ -2175,6 +2295,7 @@ function dineroB(){
   var nota = []; if ((Z.tere || []).length) nota.push(esc(dnY(Z.tere.map(function(t){ return t.cliente + (t.base ? ' (' + dnE(t.base) + ')' : ''); }))) + ' los cobra Tere directamente: no entran aquí.');
   if ((Z.variables || []).length) nota.push(esc(dnY(Z.variables)) + ' va por espectáculo.');
   if (nota.length) h += '<p class="dnnota">' + nota.join(' ') + '</p>';
+  h += '</div></div>';
   if (I && (I.gastos || []).length) {   // 🧾 lo que entra, lo que hay que apartar y lo que queda
     var rp = fdRet(I), conIva = C.filter(function(c){ return !/sin IVA/i.test(c.precio_txt || ''); }), bI = conIva.reduce(function(a, c){ return a + (c.base || 0); }, 0);
     var iva = bI * 0.21, ret = bI * rp / 100, gB = I.gastos.reduce(function(a, g){ return a + g.base; }, 0), gI = I.gastos.reduce(function(a, g){ return a + g.iva; }, 0);
@@ -2183,7 +2304,7 @@ function dineroB(){
     var R = function(a, s, b, cl){ return '<div class="r' + (cl || '') + '"><span>' + a + '<small>' + s + '</small></span><b>' + b + '</b></div>'; };
     var hoyT = new Date(); hoyT.setHours(0, 0, 0, 0);
     var tq = (I.trims || []).filter(function(t){ var p = t.paga.split('/'); return new Date(+p[2], +p[1] - 1, +p[0]) >= hoyT; })[0];
-    h += '<div class="fdimp"><h3>🧾 ' + esc(Z.mes).replace(/^./, function(c){ return c.toUpperCase(); }) + ': lo que entra, lo que se gasta y lo que hay que apartar</h3>' +
+    h += plfA('fd2', '🧾 Le queda a Paloma este mes, apartando impuestos', '<span style="color:var(--ok)">' + dnE(queda) + '</span>') + '<div class="fdimp"><h3>🧾 ' + esc(Z.mes).replace(/^./, function(c){ return c.toUpperCase(); }) + ': lo que entra, lo que se gasta y lo que hay que apartar</h3>' +
       R('Entra en la cuenta', dnE(prev) + ' de cuotas + ' + dnE(iva) + ' de IVA' + (sinIva.length ? ' (' + esc(dnY(sinIva)) + ' no lleva)' : '') + ' − ' + dnE(ret) + ' que retienen los clientes (' + rp + ' %)', dnE(entra)) +
       R('Gastos del mes que se desgrava', esc(I.gastos.map(function(g){ return g.n + ' ' + dnE(g.base + g.iva).replace(' €', ''); }).join(' · ')) + '. Jorge y los anuncios de Meta, cuando los hay.', '− ' + dnE(gB + gI), ' m') +
       R('Apartar para el IVA (303)', 'el IVA cobrado no es de BOAFE: ' + dnE(iva) + ' menos ' + dnE(gI) + ' del IVA de los gastos', '− ' + dnE(aIva), ' m') +
@@ -2193,7 +2314,7 @@ function dineroB(){
       (tq ? '<div><b>≈ ' + dnE(tq.iva + tq.irpf) + '</b><span>a pagar el ' + esc(tq.paga) + ' por el ' + esc(tq.q) + ' (IVA ' + dnE(tq.iva) + ' + IRPF ' + dnE(tq.irpf) + ')</span></div>' : '') + '</div>' +
       '<table class="fdtq"><thead><tr><th>Trimestre</th><th>IVA (303)</th><th>IRPF (130)</th><th>Total</th></tr></thead><tbody>' + (I.trims || []).map(function(t){
         return '<tr' + (t === tq ? ' class="ya"' : '') + '><td>' + esc(t.q) + '<small>' + esc(t.paga) + ' · ' + esc(t.fuente) + '</small></td><td>' + dnE(t.iva) + '</td><td>' + dnE(t.irpf) + '</td><td><b>' + dnE(t.iva + t.irpf) + '</b></td></tr>'; }).join('') + '</tbody></table>' +
-      '<p class="dnnota">Es una guía para apartar; lo que vale es lo que presente Asserpyme. ' + (I.ret_nueva && rp !== I.ret_nueva ? 'Desde el ' + esc(I.ret_desde) + ' los clientes retienen el ' + I.ret_nueva + ' % en vez del ' + rp + ' %: hay que avisarles. ' : '') + 'Las cifras salen de ' + esc(I.fuente) + '.</p></div>';
+      '<p class="dnnota">Es una guía para apartar; lo que vale es lo que presente Asserpyme. ' + (I.ret_nueva && rp !== I.ret_nueva ? 'Desde el ' + esc(I.ret_desde) + ' los clientes retienen el ' + I.ret_nueva + ' % en vez del ' + rp + ' %: hay que avisarles. ' : '') + 'Las cifras salen de ' + esc(I.fuente) + '.</p></div></div></div>';
   }
   var M = Z.meses || [], cols;
   if (fdVista === 'trim') {
@@ -2205,13 +2326,13 @@ function dineroB(){
       return {t: q + 'T', v: v, p: pv, s: T[q + 'T'] != null && v === T[q + 'T'] ? 'gestoría' : q === qa && !Z.adelantado ? 'con ' + Z.mes + ' previsto' : 'facturas'}; }).filter(function(c){ return c.v || c.p; });
   } else cols = M.map(function(m, i){ var cur = i === M.length - 1 && !m.fact; return {t: m.mes, v: m.fact || 0, p: cur ? prev : 0, i: i, s: cur ? 'previsto' : m.cob == null ? 'cobro sin apuntar' : m.cob >= m.fact ? 'cobrado ✓' : 'cobrado ' + dnE(m.cob), c: cur ? '' : m.cob == null ? 'w' : 'v'}; });
   var mx = Math.max.apply(null, cols.map(function(c){ return c.v + c.p; }).concat([1])), anio = cols.reduce(function(s, c){ return s + c.v; }, 0);
-  h += '<div class="fdgh"><b>' + Z.anio + '</b><div class="fdsw"><button data-fdv="trim" class="' + (fdVista === 'trim' ? 'on' : '') + '">Por trimestre</button><button data-fdv="mes" class="' + (fdVista === 'mes' ? 'on' : '') + '">Por mes</button></div></div>' +
+  h += plfA('fd3', '📊 Lo facturado en ' + Z.anio, dnE(anio)) + '<div class="fdgh"><b>' + Z.anio + '</b><div class="fdsw"><button data-fdv="trim" class="' + (fdVista === 'trim' ? 'on' : '') + '">Por trimestre</button><button data-fdv="mes" class="' + (fdVista === 'mes' ? 'on' : '') + '">Por mes</button></div></div>' +
     '<div class="fdch"' + (fdVista === 'mes' ? ' id="dnch"' : '') + '>' + cols.map(function(c){
       return '<div class="col"' + (c.i != null && c.v ? ' data-dnm="' + c.i + '"' : '') + '><div class="v">' + dnE(c.v + c.p).replace(' €', '') + '</div>' + (c.p ? '<div class="b prev" style="height:' + (100 * c.p / mx) + '%"></div>' : '') + (c.v ? '<div class="b" style="height:' + (100 * c.v / mx) + '%"></div>' : '') + '</div>'; }).join('') +
     (fdVista === 'mes' ? '<div class="dntip" id="dntip"></div>' : '') + '</div>' +
     '<div class="fdlab">' + cols.map(function(c){ return '<div>' + esc(c.t) + '<small class="' + (c.c || '') + '">' + esc(c.s) + '</small></div>'; }).join('') + '</div>' +
     '<p class="dnnota">Facturado en ' + Z.anio + ': <b>' + dnE(anio) + '</b>' + (prev && !facturado && !Z.adelantado ? ' (+ ' + dnE(prev) + ' previstos este mes, rayado)' : '') + '. De enero a junio solo hay el total de cada trimestre (la gestoría). ' +
-    (fdVista === 'mes' ? 'Toca un mes para ver sus facturas.' : '') + (Z.act ? ' Sale de CONTABILIDAD.md (cambiado ' + esc(cuando(Z.act)) + ').' : '') + '</p>';
+    (fdVista === 'mes' ? 'Toca un mes para ver sus facturas.' : '') + (Z.act ? ' Sale de CONTABILIDAD.md (cambiado ' + esc(cuando(Z.act)) + ').' : '') + '</p></div></div>';
   el.innerHTML = h + '</div>';
 }
 document.addEventListener('click', function(ev){ var b = ev.target.closest('[data-fdv]'); if (!b) return; fdVista = b.getAttribute('data-fdv'); dineroB(); });
@@ -2951,8 +3072,11 @@ function iniSergio(el){
   // BOAFE: lo que está en marcha; plegado: pizarra de Paloma y las cifras (okeys, piezas que faltan, a cobrar)
   var mv = T.filter(function(t){ return t.empresa === 'boafe' && (t.estado === 'mueve' || t.estado === 'rojo' || t.en_fila) && !/^cv:/.test(t.id); });   // 10/12: en_fila = encargo esperando turno en el taller
   var rows = mv.map(function(t){ return '<div class="imv" data-iid="' + esc(t.id) + '"><i' + (t.estado === 'rojo' ? ' style="background:var(--r)"' : '') + '></i><span>' + esc(t.titulo) + '</span><small>' + esc(t.chip || '') + '</small></div>'; }).join('');
+  // M3: lo que ya está mandado y espera a Paloma también se dice (antes ponía «nada ahora» y dentro de BOAFE salía 1)
+  var es = T.filter(function(t){ return t.empresa === 'boafe' && /^b[vp]:/.test(t.id) && t.estado !== 'listo' && (t.espera || /Enviada a Paloma|Espera a Paloma/.test(t.chip || '')) && mv.indexOf(t) < 0; });
+  rows += es.map(function(t){ return '<div class="imv" data-iid="' + esc(t.id) + '"><i style="background:var(--d)"></i><span>' + esc(t.titulo) + '</span><small>' + esc(t.chip || '') + '</small></div>'; }).join('');
   var cb = '<div class="cemp cboafe"><div class="ccab" data-emp="boafe"><img src="' + LOGO_B + '" alt="BOAFE"><span class="ir">Entrar ›</span></div>' +
-    plgHTML('bmar', '🎬 En marcha', mv.length ? '<b>' + mv.length + '</b>' : 'nada ahora', 0, '', rows || '<div class="vacio" style="font-size:12px">Nada en marcha ahora mismo.</div>');
+    plgHTML('bmar', '🎬 En marcha', (mv.length ? '<b>' + mv.length + '</b>' : es.length ? 'nada montándose' : 'nada ahora') + (es.length ? ' · <b>' + es.length + '</b> enviada' + (es.length > 1 ? 's' : '') + ' a Paloma' : ''), 0, '', rows || '<div class="vacio" style="font-size:12px">Nada en marcha ahora mismo.</div>');
   var PZ = T.filter(function(t){ return t.id === 'pizarra:paloma'; })[0];
   if (PZ && (PZ.detalle || []).length) cb += plgHTML('ipiz', '📌 Pizarra de Paloma', '<b>' + PZ.detalle.length + '</b> pendientes', 0, '', '<div class="pzr">' + pizGrupos(PZ) + '</div>');
   cb += plgHTML('cifB', '💶 Piezas, okeys y cobros', 'lo de este mes', 0, '', empBoafe(true)) + '</div>';
@@ -3681,6 +3805,113 @@ function plRes(){   // resumen de la cabecera plegada
   var n = plCuenta(L.filter(function(x){ return x.id.slice(0, 10) >= P.hoy; }));
   return (h && h.p.length ? 'hoy ' + h.p.length + ' publicaci' + (h.p.length > 1 ? 'ones' : 'ón') + ' · ' : '') + (n.sin ? '<b>' + n.sin + ' sin hacer</b> esta semana' : 'semana al día');
 }
+// ===== BOAFE más ligero (01/01/2027) =====
+var ESTILO = 2, plAb = {};   // plAb: lo que se ha abierto tocando (aguanta el refresco de cada 20 s)
+$('p-como').setAttribute('data-est', ESTILO);
+function plAbre(k){ return plAb[k] ? ' ab' : ''; }
+function plParte(t){   // «Título (notas…), programada 12:00 solo IG» -> [título, resto]; lo que va entre «comillas» no cuenta
+  var s = String(t || '').replace(/«[^»]*»/g, function(m){ return new Array(m.length + 1).join('x'); });
+  var m = /\s*[(\[]|[,;]\s*(?:programad|sin hora|a las|\d{1,2}:\d{2})/i.exec(s);
+  return m && m.index > 3 ? [t.slice(0, m.index), t.slice(m.index)] : [t, ''];
+}
+function plHora(t){ var h = String(t || '').replace(/«[^»]*»/g, '').match(/\b\d{1,2}:\d{2}\b/g); return h && h.length === 1 ? h[0] : ''; }
+function plH(x){ return x.h || plHora(x.t); }
+// Miniaturas, enlaces y textos: en su propio archivo cifrado (panel/<id>m.bin, misma llave), como las casas; sin él, todo sigue igual con el logo
+var FX = {}, fxV = '', fxC = '';
+function plFx(){
+  if (!D || !D.fichas_v || D.fichas_v === fxV || D.fichas_v === fxC) return;
+  var v = fxC = D.fichas_v, nom = 'panel/' + ID + 'm.bin?v=' + v, no = function(){ return {ok: false}; };
+  if (!clave) clave = crypto.subtle.importKey('raw', b64(K), 'AES-GCM', false, ['decrypt']);
+  fetch((apiSha ? RAW_SHA + apiSha + '/' : RAW) + nom, {cache: 'no-store'}).catch(no)
+    .then(function(r){ return (r.ok || !apiSha) ? r : fetch(RAW + nom, {cache: 'no-store'}).catch(no); })
+    .then(function(r){ return r.ok ? r : fetch(nom, {cache: 'no-store'}); })
+    .then(function(r){ if (!r.ok) throw new Error('nodata'); return r.arrayBuffer(); })
+    .then(function(buf){ var u = new Uint8Array(buf); return clave.then(function(k){ return crypto.subtle.decrypt({name: 'AES-GCM', iv: u.slice(0, 12)}, k, u.slice(12)); }); })
+    .then(function(dat){ FX = JSON.parse(new TextDecoder().decode(dat)) || {}; fxV = v; fxC = ''; semanaB(); })
+    .catch(function(){ fxC = ''; });
+}
+function plNm(s){ return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+function plLg(cn){ return ((D.clientes || {}).logos || {})[cn] || ''; }
+function plMini(k){ var m = (FX[k] || {}).m || ''; return /^data:image\//.test(m) ? '<img class="plmi" alt="" src="' + esc(m) + '">' : ''; }
+function plFalta(x, e, hist){   // en pocas palabras, qué falta y de quién
+  var t = String(x.t || ''), q = /\b(Tere|Paloma|Sergio)\b/.exec(t.replace(/^[^(]*/, ''));
+  if (e === 'hecha') return hist ? 'que la suba ' + (x.q || 'alguien') : /okey/i.test(t) ? 'el okey de Paloma' : /\bsube (Tere|Paloma)/.test(t) ? 'que la suba ' + /\bsube (Tere|Paloma)/.exec(t)[1] : 'programarla';
+  if (!t || /falta elegir/i.test(t)) return 'elegir el vídeo';
+  return 'que la haga ' + ((q && q[1]) || x.q || 'alguien');
+}
+function plFicha(k, x, fj, hist){
+  var F = FX[k] || {}, e = hist ? (PL_ST[x.e] ? x.e : 'sin') : plEst(x), h = plH(x), P = D.semana.plan, p = e === 'sin' || hist ? [x.t || '', ''] : plParte(x.t), lg = plLg(x.cn), d = plD(fj);
+  var dia = fj === P.hoy ? 'hoy' : ['el domingo','el lunes','el martes','el miércoles','el jueves','el viernes','el sábado'][d.getDay()] + ' ' + d.getDate();
+  var es = e === 'subida' ? 'Subida ' + dia + (F.t ? ', ' + hhmm(F.t) : h ? ', ' + h : '') : e === 'programada' ? 'Sale sola ' + dia + (h ? ', ' + h : '') : PL_ST[e].t + ' · ' + dia + (h ? ', ' + h : '');
+  var ig = /^https:\/\/www\.instagram\.com\//.test(F.u || '') && e === 'subida' && !(F.hist && Date.now() / 1000 - F.t > 85000), dr = /^https:\/\/drive\.google\.com\//.test(F.v || '') && e !== 'subida';
+  var bt = ig ? '<a class="plbt" target="_blank" rel="noopener" href="' + esc(F.u) + '">Ver en Instagram</a>' : dr ? '<a class="plbt" target="_blank" rel="noopener" href="' + esc(F.v) + '">' + (hist ? 'Ver la historia' : 'Ver el vídeo') + '</a>' : e === 'sin' || e === 'hecha' ? '<span class="plfa">Falta: ' + esc(plFalta(x, e, hist)) + '</span>' : '';
+  var tx = [p[1] || (p[0].length > 60 ? p[0] : '') ? x.t : '', x.via && !hist && (p[1] || F.c) ? 'Va por ' + x.via : '', F.c ? 'Texto del post:\n' + F.c : ''].filter(Boolean).join('\n\n');
+  return '<div class="plfi' + (plAb['t' + k] ? ' tx' : '') + '" style="--sc:' + PL_ST[e].c + '">' + (plMini(k).replace(' class="plmi"', '') || '<div class="plsi">' + (lg ? '<img alt="" src="' + esc(lg) + '">' : '') + 'sin imagen</div>') +
+    '<div><div class="pltt">' + esc(p[0] || 'Sin título todavía') + '</div><div class="ples">' + esc(es) + '</div>' + bt + (tx ? '<button type="button" class="plvt" data-vt="' + esc(k) + '">ver texto</button><div class="pltx">' + esc(tx) + '</div>' : '') + '</div></div>';
+}
+var PL_HC = {programada: '✓', subida: '✓', hecha: 'a mano', sin: 'sin hacer'};
+function plHist2(d, fj, P){   // historias: bloque propio y morado; los días pasados, plegadas si están todas subidas
+  var S = (d && d.s) || [], F = (d && d.sf) || []; if (!S.length && !F.length) return '';
+  var todas = fj < P.hoy && S.length && S.every(function(x){ return x.e === 'subida'; }), n = S.length + (S.length === 1 ? ' historia' : ' historias');
+  return '<div class="plhs2' + (todas ? ' pleg' + plAbre('h' + fj) : '') + '" data-abre="h' + fj + '">' + (S.length ? '<div class="pht2' + (todas ? ' plt1' : '') + '">📱 <span>' + n + '</span>' + (todas ? '<small>' + (S.length > 1 ? 'todas subidas ✓' : 'subida ✓') + '</small>' : '') + '</div>' : '') +
+    S.map(function(x){ var e = PL_ST[x.e] ? x.e : 'sin', k = fj + '|' + x.c + '|' + (x.h || '') + '|' + (x.t || ''), lg = plLg(x.cn), m = fj >= P.hoy ? plMini(k) : '';
+      return '<div class="plhl st-' + e + plAbre(k) + '" data-abre="' + esc(k) + '" style="--sc:' + PL_ST[e].c + '" title="' + esc(x.cn + ' · ' + x.t + ' · ' + (x.h ? x.h + ' · ' : '') + PL_HT[x.e] + (x.q ? ' · ' + x.q : '')) + '">' + m +
+        '<div class="plhq"><b>' + (lg ? '<img alt="" src="' + esc(lg) + '">' : '') + esc(x.cn) + '</b><span>' + esc(x.t) + '</span></div><em>' + (x.h ? esc(x.h) + ' ' : '') + PL_HC[e] + '</em></div>' + (plAb[k] ? plFicha(k, x, fj, true) : ''); }).join('') +
+    (F.length ? '<div class="' + plAbre('f' + fj).trim() + '" data-abre="f' + fj + '"><div class="plhf plt1">' + F.length + ' sin nada apuntado</div><div class="plhf plx">' + esc(F.map(function(x){ return x.cn + (x.q ? ' (' + x.q + ')' : ''); }).join(', ')) + '</div></div>' : '') + '</div>';
+}
+function plInt(e){ return /^(ordenador|tarea autom|aviso para|taller)/i.test(e.quien || ''); }   // lo de dentro del sistema, que a BOAFE no le dice nada
+function plfA(k, t, v){ return '<div class="plf' + plAbre(k) + '" data-abre="' + k + '"><div class="plt1 plft">' + t + (v ? '<b>' + v + '</b>' : '') + '</div><div class="plfc">'; }
+function plPaga(C, Z){   // de un vistazo: quién ha pagado y quién no
+  var P = Z.pendientes || [];
+  return '<div class="plbr"><i style="width:' + Math.min(100, Math.round(100 * (Z.cobrado || 0) / (Z.previsto || 1))) + '%"></i></div><div class="plpg">' + C.map(function(c, i){
+    var debe = P.filter(function(p){ return p.cliente === c.cliente; }), ok = c.estado === 'cobrado', mal = debe.length || c.vencido, co = mal ? '#ff8a96' : ok ? '#35d88f' : c.estado === 'facturado' ? '#ffb43d' : '', lg = plLg(c.cliente);
+    return '<div data-dnc="' + i + '" style="' + (co ? '--pc:' + co + '66;--pt:' + co : '') + '">' + (lg ? '<img alt="" src="' + esc(lg) + '">' : '<i class="ini"></i>') + '<span style="min-width:0"><b>' + esc(c.cliente) + '</b><small>' + (ok ? '✓ ' : '') + (c.base != null ? dnE(c.base) : 'sin dato') + (ok ? '' : debe.length ? ' · debe ' + dnE(debe.reduce(function(a, p){ return a + (p.base || 0); }, 0)) : c.estado === 'facturado' ? ' · sin cobrar' : '') + '</small></span></div>'; }).join('') + '</div>';
+}
+function pl7(c, hoy){   // los 7 días que vienen, un cuadrito por día
+  var h = '', f = hoy; for (var i = 0; i < 7; i++) { var e = (c.d7 || {})[f], l = ['D','L','M','X','J','V','S'][plD(f).getDay()]; h += '<i class="' + (e ? e === 'sin' ? 'no' : 'si' : '') + '"' + (e && e !== 'sin' ? ' style="background:' + CF_ST[e] + '"' : '') + ' title="' + cfDia(f) + (e ? ': ' + PL_ST[e].t.toLowerCase() : ': no le toca') + '">' + l + '</i>'; f = plMas(f, 1); }
+  return '<div class="pl7">' + h + '</div>';
+}
+function plPliega(){   // en la ficha del cliente, cada apartado se abre al tocarlo; el primero, abierto
+  var dp = $('dp'), S = Array.from(dp.children), caja = null, n = 0;
+  S.forEach(function(e){ if (e.classList.contains('dsec')) { caja = document.createElement('div'); caja.className = 'plsec' + (n++ ? '' : ' ab'); dp.insertBefore(caja, e); e.classList.add('plse'); } if (caja) caja.appendChild(e); });
+}
+function plPieza(x, fj, j, P){
+  var e = plEst(x), tl = plTarde(x, fj), p = e === 'sin' ? [x.t, ''] : plParte(x.t), h = plH(x), lg = ESTILO > 1 ? ((D.clientes || {}).logos || {})[x.cn] : '';
+  var est = e === 'programada' && h ? '<span class="plx">Programada </span>' + h + ' ✓' : e === 'subida' && fj < P.hoy ? '✓<span class="plx"> Subida</span>' : PL_ST[e].t;
+  return '<div class="plpub st-' + e + (tl ? ' tarde' : '') + plAbre(x.id) + '" data-abre="' + esc(x.id) + '" style="--cc:' + esc(x.col) + '">' + (fj >= P.hoy ? plMini(x.id) : '') + (tl ? '<span class="pltarde" title="Tocaba tenerla el ' + PL_DS[(j + 5) % 7] + '">⏰</span>' : '') +
+    '<div class="plq"><b>' + (lg ? '<img alt="" src="' + esc(lg) + '">' : '') + (ESTILO > 1 ? '<span data-ficha="cl:' + esc(x.c) + '" title="Ver cómo va">' + esc(x.cn) + '</span>' : esc(x.cn)) + (x.q ? ' <span class="plqn" style="--pc:' + ((P.personas || {})[x.q] || '#bbb') + '">' + esc(x.q) + '</span>' : '') + '</b>' +
+    (x.t ? '<small class="' + (p[1] ? 'plm' : '') + '" title="' + esc(x.t) + '">' + esc(p[0]) + (p[1] ? '<span class="plx">' + esc(p[1]) + '</span>' : '') + '</small>' : '') + '</div>' +
+    '<button type="button" class="plst2' + (plCambio[x.id] ? ' cambia' : '') + '" style="--sc:' + PL_ST[e].c + '" data-pk="' + esc(x.id) + '" title="' + PL_ST[e].t + '. Toca para pasar al siguiente estado">' + est + (e === 'programada' && x.via ? '<small class="plx bl" style="font-size:.72em;opacity:.85">' + esc(x.via) + '</small>' : '') + '</button>' + (plAb[x.id] ? plFicha(x.id, x, fj, false) : '') + '</div>';
+}
+function plEnHora(L){   // las programadas de un día, por su hora (las demás se quedan en su sitio)
+  var pr = L.filter(function(x){ return plEst(x) === 'programada' && plH(x); }), o = pr.slice().sort(function(a, b){ var f = function(x){ return ('0' + plH(x)).slice(-5); }; return f(a) < f(b) ? -1 : f(a) > f(b) ? 1 : 0; }), i = 0;
+  return L.map(function(x){ return pr.indexOf(x) >= 0 ? o[i++] : x; });
+}
+function plHoy3(P, M){   // solo el 2: lo de hoy, grande y primero
+  var d = M[P.hoy], L = plEnHora((d && d.p) || []), de = function(k){ return L.filter(function(x){ return k.indexOf(plEst(x)) >= 0; }); };
+  var caja = function(c, ico, n, t, L2, ir){ return n ? '<div style="--sc:' + c + '" data-irb="' + ir + '"><b>' + n + '</b><span>' + ico + ' ' + t + '</span><small>' + esc(L2.join(', ')) + '</small></div>' : ''; };
+  var cn = function(x){ return x.cn; }, HS = (d && d.s) || [], s = L.filter(function(x){ var e = plEst(x); return e === 'sin' || (e === 'hecha' && !/okey/i.test(x.t)); }), pr = de(['programada']), su = de(['subida']);
+  var es = (D.tarjetas || []).filter(function(t){ return t.empresa === 'boafe' && /^b[vp]:/.test(t.id) && t.estado !== 'listo' && /Paloma/.test(t.espera || ''); });
+  return '<div class="plhoy3">' + (s.length ? caja('#ff5c6c', '⏰', s.length, 'por hacer hoy', s.map(cn), 'hoy') : '<div style="--sc:#35d88f" data-irb="hoy"><span>✓ Hoy no falta nada por hacer</span></div>') +
+    caja('#5b8cff', '📅', pr.length, pr.length > 1 ? 'salen solas hoy' : 'sale sola hoy', pr.map(function(x){ var h = plH(x); return x.cn + (h ? ' ' + h : ''); }), 'hoy') + caja('#b48cff', '📱', HS.length, HS.length > 1 ? 'historias hoy' : 'historia hoy', HS.map(function(x){ return x.cn + (x.h ? ' ' + x.h : ''); }), 'hoy') + caja('#35d88f', '✓', su.length, 'ya subidas hoy', su.map(cn), 'hoy') +
+    caja('#ff7eb0', '👀', es.length, es.length > 1 ? 'esperan a Paloma' : 'espera a Paloma', es.map(function(t){ return t.titulo; }), 'bloques') + '</div>';
+}
+document.addEventListener('click', function(ev){
+  var t = ev.target, x, k;
+  if ((x = t.closest('.linea .ev')) && x.closest('.wrap:has(#p-como.on.f-boafe)')) { x.classList.toggle('ab'); return; }
+  if ((x = t.closest('.plin'))) { $('linea').classList.toggle('ab'); x.textContent = $('linea').classList.contains('ab') ? 'Ocultar lo interno' : x.getAttribute('data-t'); return; }
+  if ((x = t.closest('.plsec>.plse'))) { x.parentNode.classList.toggle('ab'); return; }
+  if ((x = t.closest('#p-como.f-boafe .cinta .caja-q:not(.mov)')) && !t.closest('button')) { x.classList.toggle('ab'); return; }
+  if ((x = t.closest('[data-vt]'))) { k = 't' + x.getAttribute('data-vt'); plAb[k] = !plAb[k]; x.parentNode.parentNode.classList.toggle('tx', plAb[k]); return; }
+  if (t.closest('.plfi')) return;
+  if ((x = t.closest('.plf>.plt1'))) { x = x.parentNode; k = x.getAttribute('data-abre'); plAb[k] = !plAb[k]; x.classList.toggle('ab', plAb[k]); return; }
+  if (!t.closest('.pl2') || t.closest('[data-pk]')) return;
+  if ((x = t.closest('.plhl') || (t.closest('.plt1') || t.closest('[data-ficha]') ? null : t.closest('.plpub')))) { k = x.getAttribute('data-abre'); plAb[k] = !plAb[k]; return semanaB(); }
+  if ((x = t.closest('[data-ficha]')) && ((D.clientes || {}).items || []).some(function(c){ return c.id === x.getAttribute('data-ficha'); })) return clbAbre(x.getAttribute('data-ficha'));
+  if ((x = t.closest('[data-irb]'))) { if (x.getAttribute('data-irb') === 'bloques') return plgVe('bloques', true); x = x.closest('.pl2').querySelector('.pld.hoy'); if (x) x.scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
+  x = t.closest('.plt1') ? t.closest('.plt1').parentNode : t.closest('.plpub') || (t.closest('.pld.todo>h6') || {}).parentNode; if (!x || !(k = x.getAttribute('data-abre'))) return;
+  plAb[k] = !plAb[k]; x.classList.toggle('ab', plAb[k]);
+});
 // 30/12/2026 (Paloma): las historias, arriba del día y en una línea fina; no cuentan como publicaciones.
 var PL_HT = {programada: 'programada', subida: 'subida', hecha: 'a mano', sin: 'sin hacer'};
 function plHist(d){
@@ -3696,7 +3927,7 @@ function planHTML(){
   if (!P.dias) return '';
   plLimpia();
   if (!plRef) plRef = P.hoy;
-  var M = plMapa(), primero = P.dias[0].f, ultimo = P.dias[P.dias.length - 1].f, h = '<div class="pl2">';
+  var M = plMapa(), primero = P.dias[0].f, ultimo = P.dias[P.dias.length - 1].f, h = '<div class="pl2 e' + ESTILO + '">';
   var citas = {}; (P.citas || []).forEach(function(c){ (citas[c.f] = citas[c.f] || []).push(c); });
   h += '<div class="plbar"><div class="plsw2"><button type="button" data-plv="mes" class="' + (plVista === 'mes' ? 'on' : '') + '">Mes</button><button type="button" data-plv="semana" class="' + (plVista === 'semana' ? 'on' : '') + '">Semana</button></div>';
   var L = [], titulo, ant, sig;
@@ -3733,16 +3964,19 @@ function planHTML(){
       var fj = plMas(lu, j), dj = M[fj], Pj = dj ? dj.p : [], Cj = citas[fj] || [], dt = plD(fj);
       L = L.concat(Pj);
       var nsin = Pj.filter(function(x){ return plEst(x) === 'sin'; }).length;
-      dias += '<div class="pld' + (fj === P.hoy ? ' hoy' : '') + (fj < P.hoy ? ' pas' : '') + (Pj.length || Cj.length || ((dj && dj.s) || []).length ? '' : ' vac') + '"><h6>' + (fj === P.hoy ? 'Hoy · ' : '') + PL_DS[j] + ' ' + dt.getDate() +
-        '<small>' + (Pj.length ? Pj.length + ' publicaci' + (Pj.length > 1 ? 'ones' : 'ón') + (nsin && fj >= P.hoy ? ' · <b' + (fj <= plMas(P.hoy, 2) ? ' class="pltr"' : '') + '>' + nsin + ' sin hacer</b>' : '') : ((dj && dj.s) || []).length ? 'solo historias' : 'nada sale') + '</small></h6>' + plHist(dj) +
+      var todo = fj < P.hoy && Pj.every(function(x){ return plEst(x) === 'subida'; }) && ((dj && dj.s) || []).every(function(x){ return x.e === 'subida'; }), mal = fj < P.hoy ? Pj.filter(function(x){ return plEst(x) !== 'subida'; }).length + ((dj && dj.s) || []).filter(function(x){ return x.e !== 'subida'; }).length : 0;
+      dias += '<div data-abre="d' + fj + '" class="pld' + (mal ? ' mal' : '') + (todo ? ' todo' + plAbre('d' + fj) : '') + (fj === P.hoy ? ' hoy' : '') + (fj < P.hoy ? ' pas' : '') + (Pj.length || Cj.length || ((dj && dj.s) || []).length ? '' : ' vac') + '"><h6>' + (fj === P.hoy ? 'Hoy · ' : '') + PL_DS[j] + ' ' + dt.getDate() +
+        '<small>' + (mal ? '<span class="plmal">⚠ ' + mal + ' sin subir</span> · ' : '') + (fj < P.hoy && ((dj && dj.s) || []).length ? '<span class="plmv">📱 ' + dj.s.length + ' · </span>' : '') + (Pj.length ? Pj.length + ' publicaci' + (Pj.length > 1 ? 'ones' : 'ón') + (nsin && fj >= P.hoy ? ' · <b' + (fj <= plMas(P.hoy, 2) ? ' class="pltr"' : '') + '>' + nsin + ' sin hacer</b>' : '') : ((dj && dj.s) || []).length ? 'solo historias' : 'nada sale') + '</small></h6>' + plHist2(dj, fj, P) + (Pj.length && ((dj && dj.s) || []).length ? '<div class="plpt">🎬 Publicaciones</div>' : '') +
         Cj.map(function(c){ return '<div class="plcita' + (c.falta ? ' falta' : '') + '">🎬 ' + (c.hora ? esc(c.hora) + ' · ' : '') + '<b>' + esc(c.cn) + '</b> ' + esc(c.que) + (c.falta ? '<small>Falta confirmar: ' + esc(c.falta) + '</small>' : '') + '</div>'; }).join('') +
-        Pj.map(function(x){ var e = plEst(x), tl = plTarde(x, fj);
+        plEnHora(Pj).map(function(x){ return plPieza(x, fj, j, P); }).join('') + '</div>';
+      if (0) Pj.map(function(x){ var e = plEst(x), tl = plTarde(x, fj);   // lo de antes, para volver atrás
           return '<div class="plpub' + (tl ? ' tarde' : '') + '" style="--cc:' + esc(x.col) + '">' + (tl ? '<span class="pltarde" title="Tocaba tenerla el ' + PL_DS[(j + 5) % 7] + '">⏰</span>' : '') + '<div class="plq"><b>' + esc(x.cn) + (x.q ? ' <span class="plqn" style="--pc:' + ((P.personas || {})[x.q] || '#bbb') + '">' + esc(x.q) + '</span>' : '') + '</b>' + (x.t ? '<small title="' + esc(x.t) + '">' + esc(x.t) + '</small>' : '') + '</div>' +
             '<button type="button" class="plst2' + (plCambio[x.id] ? ' cambia' : '') + '" style="--sc:' + PL_ST[e].c + '" data-pk="' + esc(x.id) + '" title="Toca para pasar al siguiente estado">' + PL_ST[e].t + (e === 'programada' && x.via ? '<small style="display:block;font-size:.72em;opacity:.85">' + esc(x.via) + '</small>' : '') + '</button></div>'; }).join('') + '</div>';
     }
-    h += plLeyenda(L, 'Publicaciones de la semana');
-    h += '<div class="plsemana">' + dias + '</div>';
-    h += '<div class="plpie">Historias: azul con ✓, programada; naranja, hecha y hay que subirla a mano; gris, sin hacer; verde, subida. Toca el estado de una publicación para cambiarlo: sin hacer → hecha → programada → subida. Cada publicación, hecha 2 días antes (lo del jueves, el martes; lo del domingo, el viernes): si no, sale en rojo. Lo que ya pasó sale como subida; lo que Tere marca en el Notion se ve solo.</div>';
+    var ley = plLeyenda(L, 'Publicaciones de la semana'), cols = [0,1,2,3,4,5,6].map(function(i){ var f = plMas(lu, i); return 'minmax(0,' + (f === P.hoy ? '1.45' : lu === plLunes(P.hoy) && f < P.hoy ? '.9' : '1') + 'fr)'; }).join(' ');
+    h += ESTILO > 1 && lu === plLunes(P.hoy) ? plHoy3(P, M) : ley;
+    h += '<div class="plsemana" style="--cols:' + cols + '">' + dias + '</div>';
+    h += (ESTILO > 1 && lu === plLunes(P.hoy) ? '<div style="margin-top:10px">' + ley + '</div>' : '') + '<div class="' + plAbre('pie').trim() + '" data-abre="pie"><div class="plpie plt1">ⓘ Cómo se lee</div><div class="plpie plx">Historias: azul con ✓, programada; naranja, hecha y hay que subirla a mano; gris, sin hacer; verde, subida. Toca el estado de una publicación para cambiarlo: sin hacer → hecha → programada → subida. Cada publicación, hecha 2 días antes (lo del jueves, el martes; lo del domingo, el viernes): si no, sale en rojo. Lo que ya pasó sale como subida; lo que Tere marca en el Notion se ve solo.</div></div>';
   }
   var nC = Object.keys(plCambio).length;
   if (nC) h += '<div class="plsave"><span>' + nC + ' cambio' + (nC > 1 ? 's' : '') + ' sin guardar</span><button type="button" class="no" id="plNo">Deshacer</button><button type="button" class="si" id="plSi">Guardar</button></div>';
@@ -3810,6 +4044,7 @@ document.addEventListener('click', function(ev){ var x = ev.target.closest('[dat
 function semanaB(){
   var el = $('semanaB'); if (!el) return;
   if (!D || !D.semana || filtroEstado || (filtro !== 'todo' && filtro !== 'boafe')) { el.innerHTML = ''; return; }
+  try { plFx(); } catch (e) {}
   el.innerHTML = semanaHTML();
 }
 function plgHTML(k, t, r, a, cls, cuerpo){   // bloque plegable que se pinta entero (Inicio)
@@ -3848,7 +4083,7 @@ function plgRes(k){   // título, resumen y urgentes de los bloques fijos (se ve
   if (k === 'clientesB') {
     var Qc = {R: {}}; try { Qc = cfDatos(); } catch (e) {}
     var nC = Object.keys(Qc.R), t7 = 0, l7 = 0; nC.forEach(function(n){ t7 += Qc.R[n].n7; l7 += Qc.R[n].l7; });
-    var pap = ((D.clientes || {}).items || []).reduce(function(a, x){ return a + (x.avisos || []).filter(function(v){ return /SEPA|contrato/i.test(v); }).length; }, 0);
+    var pap = ((D.clientes || {}).items || []).filter(function(x){ return Qc.R[x.nombre]; }).reduce(function(a, x){ return a + (x.avisos || []).filter(function(v){ return /SEPA|contrato/i.test(v); }).length; }, 0);
     return {t: '🎯 Clientes BOAFE', r: nC.length + ' publicando · <b>' + l7 + ' de ' + t7 + '</b> listas para 7 días' + (pap ? ' · ' + pap + ' papeles' : ''), a: 0};
   }
   if (k === 'dineroB') {
@@ -3870,8 +4105,8 @@ function plgRes(k){   // título, resumen y urgentes de los bloques fijos (se ve
     return {t: '🏢 La oficina', r: (tr ? tr + ' trabajando' : 'nadie trabajando') + (ne + at ? ' · <b>' + (ne + at) + '</b> te espera' + (ne + at > 1 ? 'n' : '') : ''), a: ne + at};
   }
   if (k === 'linea') {
-    var LL = D.linea || [];
-    return {t: '🕒 Lo que va pasando', r: LL.length ? 'lo último, ' + cuando(LL[0].t) + ' · ' + LL[0].quien : 'hoy aún nada'};
+    var LL = D.linea || []; if (filtro === 'boafe' || pal) LL = LL.filter(function(e){ return !plInt(e); });
+    return {t: '🕒 Lo que va pasando', r: !LL.length && (D.linea || []).length ? 'solo cosas internas' : LL.length ? 'lo último, ' + cuando(LL[0].t) + ' · ' + LL[0].quien : 'hoy aún nada'};
   }
   return {t: k, r: ''};
 }
